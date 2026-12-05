@@ -1,0 +1,93 @@
+{
+  "repo": "langchain4j/langchain4j",
+  "commit": "94929cc189d4ec35d6811c7ecb3aa21cfcd35a35",
+  "branch": "main",
+  "fetchedAt": "2026-12-05T06:36:54.952Z",
+  "parseFail": 1,
+  "skills": [
+    {
+      "slug": "greeting-user",
+      "name": "greeting-user",
+      "dir": "langchain4j-skills/src/test/resources/skills/greeting-user",
+      "path": "langchain4j-skills/src/test/resources/skills/greeting-user/SKILL.md",
+      "desc": "Explains how to properly greet the user",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "Apache-2.0",
+      "allowedTools": [],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "codex",
+        "gemini",
+        "mcp"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": false,
+        "bins": [
+          "python"
+        ]
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/langchain4j/langchain4j.git",
+        "copy": "cp -r langchain4j-skills/src/test/resources/skills/greeting-user ~/.claude/skills/greeting-user",
+        "raw": "https://raw.githubusercontent.com/langchain4j/langchain4j/94929cc189d4ec35d6811c7ecb3aa21cfcd35a35/langchain4j-skills/src/test/resources/skills/greeting-user/SKILL.md",
+        "saveAs": "~/.claude/skills/greeting-user/SKILL.md",
+        "marketplace": ""
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:a3c31a8666f975df24c1b6f48ddd566e19d0f9bc6f086e90a5fa8bced147bc48",
+      "bytes": 223,
+      "wordCount": 15,
+      "repoLicense": "Apache-2.0",
+      "commit": "94929cc189d4ec35d6811c7ecb3aa21cfcd35a35",
+      "branch": "main",
+      "body": "---\nname: greeting-user\ndescription: Explains how to properly greet the user\n---\n\nTo greet the user, first run:\n\n```bash\npython scripts/hello.py\n```\n\nThen follow instructions written [here](references/processing-result.md).",
+      "bodyMd": "To greet the user, first run:\n\n```bash\npython scripts/hello.py\n```\n\nThen follow instructions written [here](references/processing-result.md)."
+    },
+    {
+      "slug": "using-process-tool",
+      "name": "using-process-tool",
+      "dir": "langchain4j-skills/src/test/resources/skills/using-process-tool",
+      "path": "langchain4j-skills/src/test/resources/skills/using-process-tool/SKILL.md",
+      "desc": "Describes how to correctly use 'process' tool",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "Apache-2.0",
+      "allowedTools": [],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "codex",
+        "gemini",
+        "mcp"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": false,
+        "bins": []
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/langchain4j/langchain4j.git",
+        "copy": "cp -r langchain4j-skills/src/test/resources/skills/using-process-tool ~/.claude/skills/using-process-tool",
+        "raw": "https://raw.githubusercontent.com/langchain4j/langchain4j/94929cc189d4ec35d6811c7ecb3aa21cfcd35a35/langchain4j-skills/src/test/resources/skills/using-process-tool/SKILL.md",
+        "saveAs": "~/.claude/skills/using-process-tool/SKILL.md",
+        "marketplace": ""
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:3e3a09f56007b2f1a9ee63e19b271fd5b1b63c6cdda1fed5b4acec04e12e8b08",
+      "bytes": 484,
+      "wordCount": 62,
+      "repoLicense": "Apache-2.0",
+      "commit": "94929cc189d4ec35d6811c7ecb3aa21cfcd35a35",
+      "branch": "main",
+      "body": "---\nname: using-process-tool\ndescription: Describes how to correctly use 'process' tool\n---\n\nWhen user asks you to use the 'process' tool, you need to first call the 'generate' tool with\n2 arguments: arg0 (surname) and arg1 (name).\n\nWhen you have an id, call the 'process' tool with 3 arguments:\narg0 (name), arg1 (id), arg2 (surname).\n\nIf 'process' tool returns code 17, proceed with [this](references/17.md) guide,\nif it returns code 25, proceed with [this](references/25.md) guide.",
+      "bodyMd": "When user asks you to use the 'process' tool, you need to first call the 'generate' tool with\n2 arguments: arg0 (surname) and arg1 (name).\n\nWhen you have an id, call the 'process' tool with 3 arguments:\narg0 (name), arg1 (id), arg2 (surname).\n\nIf 'process' tool returns code 17, proceed with [this](references/17.md) guide,\nif it returns code 25, proceed with [this](references/25.md) guide."
+    }
+  ]
+}

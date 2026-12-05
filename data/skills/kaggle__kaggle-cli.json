@@ -1,0 +1,50 @@
+{
+  "repo": "Kaggle/kaggle-cli",
+  "commit": "b1c259cf950700943f3b2f9c399e8092bdb7761d",
+  "branch": "main",
+  "fetchedAt": "2026-12-05T06:35:22.311Z",
+  "parseFail": 0,
+  "skills": [
+    {
+      "slug": "skills",
+      "name": "kaggle-cli",
+      "dir": "skills",
+      "path": "skills/SKILL.md",
+      "desc": "Use the local Kaggle CLI skill for command guidance, workflows, and troubleshooting across competitions, datasets, kernels/notebooks, models, model variations and versions, inbox file uploads, forums/discussions, benchmarks, configuration, OAuth/API-token authentication, and accelerator quota. Activate this skill when the user asks about kaggle CLI commands, examples, flags, metadata files, download/upload flows, submissions, benchmark tasks, or Kaggle CLI behavior.",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "Apache-2.0",
+      "allowedTools": [],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "gemini"
+      ],
+      "requires": {
+        "apiKey": true,
+        "network": false,
+        "bins": [
+          "pip"
+        ]
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/Kaggle/kaggle-cli.git",
+        "copy": "cp -r skills ~/.claude/skills/skills",
+        "raw": "https://raw.githubusercontent.com/Kaggle/kaggle-cli/b1c259cf950700943f3b2f9c399e8092bdb7761d/skills/SKILL.md",
+        "saveAs": "~/.claude/skills/skills/SKILL.md",
+        "marketplace": ""
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:b33dc3fb675dc242cafcb3c6ef1e183f60c33f09db86254fbb58c20c5fc3f023",
+      "bytes": 4318,
+      "wordCount": 479,
+      "repoLicense": "Apache-2.0",
+      "commit": "b1c259cf950700943f3b2f9c399e8092bdb7761d",
+      "branch": "main",
+      "body": "---\nname: kaggle-cli\ndescription: >\n  Use the local Kaggle CLI skill for command guidance, workflows, and\n  troubleshooting across competitions, datasets, kernels/notebooks, models,\n  model variations and versions, inbox file uploads, forums/discussions,\n  benchmarks, configuration, OAuth/API-token authentication, and accelerator\n  quota. Activate this skill when the user asks about kaggle CLI commands,\n  examples, flags, metadata files, download/upload flows, submissions,\n  benchmark tasks, or Kaggle CLI behavior.\n---\n\n# Kaggle CLI\n\nUse this skill to answer or operate on the `kaggle` command-line tool. Treat\nthis skill and its references as the available command guide.\n\n## Quick Start\n\n```bash\npip install kaggle\nkaggle --help\n```\n\nAuthentication options:\n\n```bash\nkaggle auth login\n# or set KAGGLE_API_TOKEN\n# or place an access token in ~/.kaggle/access_token\n# or use legacy ~/.kaggle/kaggle.json credentials\n```\n\n## Command Tree\n\n```text\nkaggle\n├── competitions | c\n│   ├── list, files, download, submit, submissions, leaderboard\n│   ├── team-submissions, episodes, replay, logs, pages\n│   └── topics {list, show}, topic-messages\n├── datasets | d\n│   ├── list, files, download, init, create, version\n│   ├── metadata, status, delete\n│   └── topics {list, show}\n├── kernels | k\n│   └── list, files, init, push|update, pull|get, output, status, logs, delete\n├── models | m\n│   ├── list, init, create, get, update, delete\n│   ├── topics {list, show}\n│   └── variations | instances | v | i\n│       ├── get, init, create, files, list, update, delete\n│       └── versions | v {list, create, download, files, delete}\n├── files {upload}\n├── forums | f {list, topics {list, show}}\n├── benchmarks | b\n│   ├── auth, init\n│   ├── tasks | t {push, run, list, status, download, log|logs, models, delete, publish}\n│   └── topics {list, show}\n├── config {view, set, unset}\n├── auth {login, print-access-token, revoke}\n├── quota\n└── search\n```\n\nNote: the CLI accepts aliases such as `kernels get` for `kernels pull` and\n`kernels update` for `kernels push`. Do not recommend\n`models variations versions init`; use `models variations init` for variation\nmetadata instead.\n\n## Reference Map\n\nRead only the reference needed for the user's task:\n\n- [Competitions](references/competitions.md) - competition discovery, files, downloads, submissions, leaderboards, simulations, pages, topics.\n- [Datasets](references/datasets.md) - dataset search, files, downloads, metadata, create/version/status/delete, topics.\n- [Kernels](references/kernels.md) - notebook/script discovery, metadata, push/pull, outputs, status, logs, delete.\n- [Models](references/models.md) - model records, metadata, create/get/update/delete, model topics.\n- [Model Variations](references/model_variations.md) - create and manage framework-specific model variations.\n- [Model Variation Versions](references/model_variations_versions.md) - create, list, download, inspect, and delete variation versions.\n- [Files](references/files.md) - inbox uploads, resumable uploads, directory compression behavior.\n- [Forums](references/forums.md) - global discussion forums, topics, and comments.\n- [Benchmarks](references/benchmarks.md) - benchmark auth/init, task push/run/status/download/log/model flows, benchmark topics.\n- [Configuration](references/configuration.md) - config file, default path, proxy, default competition.\n- [Authentication](references/auth.md) - OAuth login, access token printing, revocation, token/key sources.\n- [Quota](references/quota.md) - weekly GPU/TPU accelerator quota.\n- [Search](references/search.md) - unified cross-content search over competitions, datasets, notebooks, models, users, and discussions.\n\n## Operating Guidance\n\n- Read only the reference needed for the user's task.\n- Prefer `kaggle <group> --help` or `kaggle <group> <command> --help` when a flag\n  is uncertain in the installed CLI.\n- For metadata files, prefer the relevant `init` command to generate a starter\n  file before editing it.\n- Do not invent commands that are not listed in this skill. If live `--help`\n  output differs, report it as a version-specific difference.\n",
+      "bodyMd": "# Kaggle CLI\n\nUse this skill to answer or operate on the `kaggle` command-line tool. Treat\nthis skill and its references as the available command guide.\n\n## Quick Start\n\n```bash\npip install kaggle\nkaggle --help\n```\n\nAuthentication options:\n\n```bash\nkaggle auth login\n# or set KAGGLE_API_TOKEN\n# or place an access token in ~/.kaggle/access_token\n# or use legacy ~/.kaggle/kaggle.json credentials\n```\n\n## Command Tree\n\n```text\nkaggle\n├── competitions | c\n│   ├── list, files, download, submit, submissions, leaderboard\n│   ├── team-submissions, episodes, replay, logs, pages\n│   └── topics {list, show}, topic-messages\n├── datasets | d\n│   ├── list, files, download, init, create, version\n│   ├── metadata, status, delete\n│   └── topics {list, show}\n├── kernels | k\n│   └── list, files, init, push|update, pull|get, output, status, logs, delete\n├── models | m\n│   ├── list, init, create, get, update, delete\n│   ├── topics {list, show}\n│   └── variations | instances | v | i\n│       ├── get, init, create, files, list, update, delete\n│       └── versions | v {list, create, download, files, delete}\n├── files {upload}\n├── forums | f {list, topics {list, show}}\n├── benchmarks | b\n│   ├── auth, init\n│   ├── tasks | t {push, run, list, status, download, log|logs, models, delete, publish}\n│   └── topics {list, show}\n├── config {view, set, unset}\n├── auth {login, print-access-token, revoke}\n├── quota\n└── search\n```\n\nNote: the CLI accepts aliases such as `kernels get` for `kernels pull` and\n`kernels update` for `kernels push`. Do not recommend\n`models variations versions init`; use `models variations init` for variation\nmetadata instead.\n\n## Reference Map\n\nRead only the reference needed for the user's task:\n\n- [Competitions](references/competitions.md) - competition discovery, files, downloads, submissions, leaderboards, simulations, pages, topics.\n- [Datasets](references/datasets.md) - dataset search, files, downloads, metadata, create/version/status/delete, topics.\n- [Kernels](references/kernels.md) - notebook/script discovery, metadata, push/pull, outputs, status, logs, delete.\n- [Models](references/models.md) - model records, metadata, create/get/update/delete, model topics.\n- [Model Variations](references/model_variations.md) - create and manage framework-specific model variations.\n- [Model Variation Versions](references/model_variations_versions.md) - create, list, download, inspect, and delete variation versions.\n- [Files](references/files.md) - inbox uploads, resumable uploads, directory compression behavior.\n- [Forums](references/forums.md) - global discussion forums, topics, and comments.\n- [Benchmarks](references/benchmarks.md) - benchmark auth/init, task push/run/status/download/log/model flows, benchmark topics.\n- [Configuration](references/configuration.md) - config file, default path, proxy, default competition.\n- [Authentication](references/auth.md) - OAuth login, access token printing, revocation, token/key sources.\n- [Quota](references/quota.md) - weekly GPU/TPU accelerator quota.\n- [Search](references/search.md) - unified cross-content search over competitions, datasets, notebooks, models, users, and discussions.\n\n## Operating Guidance\n\n- Read only the reference needed for the user's task.\n- Prefer `kaggle <group> --help` or `kaggle <group> <command> --help` when a flag\n  is uncertain in the installed CLI.\n- For metadata files, prefer the relevant `init` command to generate a starter\n  file before editing it.\n- Do not invent commands that are not listed in this skill. If live `--help`\n  output differs, report it as a version-specific difference.\n"
+    }
+  ]
+}

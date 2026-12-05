@@ -1,0 +1,493 @@
+{
+  "repo": "amit-nayar/android-adb-skill",
+  "commit": "70f9576863d90f787ff97b01544e8b6f058f6d5b",
+  "branch": "main",
+  "fetchedAt": "2026-12-05T06:36:25.004Z",
+  "parseFail": 0,
+  "skills": [
+    {
+      "slug": "android-debug",
+      "name": "android-debug",
+      "dir": "skills/android-debug",
+      "path": "skills/android-debug/SKILL.md",
+      "desc": "Debug Android issues using android-adb device, screenshot, app, and debug commands.",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "MIT",
+      "allowedTools": [
+        "Bash(android-adb:*), Bash(adb:*)"
+      ],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "mcp"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": false,
+        "bins": []
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/amit-nayar/android-adb-skill.git",
+        "copy": "cp -r skills/android-debug ~/.claude/skills/android-debug",
+        "raw": "https://raw.githubusercontent.com/amit-nayar/android-adb-skill/70f9576863d90f787ff97b01544e8b6f058f6d5b/skills/android-debug/SKILL.md",
+        "saveAs": "~/.claude/skills/android-debug/SKILL.md",
+        "marketplace": "/plugin marketplace add amit-nayar/android-adb-skill"
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:000d701be90febe1ae72888fe74a87126c01d6fc6cd352c05ef7f50339b46cb6",
+      "bytes": 935,
+      "wordCount": 111,
+      "repoLicense": "MIT",
+      "commit": "70f9576863d90f787ff97b01544e8b6f058f6d5b",
+      "branch": "main",
+      "body": "---\nname: android-debug\ndescription: Debug Android issues using android-adb device, screenshot, app, and debug commands.\nallowed-tools: Bash(android-adb:*), Bash(adb:*)\nargument-hint: issue to investigate\n---\n\nDebugging workflow:\n\n1. Collect context with `android-adb device info --json`, `android-adb app current --json`, and `android-adb screenshot --json`.\n2. If reproducing a bug, clear logs first with `android-adb debug clear-logs --json`.\n3. Collect logs with `android-adb debug logs --json`, adding `--package` and `--level` when relevant. `--package` only works while the app is running; after a crash, omit it and use `--level E` to find the `AndroidRuntime` stack trace.\n4. Correlate the logs with the current screen and the user's report.\n5. Report:\n   - what happened\n   - the strongest evidence\n   - likely root cause\n   - the next debugging step\n\nUse raw `adb` only for diagnostics not yet covered by the command layer.\n",
+      "bodyMd": "Debugging workflow:\n\n1. Collect context with `android-adb device info --json`, `android-adb app current --json`, and `android-adb screenshot --json`.\n2. If reproducing a bug, clear logs first with `android-adb debug clear-logs --json`.\n3. Collect logs with `android-adb debug logs --json`, adding `--package` and `--level` when relevant. `--package` only works while the app is running; after a crash, omit it and use `--level E` to find the `AndroidRuntime` stack trace.\n4. Correlate the logs with the current screen and the user's report.\n5. Report:\n   - what happened\n   - the strongest evidence\n   - likely root cause\n   - the next debugging step\n\nUse raw `adb` only for diagnostics not yet covered by the command layer.\n"
+    },
+    {
+      "slug": "android-device",
+      "name": "android-device",
+      "dir": "skills/android-device",
+      "path": "skills/android-device/SKILL.md",
+      "desc": "Manage Android devices and emulators through android-adb device commands.",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "MIT",
+      "allowedTools": [
+        "Bash(android-adb:*), Bash(adb:*), Bash(emulator:*)"
+      ],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "mcp"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": false,
+        "bins": []
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/amit-nayar/android-adb-skill.git",
+        "copy": "cp -r skills/android-device ~/.claude/skills/android-device",
+        "raw": "https://raw.githubusercontent.com/amit-nayar/android-adb-skill/70f9576863d90f787ff97b01544e8b6f058f6d5b/skills/android-device/SKILL.md",
+        "saveAs": "~/.claude/skills/android-device/SKILL.md",
+        "marketplace": "/plugin marketplace add amit-nayar/android-adb-skill"
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:cdb0dbf68b2e227e56980ff940cb27ec76521d5618e27ec5f0192de1ab2e950c",
+      "bytes": 633,
+      "wordCount": 57,
+      "repoLicense": "MIT",
+      "commit": "70f9576863d90f787ff97b01544e8b6f058f6d5b",
+      "branch": "main",
+      "body": "---\nname: android-device\ndescription: Manage Android devices and emulators through android-adb device commands.\nallowed-tools: Bash(android-adb:*), Bash(adb:*), Bash(emulator:*)\nargument-hint: device or emulator action to perform\n---\n\nUse:\n\n- `android-adb device list --json`\n- `android-adb device info --json`\n- `android-adb device avds --json`\n- `android-adb device start-emulator --avd-name ... --json`\n\nGuidelines:\n\n1. Report connected devices first when the request is ambiguous.\n2. Use explicit device IDs when multiple devices are attached.\n3. After starting an emulator, wait for boot completion before handing control back.\n",
+      "bodyMd": "Use:\n\n- `android-adb device list --json`\n- `android-adb device info --json`\n- `android-adb device avds --json`\n- `android-adb device start-emulator --avd-name ... --json`\n\nGuidelines:\n\n1. Report connected devices first when the request is ambiguous.\n2. Use explicit device IDs when multiple devices are attached.\n3. After starting an emulator, wait for boot completion before handing control back.\n"
+    },
+    {
+      "slug": "android-gesture",
+      "name": "android-gesture",
+      "dir": "skills/android-gesture",
+      "path": "skills/android-gesture/SKILL.md",
+      "desc": "Perform Android gestures through android-adb input commands.",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "MIT",
+      "allowedTools": [
+        "Bash(android-adb:*), Bash(adb:*)"
+      ],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "mcp"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": false,
+        "bins": []
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/amit-nayar/android-adb-skill.git",
+        "copy": "cp -r skills/android-gesture ~/.claude/skills/android-gesture",
+        "raw": "https://raw.githubusercontent.com/amit-nayar/android-adb-skill/70f9576863d90f787ff97b01544e8b6f058f6d5b/skills/android-gesture/SKILL.md",
+        "saveAs": "~/.claude/skills/android-gesture/SKILL.md",
+        "marketplace": "/plugin marketplace add amit-nayar/android-adb-skill"
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:5718c01892e94719cf220b3984375b40e073314b7c13f9750fea8d558e789fa8",
+      "bytes": 634,
+      "wordCount": 74,
+      "repoLicense": "MIT",
+      "commit": "70f9576863d90f787ff97b01544e8b6f058f6d5b",
+      "branch": "main",
+      "body": "---\nname: android-gesture\ndescription: Perform Android gestures through android-adb input commands.\nallowed-tools: Bash(android-adb:*), Bash(adb:*)\nargument-hint: gesture to perform\n---\n\nMap requests to command-layer actions:\n\n- tap: `input tap`\n- double tap: `input double-tap` (one command, so the taps land close enough together)\n- long press: `input swipe` from a point to itself with a long duration, for example `--duration 800`\n- swipe / drag: `input swipe`\n\nIf the user names an element instead of coordinates, resolve it first with `ui find` or `input tap-element`.\n\nAfter the gesture, verify with `ui dump` or `screenshot`.\n",
+      "bodyMd": "Map requests to command-layer actions:\n\n- tap: `input tap`\n- double tap: `input double-tap` (one command, so the taps land close enough together)\n- long press: `input swipe` from a point to itself with a long duration, for example `--duration 800`\n- swipe / drag: `input swipe`\n\nIf the user names an element instead of coordinates, resolve it first with `ui find` or `input tap-element`.\n\nAfter the gesture, verify with `ui dump` or `screenshot`.\n"
+    },
+    {
+      "slug": "android-install",
+      "name": "android-install",
+      "dir": "skills/android-install",
+      "path": "skills/android-install/SKILL.md",
+      "desc": "Install and launch an Android APK through android-adb app commands.",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "MIT",
+      "allowedTools": [
+        "Bash(android-adb:*), Bash(adb:*), Glob"
+      ],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "mcp"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": false,
+        "bins": []
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/amit-nayar/android-adb-skill.git",
+        "copy": "cp -r skills/android-install ~/.claude/skills/android-install",
+        "raw": "https://raw.githubusercontent.com/amit-nayar/android-adb-skill/70f9576863d90f787ff97b01544e8b6f058f6d5b/skills/android-install/SKILL.md",
+        "saveAs": "~/.claude/skills/android-install/SKILL.md",
+        "marketplace": "/plugin marketplace add amit-nayar/android-adb-skill"
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:cd2e0d0891eb84152e540c0248994c35ae69fc9ea018eb80308aa7377012f183",
+      "bytes": 946,
+      "wordCount": 111,
+      "repoLicense": "MIT",
+      "commit": "70f9576863d90f787ff97b01544e8b6f058f6d5b",
+      "branch": "main",
+      "body": "---\nname: android-install\ndescription: Install and launch an Android APK through android-adb app commands.\nallowed-tools: Bash(android-adb:*), Bash(adb:*), Glob\nargument-hint: path or name of the APK to install\n---\n\nInstall flow:\n\n1. Resolve the APK path with `Glob` if needed.\n2. Run `android-adb app install --apk <path> --json`.\n3. If the command returns a package name, launch it with `android-adb app launch --package <package> --json`.\n4. If the package name is unknown, stop and ask for it instead of guessing.\n5. Verify launch with `android-adb app current --json` and `android-adb screenshot --json`.\n\nDo not infer the package from unrelated shell output such as a recent package list.\n\nTo reset state between runs, use `android-adb app stop --package <package> --json` (force-stop) or `android-adb app clear-data --package <package> --json` (also wipes data). Remove the app with `android-adb app uninstall --package <package> --json`.\n",
+      "bodyMd": "Install flow:\n\n1. Resolve the APK path with `Glob` if needed.\n2. Run `android-adb app install --apk <path> --json`.\n3. If the command returns a package name, launch it with `android-adb app launch --package <package> --json`.\n4. If the package name is unknown, stop and ask for it instead of guessing.\n5. Verify launch with `android-adb app current --json` and `android-adb screenshot --json`.\n\nDo not infer the package from unrelated shell output such as a recent package list.\n\nTo reset state between runs, use `android-adb app stop --package <package> --json` (force-stop) or `android-adb app clear-data --package <package> --json` (also wipes data). Remove the app with `android-adb app uninstall --package <package> --json`.\n"
+    },
+    {
+      "slug": "android-navigate",
+      "name": "android-navigate",
+      "dir": "skills/android-navigate",
+      "path": "skills/android-navigate/SKILL.md",
+      "desc": "Navigate to a target Android screen by chaining android-adb UI, input, wait, and screenshot commands.",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "MIT",
+      "allowedTools": [
+        "Bash(android-adb:*), Bash(adb:*)"
+      ],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "mcp"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": false,
+        "bins": []
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/amit-nayar/android-adb-skill.git",
+        "copy": "cp -r skills/android-navigate ~/.claude/skills/android-navigate",
+        "raw": "https://raw.githubusercontent.com/amit-nayar/android-adb-skill/70f9576863d90f787ff97b01544e8b6f058f6d5b/skills/android-navigate/SKILL.md",
+        "saveAs": "~/.claude/skills/android-navigate/SKILL.md",
+        "marketplace": "/plugin marketplace add amit-nayar/android-adb-skill"
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:58fcf00fe2d9db59a3ced1986253c6c7d328071dc80458bb645f4398e95ce83f",
+      "bytes": 723,
+      "wordCount": 75,
+      "repoLicense": "MIT",
+      "commit": "70f9576863d90f787ff97b01544e8b6f058f6d5b",
+      "branch": "main",
+      "body": "---\nname: android-navigate\ndescription: Navigate to a target Android screen by chaining android-adb UI, input, wait, and screenshot commands.\nallowed-tools: Bash(android-adb:*), Bash(adb:*)\nargument-hint: destination to reach on the device\n---\n\nNavigation workflow:\n\n1. Establish current state with `android-adb ui dump --json` and optionally `android-adb screenshot --json`.\n2. Break the destination into discrete steps.\n3. For each step:\n   - find the target with `ui find`\n   - interact with `input tap-element` or another `input` command\n   - verify with `wait element` or `ui dump`\n4. If a target is off-screen, use `scroll find`.\n5. Finish with a final verification screenshot or UI dump and report where you landed.\n",
+      "bodyMd": "Navigation workflow:\n\n1. Establish current state with `android-adb ui dump --json` and optionally `android-adb screenshot --json`.\n2. Break the destination into discrete steps.\n3. For each step:\n   - find the target with `ui find`\n   - interact with `input tap-element` or another `input` command\n   - verify with `wait element` or `ui dump`\n4. If a target is off-screen, use `scroll find`.\n5. Finish with a final verification screenshot or UI dump and report where you landed.\n"
+    },
+    {
+      "slug": "android-screenshot",
+      "name": "android-screenshot",
+      "dir": "skills/android-screenshot",
+      "path": "skills/android-screenshot/SKILL.md",
+      "desc": "Capture an Android screenshot through android-adb and analyze the result.",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "MIT",
+      "allowedTools": [
+        "Bash(android-adb:*), Bash(adb:*)"
+      ],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "mcp"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": false,
+        "bins": []
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/amit-nayar/android-adb-skill.git",
+        "copy": "cp -r skills/android-screenshot ~/.claude/skills/android-screenshot",
+        "raw": "https://raw.githubusercontent.com/amit-nayar/android-adb-skill/70f9576863d90f787ff97b01544e8b6f058f6d5b/skills/android-screenshot/SKILL.md",
+        "saveAs": "~/.claude/skills/android-screenshot/SKILL.md",
+        "marketplace": "/plugin marketplace add amit-nayar/android-adb-skill"
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:a0b8652f57c3c38007df205761cf237de26d717a7c57970f67407133a43dd895",
+      "bytes": 636,
+      "wordCount": 68,
+      "repoLicense": "MIT",
+      "commit": "70f9576863d90f787ff97b01544e8b6f058f6d5b",
+      "branch": "main",
+      "body": "---\nname: android-screenshot\ndescription: Capture an Android screenshot through android-adb and analyze the result.\nallowed-tools: Bash(android-adb:*), Bash(adb:*)\nargument-hint: what to inspect on the current screen\n---\n\nPreferred flow:\n\n1. Run `android-adb screenshot --json`.\n2. If the user asked for visual analysis, inspect the saved image with the agent's local image-view capability if available.\n3. If you need precise element data, also run `android-adb ui dump --json`.\n4. Report what is visible and answer the user's question.\n\nIf the command layer fails for screenshot capture, fall back to raw `adb` only as a last resort.\n",
+      "bodyMd": "Preferred flow:\n\n1. Run `android-adb screenshot --json`.\n2. If the user asked for visual analysis, inspect the saved image with the agent's local image-view capability if available.\n3. If you need precise element data, also run `android-adb ui dump --json`.\n4. Report what is visible and answer the user's question.\n\nIf the command layer fails for screenshot capture, fall back to raw `adb` only as a last resort.\n"
+    },
+    {
+      "slug": "android-scroll",
+      "name": "android-scroll",
+      "dir": "skills/android-scroll",
+      "path": "skills/android-scroll/SKILL.md",
+      "desc": "Scroll until an Android element is visible by using android-adb scroll find.",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "MIT",
+      "allowedTools": [
+        "Bash(android-adb:*), Bash(adb:*)"
+      ],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "mcp"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": false,
+        "bins": []
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/amit-nayar/android-adb-skill.git",
+        "copy": "cp -r skills/android-scroll ~/.claude/skills/android-scroll",
+        "raw": "https://raw.githubusercontent.com/amit-nayar/android-adb-skill/70f9576863d90f787ff97b01544e8b6f058f6d5b/skills/android-scroll/SKILL.md",
+        "saveAs": "~/.claude/skills/android-scroll/SKILL.md",
+        "marketplace": "/plugin marketplace add amit-nayar/android-adb-skill"
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:dc4d7b7875ef39253a046281f6c4d1e1caa16eda933edc07417a42385a533622",
+      "bytes": 1046,
+      "wordCount": 126,
+      "repoLicense": "MIT",
+      "commit": "70f9576863d90f787ff97b01544e8b6f058f6d5b",
+      "branch": "main",
+      "body": "---\nname: android-scroll\ndescription: Scroll until an Android element is visible by using android-adb scroll find.\nallowed-tools: Bash(android-adb:*), Bash(adb:*)\nargument-hint: element to find while scrolling\n---\n\nUse `android-adb scroll find --by ... --value ... --json`.\n\nOptions:\n\n- `--direction down|up|left|right` sets which way to reveal content (default `down`). Use `left`/`right` for carousels and tabs.\n- `--container-by ... --container-value ...` scrolls inside one element (a list, a carousel) instead of the whole screen. Find the container's `resource-id` with `ui dump` first; scrollable elements have `\"scrollable\": true`.\n- `--exact` requires the whole text to match, so \"Log\" does not find \"Logout\".\n\nGuidelines:\n\n1. Choose the selector that best matches the request.\n2. Report how many scrolls were needed and what element was found.\n3. If the element is still missing, say so explicitly and summarize what you observed instead.\n4. If the user likely wants to interact with the found element, follow with `input tap-element`.\n",
+      "bodyMd": "Use `android-adb scroll find --by ... --value ... --json`.\n\nOptions:\n\n- `--direction down|up|left|right` sets which way to reveal content (default `down`). Use `left`/`right` for carousels and tabs.\n- `--container-by ... --container-value ...` scrolls inside one element (a list, a carousel) instead of the whole screen. Find the container's `resource-id` with `ui dump` first; scrollable elements have `\"scrollable\": true`.\n- `--exact` requires the whole text to match, so \"Log\" does not find \"Logout\".\n\nGuidelines:\n\n1. Choose the selector that best matches the request.\n2. Report how many scrolls were needed and what element was found.\n3. If the element is still missing, say so explicitly and summarize what you observed instead.\n4. If the user likely wants to interact with the found element, follow with `input tap-element`.\n"
+    },
+    {
+      "slug": "android-tap",
+      "name": "android-tap",
+      "dir": "skills/android-tap",
+      "path": "skills/android-tap/SKILL.md",
+      "desc": "Tap Android elements or coordinates through android-adb input commands.",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "MIT",
+      "allowedTools": [
+        "Bash(android-adb:*), Bash(adb:*)"
+      ],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "mcp"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": false,
+        "bins": []
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/amit-nayar/android-adb-skill.git",
+        "copy": "cp -r skills/android-tap ~/.claude/skills/android-tap",
+        "raw": "https://raw.githubusercontent.com/amit-nayar/android-adb-skill/70f9576863d90f787ff97b01544e8b6f058f6d5b/skills/android-tap/SKILL.md",
+        "saveAs": "~/.claude/skills/android-tap/SKILL.md",
+        "marketplace": "/plugin marketplace add amit-nayar/android-adb-skill"
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:397e8cb237b2c3c6d5239b8bb66518782b80d8ef0bedadcf0b32c0556995f6ac",
+      "bytes": 741,
+      "wordCount": 85,
+      "repoLicense": "MIT",
+      "commit": "70f9576863d90f787ff97b01544e8b6f058f6d5b",
+      "branch": "main",
+      "body": "---\nname: android-tap\ndescription: Tap Android elements or coordinates through android-adb input commands.\nallowed-tools: Bash(android-adb:*), Bash(adb:*)\nargument-hint: element or coordinates to tap\n---\n\nDefault to semantic tapping:\n\n1. If the target is described by text, resource-id, or content description, run `android-adb input tap-element ... --json`. Add `--exact` when the label is short or a prefix of other labels (\"Log\" vs \"Logout\").\n2. If the user gave coordinates, run `android-adb input tap --x ... --y ... --json`.\n3. After tapping, verify the result with `android-adb ui dump --json` or `android-adb wait element ... --json`.\n\nIf the target is not visible, switch to `android-scroll` before falling back to raw coordinates.\n",
+      "bodyMd": "Default to semantic tapping:\n\n1. If the target is described by text, resource-id, or content description, run `android-adb input tap-element ... --json`. Add `--exact` when the label is short or a prefix of other labels (\"Log\" vs \"Logout\").\n2. If the user gave coordinates, run `android-adb input tap --x ... --y ... --json`.\n3. After tapping, verify the result with `android-adb ui dump --json` or `android-adb wait element ... --json`.\n\nIf the target is not visible, switch to `android-scroll` before falling back to raw coordinates.\n"
+    },
+    {
+      "slug": "android-test",
+      "name": "android-test",
+      "dir": "skills/android-test",
+      "path": "skills/android-test/SKILL.md",
+      "desc": "Execute a multi-step Android test flow using android-adb and report evidence-backed pass/fail results.",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "MIT",
+      "allowedTools": [
+        "Bash(android-adb:*), Bash(adb:*), Glob"
+      ],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "mcp"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": false,
+        "bins": []
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/amit-nayar/android-adb-skill.git",
+        "copy": "cp -r skills/android-test ~/.claude/skills/android-test",
+        "raw": "https://raw.githubusercontent.com/amit-nayar/android-adb-skill/70f9576863d90f787ff97b01544e8b6f058f6d5b/skills/android-test/SKILL.md",
+        "saveAs": "~/.claude/skills/android-test/SKILL.md",
+        "marketplace": "/plugin marketplace add amit-nayar/android-adb-skill"
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:9664208981cad16c61647c838a3f15f8c6663f698f86eb963ba2293b33883dc9",
+      "bytes": 914,
+      "wordCount": 97,
+      "repoLicense": "MIT",
+      "commit": "70f9576863d90f787ff97b01544e8b6f058f6d5b",
+      "branch": "main",
+      "body": "---\nname: android-test\ndescription: Execute a multi-step Android test flow using android-adb and report evidence-backed pass/fail results.\nallowed-tools: Bash(android-adb:*), Bash(adb:*), Glob\nargument-hint: test flow to run\n---\n\nTesting workflow:\n\n1. If the flow needs a clean start, reset the app with `android-adb app clear-data --package <package> --json`. Clear logs with `android-adb debug clear-logs --json`.\n2. Capture the starting state with `android-adb screenshot --out /tmp/android-test-start.png --json`.\n3. Break the flow into explicit steps.\n4. Execute each step through the command layer and verify after each action.\n5. Save evidence screenshots at meaningful checkpoints.\n6. Collect logs with `android-adb debug logs --json`.\n7. Report pass/fail with concrete evidence from command output, screenshots, and logs.\n\nDo not claim success from intent alone. Every step needs observable confirmation.\n",
+      "bodyMd": "Testing workflow:\n\n1. If the flow needs a clean start, reset the app with `android-adb app clear-data --package <package> --json`. Clear logs with `android-adb debug clear-logs --json`.\n2. Capture the starting state with `android-adb screenshot --out /tmp/android-test-start.png --json`.\n3. Break the flow into explicit steps.\n4. Execute each step through the command layer and verify after each action.\n5. Save evidence screenshots at meaningful checkpoints.\n6. Collect logs with `android-adb debug logs --json`.\n7. Report pass/fail with concrete evidence from command output, screenshots, and logs.\n\nDo not claim success from intent alone. Every step needs observable confirmation.\n"
+    },
+    {
+      "slug": "android-ui",
+      "name": "android-ui",
+      "dir": "skills/android-ui",
+      "path": "skills/android-ui/SKILL.md",
+      "desc": "Inspect the Android UI hierarchy through android-adb ui dump and ui find.",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "MIT",
+      "allowedTools": [
+        "Bash(android-adb:*), Bash(adb:*)"
+      ],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "mcp"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": false,
+        "bins": []
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/amit-nayar/android-adb-skill.git",
+        "copy": "cp -r skills/android-ui ~/.claude/skills/android-ui",
+        "raw": "https://raw.githubusercontent.com/amit-nayar/android-adb-skill/70f9576863d90f787ff97b01544e8b6f058f6d5b/skills/android-ui/SKILL.md",
+        "saveAs": "~/.claude/skills/android-ui/SKILL.md",
+        "marketplace": "/plugin marketplace add amit-nayar/android-adb-skill"
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:bc7c3fcdea4fcaf16d8892b68e13379e791ca16695f79f6680341851e84a2487",
+      "bytes": 727,
+      "wordCount": 77,
+      "repoLicense": "MIT",
+      "commit": "70f9576863d90f787ff97b01544e8b6f058f6d5b",
+      "branch": "main",
+      "body": "---\nname: android-ui\ndescription: Inspect the Android UI hierarchy through android-adb ui dump and ui find.\nallowed-tools: Bash(android-adb:*), Bash(adb:*)\nargument-hint: optional element or screen details to inspect\n---\n\nUse:\n\n- `android-adb ui dump --json` for an overview\n- `android-adb ui find --by ... --value ... --json` for a specific element\n\nGuidelines:\n\n1. Prefer `resource-id`, then `text`, then `content-desc`.\n2. Report the best match plus any ambiguity if there are multiple matches. Use `--exact` to match the whole text instead of a substring.\n3. Include bounds, center coordinates, clickable/enabled state, and class when relevant.\n4. If the element is missing, suggest `android-scroll` or a different screen.\n",
+      "bodyMd": "Use:\n\n- `android-adb ui dump --json` for an overview\n- `android-adb ui find --by ... --value ... --json` for a specific element\n\nGuidelines:\n\n1. Prefer `resource-id`, then `text`, then `content-desc`.\n2. Report the best match plus any ambiguity if there are multiple matches. Use `--exact` to match the whole text instead of a substring.\n3. Include bounds, center coordinates, clickable/enabled state, and class when relevant.\n4. If the element is missing, suggest `android-scroll` or a different screen.\n"
+    },
+    {
+      "slug": "android",
+      "name": "android",
+      "dir": "skills/android",
+      "path": "skills/android/SKILL.md",
+      "desc": "General-purpose Android automation. Use for multi-step Android tasks that should be executed through the local android-adb command layer instead of raw adb.",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "MIT",
+      "allowedTools": [
+        "Bash(android-adb:*), Bash(adb:*), Glob"
+      ],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "mcp"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": false,
+        "bins": []
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/amit-nayar/android-adb-skill.git",
+        "copy": "cp -r skills/android ~/.claude/skills/android",
+        "raw": "https://raw.githubusercontent.com/amit-nayar/android-adb-skill/70f9576863d90f787ff97b01544e8b6f058f6d5b/skills/android/SKILL.md",
+        "saveAs": "~/.claude/skills/android/SKILL.md",
+        "marketplace": "/plugin marketplace add amit-nayar/android-adb-skill"
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:1f643692e99fd0a12ed6d5f0b47a864de5bc4026f9bcc4b9c1c8b98ce25b0be8",
+      "bytes": 1129,
+      "wordCount": 128,
+      "repoLicense": "MIT",
+      "commit": "70f9576863d90f787ff97b01544e8b6f058f6d5b",
+      "branch": "main",
+      "body": "---\nname: android\ndescription: General-purpose Android automation. Use for multi-step Android tasks that should be executed through the local android-adb command layer instead of raw adb.\nallowed-tools: Bash(android-adb:*), Bash(adb:*), Glob\nargument-hint: what you want to do on the Android device\n---\n\nUse `android-adb` as the default execution layer. Run `android-adb guide contract` for the full command surface, or `android-adb <group> --help` for one command group.\n\nWorkflow:\n\n1. Start with `android-adb device list --json`.\n2. If multiple devices are attached and the user did not choose one, stop and ask.\n3. Break the request into steps and route each step to the right command family:\n   - screenshots: `screenshot`\n   - UI inspection: `ui dump`, `ui find`\n   - interaction: `input ...`\n   - waits: `wait element`\n   - scrolling: `scroll find`\n   - app lifecycle: `app ...`\n   - logs: `debug ...`\n4. Prefer `--json` and reason from structured output.\n5. After every interaction, verify with `ui dump`, `wait element`, or `screenshot`.\n\nFallback to raw `adb` only if the command layer cannot do the required operation.\n",
+      "bodyMd": "Use `android-adb` as the default execution layer. Run `android-adb guide contract` for the full command surface, or `android-adb <group> --help` for one command group.\n\nWorkflow:\n\n1. Start with `android-adb device list --json`.\n2. If multiple devices are attached and the user did not choose one, stop and ask.\n3. Break the request into steps and route each step to the right command family:\n   - screenshots: `screenshot`\n   - UI inspection: `ui dump`, `ui find`\n   - interaction: `input ...`\n   - waits: `wait element`\n   - scrolling: `scroll find`\n   - app lifecycle: `app ...`\n   - logs: `debug ...`\n4. Prefer `--json` and reason from structured output.\n5. After every interaction, verify with `ui dump`, `wait element`, or `screenshot`.\n\nFallback to raw `adb` only if the command layer cannot do the required operation.\n"
+    }
+  ]
+}

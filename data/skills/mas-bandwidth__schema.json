@@ -1,0 +1,56 @@
+{
+  "repo": "mas-bandwidth/schema",
+  "commit": "3267e4107b5cce2668d5456872b01d4908791f52",
+  "branch": "main",
+  "fetchedAt": "2026-12-05T06:36:11.861Z",
+  "parseFail": 0,
+  "skills": [
+    {
+      "slug": "schema",
+      "name": "schema",
+      "dir": "skills/schema",
+      "path": "skills/schema/SKILL.md",
+      "desc": "Use when writing or changing .schema files, or generating serialization code for games with the schema compiler (packets, backend messages, save games, config, cooked assets) in C, C++, C#, Dart, Elixir, Go, Goose, Java, JavaScript, Lobster, Lua, Luau, Moo, Python, Ruby, Rust or Squirrel.",
+      "descZh": "",
+      "triggers": [
+        "writing",
+        "changing"
+      ],
+      "version": "",
+      "license": "AGPL-3.0",
+      "allowedTools": [],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "claude-code",
+        "codex",
+        "mcp"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": true,
+        "bins": [
+          "python",
+          "go"
+        ]
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/mas-bandwidth/schema.git",
+        "copy": "cp -r skills/schema ~/.claude/skills/schema",
+        "raw": "https://raw.githubusercontent.com/mas-bandwidth/schema/3267e4107b5cce2668d5456872b01d4908791f52/skills/schema/SKILL.md",
+        "saveAs": "~/.claude/skills/schema/SKILL.md",
+        "marketplace": "/plugin marketplace add mas-bandwidth/schema"
+      },
+      "bodyInline": false,
+      "excerpt": "",
+      "contentHash": "sha256:e0b5eee434dee145b2579c23a803b368213fdb61a96e6cdeccaf8c814c871eeb",
+      "bytes": 2702,
+      "wordCount": 370,
+      "repoLicense": "AGPL-3.0",
+      "commit": "3267e4107b5cce2668d5456872b01d4908791f52",
+      "branch": "main",
+      "body": "---\nname: schema\ndescription: Use when writing or changing .schema files, or generating serialization code for games with the schema compiler (packets, backend messages, save games, config, cooked assets) in C, C++, C#, Dart, Elixir, Go, Goose, Java, JavaScript, Lobster, Lua, Luau, Moo, Python, Ruby, Rust or Squirrel.\n---\n\n# schema\n\nSchema is the data language for games. `.schema` files declare constants,\nenums, flags, types, unions and tables; `schema generate` writes the\nserialization code for each language from them.\n\nBefore writing or changing a `.schema` file, read the guide for AI assistants:\nhttps://github.com/mas-bandwidth/schema/blob/main/docs/AI.md\n\nIt has the whole language on one page, the commands, how each generated\nlanguage is called, the rules that trip newcomers, and how to change a schema\nwithout breaking stored data. The normative answers are in\n[docs/SPEC.md](../../docs/SPEC.md) and\n[docs/SPEC-TABLES.md](../../docs/SPEC-TABLES.md).\n\n## Rules\n\n- The `.schema` files are the source of truth. Never edit generated files;\n  change the schema and generate again.\n- A unit is one directory of `.schema` files sharing one `package` name.\n- `type` is the packet wire: any edit moves the protocol id, so both ends ship\n  together. Data that another build must read goes in a `table`.\n- A `fixed table` is append-only. Retire a field with `| deprecated`.\n- Rename a table field, variant, arm or table with `| was = \"old_name\"`.\n- Append `flags` variants at the end only.\n- Keep written values inside their declared bounds; every read refuses values\n  outside them.\n\n## The loop\n\nRun after every change, replacing `<dir>` with the unit's directory:\n\n```\nschema fmt <dir>\nschema check <dir>\nschema generate --lang <lang> --out <out> <dir>\n```\n\n1. `schema fmt` writes the canonical style. It is the only command that writes\n   a `.schema` file.\n2. `schema check` prints nothing on success. On failure it prints one\n   diagnostic per line, each saying what the input wants: do what it says and\n   run it again.\n3. `schema generate` once for each language the project uses. `--lang` takes\n   `c`, `cpp`, `cs`, `dart`, `elixir`, `go`, `goose`, `java`, `js`, `lobster`,\n   `lua`, `luau`, `python`, `ruby`, `rust`, `squirrel` or `unity`; `moo` needs\n   a compiler built with `-tags schema_leg_moo`.\n4. Build the project and run its tests.\n\nBefore changing a `type`, run `schema id <dir>`; if the id moves, every peer\nmust be redeployed together. Before changing a table that stored data depends\non, read the \"Changing a schema without breaking old data\" section of the\nguide.\n\n`schema help ai` prints a short version of these rules to paste into a\nproject's `AGENTS.md` or `CLAUDE.md`.\n",
+      "bodyMd": "# schema\n\nSchema is the data language for games. `.schema` files declare constants,\nenums, flags, types, unions and tables; `schema generate` writes the\nserialization code for each language from them.\n\nBefore writing or changing a `.schema` file, read the guide for AI assistants:\nhttps://github.com/mas-bandwidth/schema/blob/main/docs/AI.md\n\nIt has the whole language on one page, the commands, how each generated\nlanguage is called, the rules that trip newcomers, and how to change a schema\nwithout breaking stored data. The normative answers are in\n[docs/SPEC.md](../../docs/SPEC.md) and\n[docs/SPEC-TABLES.md](../../docs/SPEC-TABLES.md).\n\n## Rules\n\n- The `.schema` files are the source of truth. Never edit generated files;\n  change the schema and generate again.\n- A unit is one directory of `.schema` files sharing one `package` name.\n- `type` is the packet wire: any edit moves the protocol id, so both ends ship\n  together. Data that another build must read goes in a `table`.\n- A `fixed table` is append-only. Retire a field with `| deprecated`.\n- Rename a table field, variant, arm or table with `| was = \"old_name\"`.\n- Append `flags` variants at the end only.\n- Keep written values inside their declared bounds; every read refuses values\n  outside them.\n\n## The loop\n\nRun after every change, replacing `<dir>` with the unit's directory:\n\n```\nschema fmt <dir>\nschema check <dir>\nschema generate --lang <lang> --out <out> <dir>\n```\n\n1. `schema fmt` writes the canonical style. It is the only command that writes\n   a `.schema` file.\n2. `schema check` prints nothing on success. On failure it prints one\n   diagnostic per line, each saying what the input wants: do what it says and\n   run it again.\n3. `schema generate` once for each language the project uses. `--lang` takes\n   `c`, `cpp`, `cs`, `dart`, `elixir`, `go`, `goose`, `java`, `js`, `lobster`,\n   `lua`, `luau`, `python`, `ruby`, `rust`, `squirrel` or `unity`; `moo` needs\n   a compiler built with `-tags schema_leg_moo`.\n4. Build the project and run its tests.\n\nBefore changing a `type`, run `schema id <dir>`; if the id moves, every peer\nmust be redeployed together. Before changing a table that stored data depends\non, read the \"Changing a schema without breaking old data\" section of the\nguide.\n\n`schema help ai` prints a short version of these rules to paste into a\nproject's `AGENTS.md` or `CLAUDE.md`.\n"
+    }
+  ]
+}

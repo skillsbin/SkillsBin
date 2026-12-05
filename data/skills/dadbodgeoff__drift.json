@@ -1,0 +1,54 @@
+{
+  "repo": "dadbodgeoff/drift",
+  "commit": "d6b49c1393fa8d3b8172ba8a11aa0f92c055f3c9",
+  "branch": "main",
+  "fetchedAt": "2026-12-05T06:35:39.848Z",
+  "parseFail": 0,
+  "skills": [
+    {
+      "slug": "drift",
+      "name": "drift",
+      "dir": "integrations/claude-code/skills/drift",
+      "path": "integrations/claude-code/skills/drift/SKILL.md",
+      "desc": "Ask Drift how things are done in this repository before reading files to find out. Use in any repository where the `drift` command is installed, before reading sibling files to learn how a route, handler, job or component is built, before searching for how the codebase handles auth, validation, errors, routes or data access, before creating or restructuring files, and when Drift reports a convention violation.",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "Apache-2.0",
+      "allowedTools": [
+        "Bash(drift card:*), Bash(drift map:*), Bash(drift example:*), Bash(drift check:*), mcp__drift__drift_card, mcp__drift__drift_map, mcp__drift__drift_example, mcp__drift__drift_explain, mcp__drift__drift_rules_for, mcp__drift__drift_check, mcp__drift__drift_security, mcp__drift__drift_practices, mcp__plugin_drift_drift__drift_card, mcp__plugin_drift_drift__drift_map, mcp__plugin_drift_drift__drift_example, mcp__plugin_drift_drift__drift_explain, mcp__plugin_drift_drift__drift_rules_for, mcp__plugin_drift_drift__drift_check, mcp__plugin_drift_drift__drift_security, mcp__plugin_drift_drift__drift_practices"
+      ],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "claude-code",
+        "codex",
+        "mcp"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": true,
+        "bins": [
+          "python"
+        ]
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/dadbodgeoff/drift.git",
+        "copy": "cp -r integrations/claude-code/skills/drift ~/.claude/skills/drift",
+        "raw": "https://raw.githubusercontent.com/dadbodgeoff/drift/d6b49c1393fa8d3b8172ba8a11aa0f92c055f3c9/integrations/claude-code/skills/drift/SKILL.md",
+        "saveAs": "~/.claude/skills/drift/SKILL.md",
+        "marketplace": "/plugin marketplace add dadbodgeoff/drift"
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:00e1f09578aef210add3d4dcfad94f88d63318b1cc21281be2d8bd0e0b5a8fc7",
+      "bytes": 4602,
+      "wordCount": 574,
+      "repoLicense": "Apache-2.0",
+      "commit": "d6b49c1393fa8d3b8172ba8a11aa0f92c055f3c9",
+      "branch": "main",
+      "body": "---\nname: drift\ndescription: Ask Drift how things are done in this repository before reading files to find out. Use in any repository where the `drift` command is installed, before reading sibling files to learn how a route, handler, job or component is built, before searching for how the codebase handles auth, validation, errors, routes or data access, before creating or restructuring files, and when Drift reports a convention violation.\nallowed-tools: Bash(drift card:*), Bash(drift map:*), Bash(drift example:*), Bash(drift check:*), mcp__drift__drift_card, mcp__drift__drift_map, mcp__drift__drift_example, mcp__drift__drift_explain, mcp__drift__drift_rules_for, mcp__drift__drift_check, mcp__drift__drift_security, mcp__drift__drift_practices, mcp__plugin_drift_drift__drift_card, mcp__plugin_drift_drift__drift_map, mcp__plugin_drift_drift__drift_example, mcp__plugin_drift_drift__drift_explain, mcp__plugin_drift_drift__drift_rules_for, mcp__plugin_drift_drift__drift_check, mcp__plugin_drift_drift__drift_security, mcp__plugin_drift_drift__drift_practices\n---\n\n# Working with Drift\n\nDrift reads this repository's code and answers, as facts, how it is built: its\npackages, entry points, the guards they carry, and what is not known. Where a\n`.drift/conventions.yaml` exists, it also holds conventions learned from the code\nand approved by its maintainers.\n\n- **Before reading sibling files to learn how a route, handler, job or component\n  is built here, run `drift card <path>` (works for a file that does not exist\n  yet). Read other files only for what it lists under Not known.** It is one\n  cheap call (MCP `drift_card`): the file's package, its entry points with their\n  guards, what its siblings carry with a file to copy, and a last line, \"Not\n  known: ...\". When it says \"No answer for this file\", read or grep as usual.\n  `drift map` gives the packages, layers and entry points of the whole repository.\n- **Before searching for how this codebase handles auth, validation, errors,\n  routes or data access, or for its structure (packages, entry points, a file's\n  role), run `drift card <target file>` (or `drift practices --path <file>` when\n  available). Grep only for what it reports as not known. Keep using grep to find\n  where a symbol is called or a string is defined.** These lookups are read-only\n  and run without a permission prompt.\n\nIn a repository with `.drift/conventions.yaml`:\n\n- **Before creating a file**, run `drift example <path>` and copy the structure\n  of the file it names: its wrappers, guards and imports. For a path that does\n  not exist yet, the examples are grouped by what the file will contain (\"if it\n  exports HTTP handlers\"); follow the group that matches what you are writing.\n- **When Drift reports a violation**, read whether it blocks. One marked\n  `(blocks)` (or `mode block` in `drift check`) must be fixed to match the\n  convention, unless the exception is intentional. Everything else is advice:\n  follow it where it fits the code at hand; where it does not fit, no action is\n  needed: no change and no comment. Each report shows the rule, why (how many\n  members of its role follow it), its known exceptions (\"except ...\") and an\n  example to copy; `drift_explain <id>` says more.\n- **If a blocking finding is an intentional exception**, add\n  `// drift-ignore <id>: <reason>` (`# drift-ignore <id>: <reason>` in Python)\n  directly above the declaration. A comment without a reason does not suppress\n  anything. Reviewers see every suppression, so give a real reason. Advice\n  never needs one.\n- **If Drift says suggestions are hidden until verified** (experimental), you\n  may verify one with the MCP tool `drift_verify_card`: run its prompt 3 times\n  in fresh contexts and send the replies back. It is optional.\n- **Never edit** `.drift/conventions.yaml` or `drift.lock`. People change policy\n  with `drift review`; edits by agents are denied.\n- **When adding an endpoint, job or client component**, run\n  `drift security <files>` to see the guards, risky operations (raw SQL, shell,\n  raw HTML, computed redirects) and server-only imports it reaches. These are\n  facts for you to judge, not rules; mention anything new in your summary.\n- Run `drift check` before finishing to see any remaining new violations.\n  Legacy code is baselined, so only new problems are listed. A violation of a\n  convention in block mode (marked `(blocks)` in Drift's hook messages and\n  `mode block` in `drift check`) fails the check and stops the end of your\n  turn; the others, suggestions included, are advice, and need no action where\n  they do not fit.\n",
+      "bodyMd": "# Working with Drift\n\nDrift reads this repository's code and answers, as facts, how it is built: its\npackages, entry points, the guards they carry, and what is not known. Where a\n`.drift/conventions.yaml` exists, it also holds conventions learned from the code\nand approved by its maintainers.\n\n- **Before reading sibling files to learn how a route, handler, job or component\n  is built here, run `drift card <path>` (works for a file that does not exist\n  yet). Read other files only for what it lists under Not known.** It is one\n  cheap call (MCP `drift_card`): the file's package, its entry points with their\n  guards, what its siblings carry with a file to copy, and a last line, \"Not\n  known: ...\". When it says \"No answer for this file\", read or grep as usual.\n  `drift map` gives the packages, layers and entry points of the whole repository.\n- **Before searching for how this codebase handles auth, validation, errors,\n  routes or data access, or for its structure (packages, entry points, a file's\n  role), run `drift card <target file>` (or `drift practices --path <file>` when\n  available). Grep only for what it reports as not known. Keep using grep to find\n  where a symbol is called or a string is defined.** These lookups are read-only\n  and run without a permission prompt.\n\nIn a repository with `.drift/conventions.yaml`:\n\n- **Before creating a file**, run `drift example <path>` and copy the structure\n  of the file it names: its wrappers, guards and imports. For a path that does\n  not exist yet, the examples are grouped by what the file will contain (\"if it\n  exports HTTP handlers\"); follow the group that matches what you are writing.\n- **When Drift reports a violation**, read whether it blocks. One marked\n  `(blocks)` (or `mode block` in `drift check`) must be fixed to match the\n  convention, unless the exception is intentional. Everything else is advice:\n  follow it where it fits the code at hand; where it does not fit, no action is\n  needed: no change and no comment. Each report shows the rule, why (how many\n  members of its role follow it), its known exceptions (\"except ...\") and an\n  example to copy; `drift_explain <id>` says more.\n- **If a blocking finding is an intentional exception**, add\n  `// drift-ignore <id>: <reason>` (`# drift-ignore <id>: <reason>` in Python)\n  directly above the declaration. A comment without a reason does not suppress\n  anything. Reviewers see every suppression, so give a real reason. Advice\n  never needs one.\n- **If Drift says suggestions are hidden until verified** (experimental), you\n  may verify one with the MCP tool `drift_verify_card`: run its prompt 3 times\n  in fresh contexts and send the replies back. It is optional.\n- **Never edit** `.drift/conventions.yaml` or `drift.lock`. People change policy\n  with `drift review`; edits by agents are denied.\n- **When adding an endpoint, job or client component**, run\n  `drift security <files>` to see the guards, risky operations (raw SQL, shell,\n  raw HTML, computed redirects) and server-only imports it reaches. These are\n  facts for you to judge, not rules; mention anything new in your summary.\n- Run `drift check` before finishing to see any remaining new violations.\n  Legacy code is baselined, so only new problems are listed. A violation of a\n  convention in block mode (marked `(blocks)` in Drift's hook messages and\n  `mode block` in `drift check`) fails the check and stops the end of your\n  turn; the others, suggestions included, are advice, and need no action where\n  they do not fit.\n"
+    }
+  ]
+}

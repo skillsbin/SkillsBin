@@ -1,0 +1,185 @@
+{
+  "repo": "python/python-docs-zh-tw",
+  "commit": "af1591359ac4dbaa43e0455cf345ec587bd681c1",
+  "branch": "3.15",
+  "fetchedAt": "2026-12-05T06:36:59.912Z",
+  "parseFail": 0,
+  "skills": [
+    {
+      "slug": "check-terminology",
+      "name": "check-terminology",
+      "dir": ".claude/skills/check-terminology",
+      "path": ".claude/skills/check-terminology/SKILL.md",
+      "desc": "Checks terminology consistency against project glossary and identifies zh_CN terms that need conversion to zh_TW. Use to verify term usage.",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "",
+      "allowedTools": [],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "claude-code",
+        "codex"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": true,
+        "bins": [
+          "python"
+        ]
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/python/python-docs-zh-tw.git",
+        "copy": "cp -r .claude/skills/check-terminology ~/.claude/skills/check-terminology",
+        "raw": "https://raw.githubusercontent.com/python/python-docs-zh-tw/af1591359ac4dbaa43e0455cf345ec587bd681c1/.claude/skills/check-terminology/SKILL.md",
+        "saveAs": "~/.claude/skills/check-terminology/SKILL.md",
+        "marketplace": ""
+      },
+      "bodyInline": false,
+      "excerpt": "",
+      "contentHash": "sha256:946368a7861fda8b3240fc335de2eade8f4499ff3b816584510302983b6c3c13",
+      "bytes": 3023,
+      "wordCount": 313,
+      "repoLicense": "",
+      "commit": "af1591359ac4dbaa43e0455cf345ec587bd681c1",
+      "branch": "3.15",
+      "body": "---\nname: check-terminology\ndescription: Checks terminology consistency against project glossary and identifies zh_CN terms that need conversion to zh_TW. Use to verify term usage.\nargument-hint: <term-or-po-file>\n---\n\n# check-terminology\n\nCheck terminology against project glossary and zh_CN/zh_TW mappings.\n\n## Terminology Sources\n\n1. **Primary:** `glossary.po` - Official Python glossary translations\n2. **Secondary:** `focused_terminology_dictionary.csv` - 118 key terms\n3. **Tertiary:** `.scripts/google_translate/utils.py` - zh_CN to zh_TW mappings\n\n## Check Process\n\n### For a Single Term\n1. Search in `../translate-po/references/terminology.md`\n2. Check if it's in `references/keep-in-english.md`\n3. If found, use the standard translation\n4. If not found, check `glossary.po` in project root\n\n### For a PO File\n1. Extract all translated terms from msgstr\n2. Cross-reference against glossary\n3. Identify forbidden zh_CN terms\n4. Report inconsistencies\n\n## Error Categories\n\n### Category 1: Forbidden Terms (Must Fix)\nzh_CN terms that must be converted to zh_TW.\n\nExample violations:\n- `函數` -> should be `函式`\n- `返回` -> should be `回傳`\n- `對象` -> should be `物件`\n\n### Category 2: Inconsistent Terms (Should Review)\nSame English term translated differently across files.\n\n### Category 3: Missing from Glossary (Informational)\nNew terms not yet in the glossary.\n\n## Context Decision Log\n\nWhen a reviewer decides a translation depends on nearby context (above/below),\nrecord the decision here for future reference. Keep entries short and specific.\n\nFormat:\n- **Term/pattern:** ...\n- **Decision:** ...\n- **Context cue:** ...\n- **Example:** `source` -> `translation`\n\nExample:\n- **Term/pattern:** 類型 / 型別\n- **Decision:** 用語依上下文；Python 型別物件用「型別」，一般分類用「類型」\n- **Context cue:** 出現 `int/str/dict/type` 或 \"type object\"\n- **Example:** \"two types of packages\" -> \"兩種類型的套件\"\n\nDecision Log:\n- **Term/pattern:** 類型 / 型別\n- **Decision:** 用語依上下文；Python 型別物件用「型別」，一般分類用「類型」\n- **Context cue:** 出現 `int/str/dict/type` 或 \"type object\"\n- **Example:** \"two types of packages\" -> \"兩種類型的套件\"\n\n## Quick Lookup\n\n1. Check `../translate-po/references/terminology.md` first (authoritative, 186 terms)\n2. If term should stay in English, see `references/keep-in-english.md`\n\n## References\n\n- `../translate-po/references/terminology.md` - Complete term translations (186 terms)\n- `references/keep-in-english.md` - Terms that stay in English\n- [術語列表 Wiki](https://github.com/python/python-docs-zh-tw/wiki/%E8%A1%93%E8%AA%9E%E5%88%97%E8%A1%A8) - Project terminology wiki\n- [l10n-tw Glossaries](https://hackmd.io/@l10n-tw/glossaries) - Taiwan localization glossaries\n- [兩岸術語對照表](https://zh.wikibooks.org/zh/%E5%A4%A7%E9%99%86%E5%8F%B0%E6%B9%BE%E8%AE%A1%E7%AE%97%E6%9C%BA%E6%9C%AF%E8%AF%AD%E5%AF%B9%E7%85%A7%E8%A1%A8) - Cross-strait terminology comparison\n",
+      "bodyMd": "# check-terminology\n\nCheck terminology against project glossary and zh_CN/zh_TW mappings.\n\n## Terminology Sources\n\n1. **Primary:** `glossary.po` - Official Python glossary translations\n2. **Secondary:** `focused_terminology_dictionary.csv` - 118 key terms\n3. **Tertiary:** `.scripts/google_translate/utils.py` - zh_CN to zh_TW mappings\n\n## Check Process\n\n### For a Single Term\n1. Search in `../translate-po/references/terminology.md`\n2. Check if it's in `references/keep-in-english.md`\n3. If found, use the standard translation\n4. If not found, check `glossary.po` in project root\n\n### For a PO File\n1. Extract all translated terms from msgstr\n2. Cross-reference against glossary\n3. Identify forbidden zh_CN terms\n4. Report inconsistencies\n\n## Error Categories\n\n### Category 1: Forbidden Terms (Must Fix)\nzh_CN terms that must be converted to zh_TW.\n\nExample violations:\n- `函數` -> should be `函式`\n- `返回` -> should be `回傳`\n- `對象` -> should be `物件`\n\n### Category 2: Inconsistent Terms (Should Review)\nSame English term translated differently across files.\n\n### Category 3: Missing from Glossary (Informational)\nNew terms not yet in the glossary.\n\n## Context Decision Log\n\nWhen a reviewer decides a translation depends on nearby context (above/below),\nrecord the decision here for future reference. Keep entries short and specific.\n\nFormat:\n- **Term/pattern:** ...\n- **Decision:** ...\n- **Context cue:** ...\n- **Example:** `source` -> `translation`\n\nExample:\n- **Term/pattern:** 類型 / 型別\n- **Decision:** 用語依上下文；Python 型別物件用「型別」，一般分類用「類型」\n- **Context cue:** 出現 `int/str/dict/type` 或 \"type object\"\n- **Example:** \"two types of packages\" -> \"兩種類型的套件\"\n\nDecision Log:\n- **Term/pattern:** 類型 / 型別\n- **Decision:** 用語依上下文；Python 型別物件用「型別」，一般分類用「類型」\n- **Context cue:** 出現 `int/str/dict/type` 或 \"type object\"\n- **Example:** \"two types of packages\" -> \"兩種類型的套件\"\n\n## Quick Lookup\n\n1. Check `../translate-po/references/terminology.md` first (authoritative, 186 terms)\n2. If term should stay in English, see `references/keep-in-english.md`\n\n## References\n\n- `../translate-po/references/terminology.md` - Complete term translations (186 terms)\n- `references/keep-in-english.md` - Terms that stay in English\n- [術語列表 Wiki](https://github.com/python/python-docs-zh-tw/wiki/%E8%A1%93%E8%AA%9E%E5%88%97%E8%A1%A8) - Project terminology wiki\n- [l10n-tw Glossaries](https://hackmd.io/@l10n-tw/glossaries) - Taiwan localization glossaries\n- [兩岸術語對照表](https://zh.wikibooks.org/zh/%E5%A4%A7%E9%99%86%E5%8F%B0%E6%B9%BE%E8%AE%A1%E7%AE%97%E6%9C%BA%E6%9C%AF%E8%AF%AD%E5%AF%B9%E7%85%A7%E8%A1%A8) - Cross-strait terminology comparison\n"
+    },
+    {
+      "slug": "review-rendered-diff",
+      "name": "review-rendered-diff",
+      "dir": ".claude/skills/review-rendered-diff",
+      "path": ".claude/skills/review-rendered-diff/SKILL.md",
+      "desc": "Use when a reviewer needs to see how changed PO translations look on the rendered Python docs page — before/after comparison, red/green inline diff on the built HTML, or screenshots of changed paragraphs for a PR description or review comment.",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "",
+      "allowedTools": [],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "claude-code",
+        "codex"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": true,
+        "bins": [
+          "git",
+          "python",
+          "uv",
+          "gh",
+          "go",
+          "make"
+        ]
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/python/python-docs-zh-tw.git",
+        "copy": "cp -r .claude/skills/review-rendered-diff ~/.claude/skills/review-rendered-diff",
+        "raw": "https://raw.githubusercontent.com/python/python-docs-zh-tw/af1591359ac4dbaa43e0455cf345ec587bd681c1/.claude/skills/review-rendered-diff/SKILL.md",
+        "saveAs": "~/.claude/skills/review-rendered-diff/SKILL.md",
+        "marketplace": ""
+      },
+      "bodyInline": false,
+      "excerpt": "",
+      "contentHash": "sha256:90975c73a05a1afb7a2868ca8d9a8e06231db7b0530670d9b783802a0e5b3c71",
+      "bytes": 6149,
+      "wordCount": 885,
+      "repoLicense": "",
+      "commit": "af1591359ac4dbaa43e0455cf345ec587bd681c1",
+      "branch": "3.15",
+      "body": "---\nname: review-rendered-diff\ndescription: Use when a reviewer needs to see how changed PO translations look on the rendered Python docs page — before/after comparison, red/green inline diff on the built HTML, or screenshots of changed paragraphs for a PR description or review comment.\nargument-hint: <po-file> [--base <git-ref>] [--new <git-ref>]\n---\n\n# review-rendered-diff\n\nShow translation changes **inside the real rendered page**, each changed paragraph outlined,\none screenshot per paragraph plus an overview image. Each entry is shown one of three ways:\n\n| Change | Shown as | Picked when (`--mode auto`) |\n|---|---|---|\n| Edit of an existing translation | **inline**: deleted text red with strikethrough, inserted green | default |\n| English → Chinese (new translation) | **two blocks**: gray「原文 (English)」above green「譯文」 | base msgstr empty, or the old rendered text is <20% CJK |\n| Heavy rewrite of a translation | **two blocks**: red「修改前」above green「修改後」 | text ≥30 chars and >50% of characters changed |\n\nTwo blocks are used where a character diff would be solid red and green. Short text, such as\nheadings and table cells, always stays inline. Force a style with `--mode inline|blocks`, or\ntune the rewrite cut-off with `--rewrite-threshold` (default 0.5). Each report line names the\nmode used, e.g. `[blocks: rewritten, 87% changed]`.\n\n## Run it\n\nFrom the repo root:\n\n```bash\nuv run .claude/skills/review-rendered-diff/scripts/render_diff.py howto/logging.po --base origin/3.15\n```\n\nThe script declares its dependencies inline (PEP 723), so `uv run` needs no `--with` flags.\n\n| Flag | Default | Use |\n|---|---|---|\n| `--base` | `origin/3.15` | \"before\" version (fetch it first; SSH may fail, see below) |\n| `--new` | working-tree file | \"after\" version as a git ref, e.g. a PR branch |\n| `--out` | `.render-review/<po without .po>/` | where screenshots and builds go; with several POs, one subfolder per PO |\n| `--context` | `140` | px of surrounding page kept above/below each paragraph |\n\nCommon targets:\n\n| Review | Command arguments |\n|---|---|\n| Uncommitted edits | `<po> --base HEAD` |\n| A PR branch | `<po> --base origin/3.15 --new <branch>` |\n| One past commit, all its POs | `$(git show --name-only --format= <sha> -- '*.po') --base <sha>^ --new <sha>` |\n\nEach PO takes about 40 seconds, because the page is built twice. The script prints one\nline per changed entry (`L<entry line>: diff-N.png`), plus the diff page path and\n`all-diffs.png`.\n\nBefore reporting, open a couple of PNGs with Read. To share them, use SendUserFile on\n`all-diffs.png` if you have it. As a subagent, return the absolute paths instead. Or drag\nthe images into a GitHub comment.\n\n## How it works (why it is safe)\n\n- **Isolated builds:** each version's PO goes into its own temp `locale_dirs`, and\n  `sphinx-build` runs on that one `.rst` into `--out/build-{old,new}/`. The working-tree PO\n  and `../cpython/Doc/locales` are never touched.\n- **Changed entries** are found by comparing msgstr per `(msgctxt, msgid)` with polib. A fuzzy\n  msgstr counts as untranslated, because Sphinx does not render it, so a fixed fuzzy entry\n  shows as a new translation.\n- **Locating paragraphs:** roles, inline literals and links are dropped first, because\n  `` :meth:`~Handler.setFormatter` `` renders as `setFormatter()`. The longest remaining plain\n  run is matched against the rendered text, and the smallest enclosing block is used. When\n  that run appears in several blocks (e.g. the `asdict()`/`astuple()` sentences), the block\n  not yet highlighted and closest to the whole entry wins.\n- **Two blocks in tables and lists** go inside the cell or item, so the table and list\n  structure survives.\n- **Diff on text, not HTML:** a character diff of the rendered text, applied to text nodes only,\n  so links, inline code and `¶` anchors keep working.\n\n## Gotchas\n\n- **Do not use `make build` for this.** It hard-links the PO into `../cpython`, runs\n  `git pull` on cpython, and swapping the PO in place risks losing uncommitted edits.\n- **Exit code 1 is normal.** Sphinx fails on unrelated CPython redirect warnings\n  (`library/functions.html redirects to ...`). The script judges success by whether the HTML\n  exists. On failure, read `build-*/build.log`.\n- **`SKIPPED (paragraph not found)`** means the entry has no rendered paragraph, e.g. an index\n  entry or code block, or its msgid no longer matches the `../cpython` sources (the page\n  shows English). Check `../cpython` is on the same branch as the PO. `../cpython` can also be\n  newer than the PO's last CPython sync: those entries are not a script bug, they will turn\n  fuzzy at the next sync, and are worth telling the PR author about. A trailing ` ::`\n  literal-block marker is already handled, so it is not the cause. For a skip you cannot\n  explain, grep the new msgstr's plain text in `build-new/html/<po>.html`.\n- **A paragraph containing several changed entries** is highlighted once, and later entries\n  report \"already highlighted\".\n- **Inline diffs fragment small CJK edits** (e.g. 可能~~不是~~ shows only the changed\n  characters). That is accurate. If a reviewer finds a paragraph choppy, rerun with\n  `--mode blocks` or a lower `--rewrite-threshold`.\n- **Do not judge a rewrite by `SequenceMatcher.ratio()`.** Common CJK characters keep\n  matching, so a fully rewritten paragraph still scored 0.45. The script measures the share\n  of changed characters instead.\n- **A large new translation** (a whole file) makes one screenshot per paragraph, e.g. 147 for\n  `howto/logging.po`. Point reviewers to `<po>-diff.html` rather than `all-diffs.png`.\n- **Labels use the entry's first line** (the `#:` comment), not the msgstr line.\n- **No `../cpython`:** run `make prepare_deps` once.\n- **SSH to GitHub resets:** fetch over HTTPS:\n  `git -c credential.helper='!gh auth git-credential' fetch https://github.com/python/python-docs-zh-tw.git 3.15:refs/remotes/origin/3.15`\n\n## Not for\n\n- Checking reST validity: use `make lint` / `sphinx-lint`.\n- Judging translation quality: use the `validate-translation` skill. This skill only\n  visualizes changes.\n",
+      "bodyMd": "# review-rendered-diff\n\nShow translation changes **inside the real rendered page**, each changed paragraph outlined,\none screenshot per paragraph plus an overview image. Each entry is shown one of three ways:\n\n| Change | Shown as | Picked when (`--mode auto`) |\n|---|---|---|\n| Edit of an existing translation | **inline**: deleted text red with strikethrough, inserted green | default |\n| English → Chinese (new translation) | **two blocks**: gray「原文 (English)」above green「譯文」 | base msgstr empty, or the old rendered text is <20% CJK |\n| Heavy rewrite of a translation | **two blocks**: red「修改前」above green「修改後」 | text ≥30 chars and >50% of characters changed |\n\nTwo blocks are used where a character diff would be solid red and green. Short text, such as\nheadings and table cells, always stays inline. Force a style with `--mode inline|blocks`, or\ntune the rewrite cut-off with `--rewrite-threshold` (default 0.5). Each report line names the\nmode used, e.g. `[blocks: rewritten, 87% changed]`.\n\n## Run it\n\nFrom the repo root:\n\n```bash\nuv run .claude/skills/review-rendered-diff/scripts/render_diff.py howto/logging.po --base origin/3.15\n```\n\nThe script declares its dependencies inline (PEP 723), so `uv run` needs no `--with` flags.\n\n| Flag | Default | Use |\n|---|---|---|\n| `--base` | `origin/3.15` | \"before\" version (fetch it first; SSH may fail, see below) |\n| `--new` | working-tree file | \"after\" version as a git ref, e.g. a PR branch |\n| `--out` | `.render-review/<po without .po>/` | where screenshots and builds go; with several POs, one subfolder per PO |\n| `--context` | `140` | px of surrounding page kept above/below each paragraph |\n\nCommon targets:\n\n| Review | Command arguments |\n|---|---|\n| Uncommitted edits | `<po> --base HEAD` |\n| A PR branch | `<po> --base origin/3.15 --new <branch>` |\n| One past commit, all its POs | `$(git show --name-only --format= <sha> -- '*.po') --base <sha>^ --new <sha>` |\n\nEach PO takes about 40 seconds, because the page is built twice. The script prints one\nline per changed entry (`L<entry line>: diff-N.png`), plus the diff page path and\n`all-diffs.png`.\n\nBefore reporting, open a couple of PNGs with Read. To share them, use SendUserFile on\n`all-diffs.png` if you have it. As a subagent, return the absolute paths instead. Or drag\nthe images into a GitHub comment.\n\n## How it works (why it is safe)\n\n- **Isolated builds:** each version's PO goes into its own temp `locale_dirs`, and\n  `sphinx-build` runs on that one `.rst` into `--out/build-{old,new}/`. The working-tree PO\n  and `../cpython/Doc/locales` are never touched.\n- **Changed entries** are found by comparing msgstr per `(msgctxt, msgid)` with polib. A fuzzy\n  msgstr counts as untranslated, because Sphinx does not render it, so a fixed fuzzy entry\n  shows as a new translation.\n- **Locating paragraphs:** roles, inline literals and links are dropped first, because\n  `` :meth:`~Handler.setFormatter` `` renders as `setFormatter()`. The longest remaining plain\n  run is matched against the rendered text, and the smallest enclosing block is used. When\n  that run appears in several blocks (e.g. the `asdict()`/`astuple()` sentences), the block\n  not yet highlighted and closest to the whole entry wins.\n- **Two blocks in tables and lists** go inside the cell or item, so the table and list\n  structure survives.\n- **Diff on text, not HTML:** a character diff of the rendered text, applied to text nodes only,\n  so links, inline code and `¶` anchors keep working.\n\n## Gotchas\n\n- **Do not use `make build` for this.** It hard-links the PO into `../cpython`, runs\n  `git pull` on cpython, and swapping the PO in place risks losing uncommitted edits.\n- **Exit code 1 is normal.** Sphinx fails on unrelated CPython redirect warnings\n  (`library/functions.html redirects to ...`). The script judges success by whether the HTML\n  exists. On failure, read `build-*/build.log`.\n- **`SKIPPED (paragraph not found)`** means the entry has no rendered paragraph, e.g. an index\n  entry or code block, or its msgid no longer matches the `../cpython` sources (the page\n  shows English). Check `../cpython` is on the same branch as the PO. `../cpython` can also be\n  newer than the PO's last CPython sync: those entries are not a script bug, they will turn\n  fuzzy at the next sync, and are worth telling the PR author about. A trailing ` ::`\n  literal-block marker is already handled, so it is not the cause. For a skip you cannot\n  explain, grep the new msgstr's plain text in `build-new/html/<po>.html`.\n- **A paragraph containing several changed entries** is highlighted once, and later entries\n  report \"already highlighted\".\n- **Inline diffs fragment small CJK edits** (e.g. 可能~~不是~~ shows only the changed\n  characters). That is accurate. If a reviewer finds a paragraph choppy, rerun with\n  `--mode blocks` or a lower `--rewrite-threshold`.\n- **Do not judge a rewrite by `SequenceMatcher.ratio()`.** Common CJK characters keep\n  matching, so a fully rewritten paragraph still scored 0.45. The script measures the share\n  of changed characters instead.\n- **A large new translation** (a whole file) makes one screenshot per paragraph, e.g. 147 for\n  `howto/logging.po`. Point reviewers to `<po>-diff.html` rather than `all-diffs.png`.\n- **Labels use the entry's first line** (the `#:` comment), not the msgstr line.\n- **No `../cpython`:** run `make prepare_deps` once.\n- **SSH to GitHub resets:** fetch over HTTPS:\n  `git -c credential.helper='!gh auth git-credential' fetch https://github.com/python/python-docs-zh-tw.git 3.15:refs/remotes/origin/3.15`\n\n## Not for\n\n- Checking reST validity: use `make lint` / `sphinx-lint`.\n- Judging translation quality: use the `validate-translation` skill. This skill only\n  visualizes changes.\n"
+    },
+    {
+      "slug": "translate-po",
+      "name": "translate-po",
+      "dir": ".claude/skills/translate-po",
+      "path": ".claude/skills/translate-po/SKILL.md",
+      "desc": "Translates PO file entries from English to Traditional Chinese (zh_TW) following project conventions. Use when translating new PO files or untranslated entries.",
+      "descZh": "",
+      "triggers": [
+        "translating new PO files",
+        "untranslated entries"
+      ],
+      "version": "",
+      "license": "",
+      "allowedTools": [],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "claude-code",
+        "codex"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": true,
+        "bins": [
+          "python"
+        ]
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/python/python-docs-zh-tw.git",
+        "copy": "cp -r .claude/skills/translate-po ~/.claude/skills/translate-po",
+        "raw": "https://raw.githubusercontent.com/python/python-docs-zh-tw/af1591359ac4dbaa43e0455cf345ec587bd681c1/.claude/skills/translate-po/SKILL.md",
+        "saveAs": "~/.claude/skills/translate-po/SKILL.md",
+        "marketplace": ""
+      },
+      "bodyInline": false,
+      "excerpt": "",
+      "contentHash": "sha256:481be432c4e04fa0616050ee2af122139ac4818626a40625e051d61d86360493",
+      "bytes": 3397,
+      "wordCount": 413,
+      "repoLicense": "",
+      "commit": "af1591359ac4dbaa43e0455cf345ec587bd681c1",
+      "branch": "3.15",
+      "body": "---\nname: translate-po\ndescription: Translates PO file entries from English to Traditional Chinese (zh_TW) following project conventions. Use when translating new PO files or untranslated entries.\nargument-hint: <path-to-po-file>\n---\n\n# translate-po\n\nTranslate English PO msgid entries to Traditional Chinese msgstr following all project rules.\n\n## Prerequisites\n\n1. Read the full msgid before translating\n2. Check msgctxt and translator comments for context\n3. Look up terminology in `references/terminology.md`\n4. Check `references/forbidden-terms.md` for zh_CN terms to avoid\n\n## Translation Process\n\n### Step 1: Content Analysis\nIdentify content type:\n- **Pure prose:** Translate normally\n- **Code-only:** Preserve exactly (no translation)\n- **Mixed:** Translate prose, preserve code/roles\n- **reST structural:** Preserve directives, translate display text\n\n### Step 2: Apply Rules\n\n**Punctuation:**\n- Chinese text: Full-width `「」（）、，。：；！？`\n- English text: Half-width `(),.;:!?`\n\n**CJK-Latin Spacing:**\n- Add space between Chinese and Latin: \"使用 CPU 運算\" (correct)\n- No space with symbols: \"使用「CPU」運算\" (correct)\n\n**Line Width:** Max 79 characters (use multi-line format for longer text)\n\n### Step 3: reST Handling\n\nSee `references/rst-cheatsheet.md` for complete rules.\n\n**Key patterns:**\n- `:mod:`os`` -> Keep unchanged\n- `:term:`iterator`` -> `:term:`疊代器 <iterator>``\n- Chinese before role: \"參閱\\\\ :mod:`os`\"\n- After `::` markers: \"範例： ::\"\n\n### Step 4: Terminology Workflow\n\n1. Check term in `references/terminology.md`\n2. If not found, check `glossary.po` in project root\n3. If uncertain, add `#, fuzzy` flag\n4. Never use zh_CN terms from `references/forbidden-terms.md`\n\n## Output Format\n\n```\nmsgid \"Original English text\"\nmsgstr \"翻譯後的中文內容\"\n```\n\nFor uncertain translations, add `#, fuzzy` flag before the entry.\n\n## Quality Checklist\n\nBefore outputting, verify:\n- [ ] Line length <= 79 characters\n- [ ] Full-width punctuation in Chinese text\n- [ ] CJK-Latin spacing correct\n- [ ] reST syntax preserved\n- [ ] Terminology matches glossary\n- [ ] No forbidden zh_CN terms\n\n## Examples\n\n### Simple Prose\n```\nmsgid \"Python is a programming language.\"\nmsgstr \"Python 是一種程式語言。\"\n```\n\n### With Terminology\n```\nmsgid \"This function returns an iterator.\"\nmsgstr \"此函式回傳一個疊代器。\"\n```\n\n### With reST Role\n```\nmsgid \"See :func:`len` for details.\"\nmsgstr \"詳情請參閱\\\\ :func:`len`。\"\n```\n\n### With Link\n```\nmsgid \"Visit the `Python website <https://python.org>`_.\"\nmsgstr \"請造訪 `Python 網站 <https://python.org>`_。\"\n```\n\n### With Term Reference\n```\nmsgid \"Returns a :term:`context manager`.\"\nmsgstr \"回傳一個\\\\ :term:`情境管理器 <context manager>`。\"\n```\n\n### Mixed Content\n```\nmsgid \"The :class:`list` type is a :term:`mutable` sequence.\"\nmsgstr \":class:`list` 型別是一個\\\\ :term:`可變物件 <mutable>` 序列。\"\n```\n\n### Multi-line Format\n```\nmsgstr \"\"\n\"第一行翻譯內容\"\n\"第二行繼續翻譯。\"\n```\n\n### Fuzzy Flag\nAdd `#, fuzzy` when translation is uncertain or needs human review:\n```\n#, fuzzy\nmsgid \"Original text\"\nmsgstr \"可能需要審核的翻譯\"\n```\n\n## References\n\n- `references/terminology.md` - Key term translations (186 terms)\n- `references/forbidden-terms.md` - zh_CN to zh_TW mappings\n- `references/rst-cheatsheet.md` - reST syntax rules\n",
+      "bodyMd": "# translate-po\n\nTranslate English PO msgid entries to Traditional Chinese msgstr following all project rules.\n\n## Prerequisites\n\n1. Read the full msgid before translating\n2. Check msgctxt and translator comments for context\n3. Look up terminology in `references/terminology.md`\n4. Check `references/forbidden-terms.md` for zh_CN terms to avoid\n\n## Translation Process\n\n### Step 1: Content Analysis\nIdentify content type:\n- **Pure prose:** Translate normally\n- **Code-only:** Preserve exactly (no translation)\n- **Mixed:** Translate prose, preserve code/roles\n- **reST structural:** Preserve directives, translate display text\n\n### Step 2: Apply Rules\n\n**Punctuation:**\n- Chinese text: Full-width `「」（）、，。：；！？`\n- English text: Half-width `(),.;:!?`\n\n**CJK-Latin Spacing:**\n- Add space between Chinese and Latin: \"使用 CPU 運算\" (correct)\n- No space with symbols: \"使用「CPU」運算\" (correct)\n\n**Line Width:** Max 79 characters (use multi-line format for longer text)\n\n### Step 3: reST Handling\n\nSee `references/rst-cheatsheet.md` for complete rules.\n\n**Key patterns:**\n- `:mod:`os`` -> Keep unchanged\n- `:term:`iterator`` -> `:term:`疊代器 <iterator>``\n- Chinese before role: \"參閱\\\\ :mod:`os`\"\n- After `::` markers: \"範例： ::\"\n\n### Step 4: Terminology Workflow\n\n1. Check term in `references/terminology.md`\n2. If not found, check `glossary.po` in project root\n3. If uncertain, add `#, fuzzy` flag\n4. Never use zh_CN terms from `references/forbidden-terms.md`\n\n## Output Format\n\n```\nmsgid \"Original English text\"\nmsgstr \"翻譯後的中文內容\"\n```\n\nFor uncertain translations, add `#, fuzzy` flag before the entry.\n\n## Quality Checklist\n\nBefore outputting, verify:\n- [ ] Line length <= 79 characters\n- [ ] Full-width punctuation in Chinese text\n- [ ] CJK-Latin spacing correct\n- [ ] reST syntax preserved\n- [ ] Terminology matches glossary\n- [ ] No forbidden zh_CN terms\n\n## Examples\n\n### Simple Prose\n```\nmsgid \"Python is a programming language.\"\nmsgstr \"Python 是一種程式語言。\"\n```\n\n### With Terminology\n```\nmsgid \"This function returns an iterator.\"\nmsgstr \"此函式回傳一個疊代器。\"\n```\n\n### With reST Role\n```\nmsgid \"See :func:`len` for details.\"\nmsgstr \"詳情請參閱\\\\ :func:`len`。\"\n```\n\n### With Link\n```\nmsgid \"Visit the `Python website <https://python.org>`_.\"\nmsgstr \"請造訪 `Python 網站 <https://python.org>`_。\"\n```\n\n### With Term Reference\n```\nmsgid \"Returns a :term:`context manager`.\"\nmsgstr \"回傳一個\\\\ :term:`情境管理器 <context manager>`。\"\n```\n\n### Mixed Content\n```\nmsgid \"The :class:`list` type is a :term:`mutable` sequence.\"\nmsgstr \":class:`list` 型別是一個\\\\ :term:`可變物件 <mutable>` 序列。\"\n```\n\n### Multi-line Format\n```\nmsgstr \"\"\n\"第一行翻譯內容\"\n\"第二行繼續翻譯。\"\n```\n\n### Fuzzy Flag\nAdd `#, fuzzy` when translation is uncertain or needs human review:\n```\n#, fuzzy\nmsgid \"Original text\"\nmsgstr \"可能需要審核的翻譯\"\n```\n\n## References\n\n- `references/terminology.md` - Key term translations (186 terms)\n- `references/forbidden-terms.md` - zh_CN to zh_TW mappings\n- `references/rst-cheatsheet.md` - reST syntax rules\n"
+    },
+    {
+      "slug": "validate-translation",
+      "name": "validate-translation",
+      "dir": ".claude/skills/validate-translation",
+      "path": ".claude/skills/validate-translation/SKILL.md",
+      "desc": "Reviews translated PO entries for quality, checking terminology, punctuation, reST syntax, and line length. Use to validate existing translations.",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "",
+      "allowedTools": [],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "claude-code",
+        "codex"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": false,
+        "bins": [
+          "make"
+        ]
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/python/python-docs-zh-tw.git",
+        "copy": "cp -r .claude/skills/validate-translation ~/.claude/skills/validate-translation",
+        "raw": "https://raw.githubusercontent.com/python/python-docs-zh-tw/af1591359ac4dbaa43e0455cf345ec587bd681c1/.claude/skills/validate-translation/SKILL.md",
+        "saveAs": "~/.claude/skills/validate-translation/SKILL.md",
+        "marketplace": ""
+      },
+      "bodyInline": false,
+      "excerpt": "",
+      "contentHash": "sha256:275957acd46db55c3e5f7dd96e4294c7418d408a466761aab5ed25f421893b03",
+      "bytes": 1934,
+      "wordCount": 253,
+      "repoLicense": "",
+      "commit": "af1591359ac4dbaa43e0455cf345ec587bd681c1",
+      "branch": "3.15",
+      "body": "---\nname: validate-translation\ndescription: Reviews translated PO entries for quality, checking terminology, punctuation, reST syntax, and line length. Use to validate existing translations.\nargument-hint: <path-to-po-file>\n---\n\n# review-translation\n\nValidate translated PO entries against project rules and report issues.\n\n## What to Check\n\n### 1. Terminology Consistency\n- Compare terms against `glossary.po` and terminology dictionary\n- Flag zh_CN terms that should be zh_TW (see `references/validation-rules.md`)\n- Check for inconsistent translations of the same term\n\n### 2. Punctuation Rules\n- Chinese text must use full-width: `「」（）、，。：；！？`\n- English text must use half-width: `(),.;:!?`\n- Brackets: Full-width if content has Chinese, half-width if English-only\n\n### 3. CJK-Latin Spacing\n- Space required between Chinese and Latin characters\n- No space between Latin and Chinese punctuation/symbols\n\n### 4. reST Syntax Preservation\n- All `:role:` syntax must be intact\n- Link URLs must be unchanged\n- `::` markers must be preserved\n- Check for missing `\\\\ ` escapes before roles\n\n### 5. Line Length\n- Maximum 79 characters per line\n- Multi-line format for longer content\n\n## Review Process\n\n1. **Parse PO file** - Extract msgid/msgstr pairs\n2. **Check each entry** - Apply all validation rules\n3. **Categorize issues** - ERROR (must fix), WARNING (should fix), INFO\n4. **Generate report** - List issues with line numbers and suggestions\n\n## Issue Severity\n\n| Severity | Description | Examples |\n|----------|-------------|----------|\n| ERROR | Must fix before merge | Broken reST, missing translation |\n| WARNING | Should fix | Wrong terminology, spacing issues |\n| INFO | Optional improvement | Inefficient line wrapping |\n\n## Quick Validation Commands\n\nAfter review, run: `make lint`, `make wrap`, `make build <file>.po`\n\n## References\n\n- `references/validation-rules.md` - Complete validation checklist\n",
+      "bodyMd": "# review-translation\n\nValidate translated PO entries against project rules and report issues.\n\n## What to Check\n\n### 1. Terminology Consistency\n- Compare terms against `glossary.po` and terminology dictionary\n- Flag zh_CN terms that should be zh_TW (see `references/validation-rules.md`)\n- Check for inconsistent translations of the same term\n\n### 2. Punctuation Rules\n- Chinese text must use full-width: `「」（）、，。：；！？`\n- English text must use half-width: `(),.;:!?`\n- Brackets: Full-width if content has Chinese, half-width if English-only\n\n### 3. CJK-Latin Spacing\n- Space required between Chinese and Latin characters\n- No space between Latin and Chinese punctuation/symbols\n\n### 4. reST Syntax Preservation\n- All `:role:` syntax must be intact\n- Link URLs must be unchanged\n- `::` markers must be preserved\n- Check for missing `\\\\ ` escapes before roles\n\n### 5. Line Length\n- Maximum 79 characters per line\n- Multi-line format for longer content\n\n## Review Process\n\n1. **Parse PO file** - Extract msgid/msgstr pairs\n2. **Check each entry** - Apply all validation rules\n3. **Categorize issues** - ERROR (must fix), WARNING (should fix), INFO\n4. **Generate report** - List issues with line numbers and suggestions\n\n## Issue Severity\n\n| Severity | Description | Examples |\n|----------|-------------|----------|\n| ERROR | Must fix before merge | Broken reST, missing translation |\n| WARNING | Should fix | Wrong terminology, spacing issues |\n| INFO | Optional improvement | Inefficient line wrapping |\n\n## Quick Validation Commands\n\nAfter review, run: `make lint`, `make wrap`, `make build <file>.po`\n\n## References\n\n- `references/validation-rules.md` - Complete validation checklist\n"
+    }
+  ]
+}

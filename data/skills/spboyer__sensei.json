@@ -1,0 +1,176 @@
+{
+  "repo": "spboyer/sensei",
+  "commit": "6cf7d2fad5a80f68bd1e59449809f16bb734ebcf",
+  "branch": "main",
+  "fetchedAt": "2026-12-05T06:36:10.320Z",
+  "parseFail": 0,
+  "skills": [
+    {
+      "slug": "ai-team-templates",
+      "name": "{skill-name}",
+      "dir": ".ai-team-templates",
+      "path": ".ai-team-templates/skill.md",
+      "desc": "{what this skill teaches agents}",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "MIT",
+      "allowedTools": [],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "codex",
+        "mcp"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": false,
+        "bins": []
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/spboyer/sensei.git",
+        "copy": "cp -r .ai-team-templates ~/.claude/skills/ai-team-templates",
+        "raw": "https://raw.githubusercontent.com/spboyer/sensei/6cf7d2fad5a80f68bd1e59449809f16bb734ebcf/.ai-team-templates/skill.md",
+        "saveAs": "~/.claude/skills/ai-team-templates/SKILL.md",
+        "marketplace": ""
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:577cbca9c701dcf73201207dcad91144c7c7e647297b114245142642dc927f5f",
+      "bytes": 587,
+      "wordCount": 26,
+      "repoLicense": "MIT",
+      "commit": "6cf7d2fad5a80f68bd1e59449809f16bb734ebcf",
+      "branch": "main",
+      "body": "---\nname: \"{skill-name}\"\ndescription: \"{what this skill teaches agents}\"\ndomain: \"{e.g., testing, api-design, error-handling}\"\nconfidence: \"low|medium|high\"\nsource: \"{how this was learned: manual, observed, earned}\"\ntools:\n  # Optional — declare MCP tools relevant to this skill's patterns\n  # - name: \"{tool-name}\"\n  #   description: \"{what this tool does}\"\n  #   when: \"{when to use this tool}\"\n---\n\n## Context\n{When and why this skill applies}\n\n## Patterns\n{Specific patterns, conventions, or approaches}\n\n## Examples\n{Code examples or references}\n\n## Anti-Patterns\n{What to avoid}\n",
+      "bodyMd": "## Context\n{When and why this skill applies}\n\n## Patterns\n{Specific patterns, conventions, or approaches}\n\n## Examples\n{Code examples or references}\n\n## Anti-Patterns\n{What to avoid}\n"
+    },
+    {
+      "slug": "squad-conventions",
+      "name": "squad-conventions",
+      "dir": ".ai-team-templates/skills/squad-conventions",
+      "path": ".ai-team-templates/skills/squad-conventions/SKILL.md",
+      "desc": "Core conventions and patterns used in the Squad codebase",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "MIT",
+      "allowedTools": [],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "codex",
+        "mcp"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": false,
+        "bins": [
+          "node",
+          "npm",
+          "go"
+        ]
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/spboyer/sensei.git",
+        "copy": "cp -r .ai-team-templates/skills/squad-conventions ~/.claude/skills/squad-conventions",
+        "raw": "https://raw.githubusercontent.com/spboyer/sensei/6cf7d2fad5a80f68bd1e59449809f16bb734ebcf/.ai-team-templates/skills/squad-conventions/SKILL.md",
+        "saveAs": "~/.claude/skills/squad-conventions/SKILL.md",
+        "marketplace": ""
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:9ce1032fd625d545dbd6b9541bd9d9bea4bb41d1040744bf3f50065f3e46b03a",
+      "bytes": 3450,
+      "wordCount": 446,
+      "repoLicense": "MIT",
+      "commit": "6cf7d2fad5a80f68bd1e59449809f16bb734ebcf",
+      "branch": "main",
+      "body": "---\nname: \"squad-conventions\"\ndescription: \"Core conventions and patterns used in the Squad codebase\"\ndomain: \"project-conventions\"\nconfidence: \"high\"\nsource: \"manual\"\n---\n\n## Context\nThese conventions apply to all work on the Squad CLI tool (`create-squad`). Squad is a zero-dependency Node.js package that adds AI agent teams to any project. Understanding these patterns is essential before modifying any Squad source code.\n\n## Patterns\n\n### Zero Dependencies\nSquad has zero runtime dependencies. Everything uses Node.js built-ins (`fs`, `path`, `os`, `child_process`). Do not add packages to `dependencies` in `package.json`. This is a hard constraint, not a preference.\n\n### Node.js Built-in Test Runner\nTests use `node:test` and `node:assert/strict` — no test frameworks. Run with `npm test`. Test files live in `test/`. The test command is `node --test test/`.\n\n### Error Handling — `fatal()` Pattern\nAll user-facing errors use the `fatal(msg)` function which prints a red `✗` prefix and exits with code 1. Never throw unhandled exceptions or print raw stack traces. The global `uncaughtException` handler calls `fatal()` as a safety net.\n\n### ANSI Color Constants\nColors are defined as constants at the top of `index.js`: `GREEN`, `RED`, `DIM`, `BOLD`, `RESET`. Use these constants — do not inline ANSI escape codes.\n\n### File Structure\n- `.ai-team/` — Team state (user-owned, never overwritten by upgrades)\n- `.ai-team-templates/` — Template files copied from `templates/` (Squad-owned, overwritten on upgrade)\n- `.github/agents/squad.agent.md` — Coordinator prompt (Squad-owned, overwritten on upgrade)\n- `templates/` — Source templates shipped with the npm package\n- `.ai-team/skills/` — Team skills in SKILL.md format (user-owned)\n- `.ai-team/decisions/inbox/` — Drop-box for parallel decision writes\n\n### Windows Compatibility\nAlways use `path.join()` for file paths — never hardcode `/` or `\\` separators. Squad must work on Windows, macOS, and Linux. All tests must pass on all platforms.\n\n### Init Idempotency\nThe init flow uses a skip-if-exists pattern: if a file or directory already exists, skip it and report \"already exists.\" Never overwrite user state during init. The upgrade flow overwrites only Squad-owned files.\n\n### Copy Pattern\n`copyRecursive(src, target)` handles both files and directories. It creates parent directories with `{ recursive: true }` and uses `fs.copyFileSync` for files.\n\n## Examples\n\n```javascript\n// Error handling\nfunction fatal(msg) {\n  console.error(`${RED}✗${RESET} ${msg}`);\n  process.exit(1);\n}\n\n// File path construction (Windows-safe)\nconst agentDest = path.join(dest, '.github', 'agents', 'squad.agent.md');\n\n// Skip-if-exists pattern\nif (!fs.existsSync(ceremoniesDest)) {\n  fs.copyFileSync(ceremoniesSrc, ceremoniesDest);\n  console.log(`${GREEN}✓${RESET} .ai-team/ceremonies.md`);\n} else {\n  console.log(`${DIM}ceremonies.md already exists — skipping${RESET}`);\n}\n```\n\n## Anti-Patterns\n- **Adding npm dependencies** — Squad is zero-dep. Use Node.js built-ins only.\n- **Hardcoded path separators** — Never use `/` or `\\` directly. Always `path.join()`.\n- **Overwriting user state on init** — Init skips existing files. Only upgrade overwrites Squad-owned files.\n- **Raw stack traces** — All errors go through `fatal()`. Users see clean messages, not stack traces.\n- **Inline ANSI codes** — Use the color constants (`GREEN`, `RED`, `DIM`, `BOLD`, `RESET`).\n",
+      "bodyMd": "## Context\nThese conventions apply to all work on the Squad CLI tool (`create-squad`). Squad is a zero-dependency Node.js package that adds AI agent teams to any project. Understanding these patterns is essential before modifying any Squad source code.\n\n## Patterns\n\n### Zero Dependencies\nSquad has zero runtime dependencies. Everything uses Node.js built-ins (`fs`, `path`, `os`, `child_process`). Do not add packages to `dependencies` in `package.json`. This is a hard constraint, not a preference.\n\n### Node.js Built-in Test Runner\nTests use `node:test` and `node:assert/strict` — no test frameworks. Run with `npm test`. Test files live in `test/`. The test command is `node --test test/`.\n\n### Error Handling — `fatal()` Pattern\nAll user-facing errors use the `fatal(msg)` function which prints a red `✗` prefix and exits with code 1. Never throw unhandled exceptions or print raw stack traces. The global `uncaughtException` handler calls `fatal()` as a safety net.\n\n### ANSI Color Constants\nColors are defined as constants at the top of `index.js`: `GREEN`, `RED`, `DIM`, `BOLD`, `RESET`. Use these constants — do not inline ANSI escape codes.\n\n### File Structure\n- `.ai-team/` — Team state (user-owned, never overwritten by upgrades)\n- `.ai-team-templates/` — Template files copied from `templates/` (Squad-owned, overwritten on upgrade)\n- `.github/agents/squad.agent.md` — Coordinator prompt (Squad-owned, overwritten on upgrade)\n- `templates/` — Source templates shipped with the npm package\n- `.ai-team/skills/` — Team skills in SKILL.md format (user-owned)\n- `.ai-team/decisions/inbox/` — Drop-box for parallel decision writes\n\n### Windows Compatibility\nAlways use `path.join()` for file paths — never hardcode `/` or `\\` separators. Squad must work on Windows, macOS, and Linux. All tests must pass on all platforms.\n\n### Init Idempotency\nThe init flow uses a skip-if-exists pattern: if a file or directory already exists, skip it and report \"already exists.\" Never overwrite user state during init. The upgrade flow overwrites only Squad-owned files.\n\n### Copy Pattern\n`copyRecursive(src, target)` handles both files and directories. It creates parent directories with `{ recursive: true }` and uses `fs.copyFileSync` for files.\n\n## Examples\n\n```javascript\n// Error handling\nfunction fatal(msg) {\n  console.error(`${RED}✗${RESET} ${msg}`);\n  process.exit(1);\n}\n\n// File path construction (Windows-safe)\nconst agentDest = path.join(dest, '.github', 'agents', 'squad.agent.md');\n\n// Skip-if-exists pattern\nif (!fs.existsSync(ceremoniesDest)) {\n  fs.copyFileSync(ceremoniesSrc, ceremoniesDest);\n  console.log(`${GREEN}✓${RESET} .ai-team/ceremonies.md`);\n} else {\n  console.log(`${DIM}ceremonies.md already exists — skipping${RESET}`);\n}\n```\n\n## Anti-Patterns\n- **Adding npm dependencies** — Squad is zero-dep. Use Node.js built-ins only.\n- **Hardcoded path separators** — Never use `/` or `\\` directly. Always `path.join()`.\n- **Overwriting user state on init** — Init skips existing files. Only upgrade overwrites Squad-owned files.\n- **Raw stack traces** — All errors go through `fatal()`. Users see clean messages, not stack traces.\n- **Inline ANSI codes** — Use the color constants (`GREEN`, `RED`, `DIM`, `BOLD`, `RESET`).\n"
+    },
+    {
+      "slug": "sensei",
+      "name": "sensei",
+      "dir": "",
+      "path": "SKILL.md",
+      "desc": "**WORKFLOW SKILL** - Improve and evaluate Agent Skills with portable validation, host profiles, resource analysis, and behavioral evidence. WHEN: \\\"run sensei\\\", \\\"sensei help\\\", \\\"improve skill\\\", \\\"fix frontmatter\\\", \\\"score skill\\\", \\\"analyze skill\\\", \\\"evaluate skill\\\". INVOKES: Sensei CLI, test runners, git. FOR SINGLE OPERATIONS: use the Sensei CLI directly.",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "MIT",
+      "allowedTools": [],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "codex",
+        "mcp"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": false,
+        "bins": [
+          "git",
+          "npm"
+        ]
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/spboyer/sensei.git",
+        "copy": "",
+        "raw": "https://raw.githubusercontent.com/spboyer/sensei/6cf7d2fad5a80f68bd1e59449809f16bb734ebcf/SKILL.md",
+        "saveAs": "~/.claude/skills/sensei/SKILL.md",
+        "marketplace": ""
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:2f26604ba6aa51d68250c6b2225d61c0e8a1de7babb7faf046073b8f847f4722",
+      "bytes": 3222,
+      "wordCount": 320,
+      "repoLicense": "MIT",
+      "commit": "6cf7d2fad5a80f68bd1e59449809f16bb734ebcf",
+      "branch": "main",
+      "body": "---\nname: sensei\ndescription: \"**WORKFLOW SKILL** - Improve and evaluate Agent Skills with portable validation, host profiles, resource analysis, and behavioral evidence. WHEN: \\\"run sensei\\\", \\\"sensei help\\\", \\\"improve skill\\\", \\\"fix frontmatter\\\", \\\"score skill\\\", \\\"analyze skill\\\", \\\"evaluate skill\\\". INVOKES: Sensei CLI, test runners, git. FOR SINGLE OPERATIONS: use the Sensei CLI directly.\"\n---\n\n# Sensei\n\nImprove skills using the [Ralph loop](references/loop.md). For help, explain modes,\ndefaults, and checks from [configuration](references/configuration.md).\nFor source bundles and installation, see [distribution](references/distribution.md).\n\n1. **Read** the target `SKILL.md`, references, tests, and repo-local instructions.\n   Verify tooling exists before claiming it is missing. Count baseline tokens:\n   From the Sensei checkout, pass the target repository root and a path relative\n   to it: `npm run tokens -- count --root <target-repo> <skill-path>/SKILL.md`.\n2. **Score** with `npm run tokens -- score --root <target-repo> <skill-path>`.\n   Select `--profile=portable` or `--profile=copilot` explicitly when host\n   extensions are present.\n   Separate portable-spec\n   diagnostics from [Sensei recommendations](references/scoring.md).\n   Preserve `.sensei.json` and AGENTS.md short-description policy. A 150-character\n   floor, 60-word target, type prefix, `WHEN:`, and 500-token target are heuristics,\n   not specification requirements.\n3. **Scaffold** missing tests using [templates](references/test-templates/skill-init.md).\n   Use realistic positive prompts and close near-misses from intended scope;\n   negative frontmatter syntax is not required.\n4. **Improve** concise positive routing and operational instructions using\n   [examples](references/examples.md). Keep descriptions non-empty and within\n   1024 characters. Preserve meaningful boundaries; evaluate them on the target host.\n   Check [portability](references/portability.md) before introducing host fields.\n5. **Verify** with the target project's test runner; `--fast` skips tests but must\n   report them as not run. GEPA mode uses optional keyword/proxy fitness, not\n   observed host activation; follow [configuration](references/configuration.md).\n6. **Analyze resources** with\n   `npm run tokens -- analyze --root <target-repo> <skill-path>`.\n   Review contained links, symlinks, aggregate resource limits, script signals,\n   and lifecycle evidence. Treat heuristic warnings as hypotheses, not failures.\n7. **Check budgets** with\n   `npm run tokens -- check --root <target-repo> <skill-path>/SKILL.md`.\n   Report configured token-limit warnings separately from optional optimization\n   suggestions. For MCP-aware skills, follow [MCP integration](references/mcp-integration.md).\n8. **Summarize** profile states, findings, unavailable evidence, changes,\n   diagnostics, tests, token deltas, and remaining suggestions.\n   `score --emit-proof` records static evidence, not runtime quality or a security audit.\n   Ask whether to commit, create an issue, or skip; do not discard edits unasked.\n9. **Repeat** until the intended gates and tests pass, at most five iterations.\n   Process batches sequentially and report failures explicitly.\n",
+      "bodyMd": "# Sensei\n\nImprove skills using the [Ralph loop](references/loop.md). For help, explain modes,\ndefaults, and checks from [configuration](references/configuration.md).\nFor source bundles and installation, see [distribution](references/distribution.md).\n\n1. **Read** the target `SKILL.md`, references, tests, and repo-local instructions.\n   Verify tooling exists before claiming it is missing. Count baseline tokens:\n   From the Sensei checkout, pass the target repository root and a path relative\n   to it: `npm run tokens -- count --root <target-repo> <skill-path>/SKILL.md`.\n2. **Score** with `npm run tokens -- score --root <target-repo> <skill-path>`.\n   Select `--profile=portable` or `--profile=copilot` explicitly when host\n   extensions are present.\n   Separate portable-spec\n   diagnostics from [Sensei recommendations](references/scoring.md).\n   Preserve `.sensei.json` and AGENTS.md short-description policy. A 150-character\n   floor, 60-word target, type prefix, `WHEN:`, and 500-token target are heuristics,\n   not specification requirements.\n3. **Scaffold** missing tests using [templates](references/test-templates/skill-init.md).\n   Use realistic positive prompts and close near-misses from intended scope;\n   negative frontmatter syntax is not required.\n4. **Improve** concise positive routing and operational instructions using\n   [examples](references/examples.md). Keep descriptions non-empty and within\n   1024 characters. Preserve meaningful boundaries; evaluate them on the target host.\n   Check [portability](references/portability.md) before introducing host fields.\n5. **Verify** with the target project's test runner; `--fast` skips tests but must\n   report them as not run. GEPA mode uses optional keyword/proxy fitness, not\n   observed host activation; follow [configuration](references/configuration.md).\n6. **Analyze resources** with\n   `npm run tokens -- analyze --root <target-repo> <skill-path>`.\n   Review contained links, symlinks, aggregate resource limits, script signals,\n   and lifecycle evidence. Treat heuristic warnings as hypotheses, not failures.\n7. **Check budgets** with\n   `npm run tokens -- check --root <target-repo> <skill-path>/SKILL.md`.\n   Report configured token-limit warnings separately from optional optimization\n   suggestions. For MCP-aware skills, follow [MCP integration](references/mcp-integration.md).\n8. **Summarize** profile states, findings, unavailable evidence, changes,\n   diagnostics, tests, token deltas, and remaining suggestions.\n   `score --emit-proof` records static evidence, not runtime quality or a security audit.\n   Ask whether to commit, create an issue, or skip; do not discard edits unasked.\n9. **Repeat** until the intended gates and tests pass, at most five iterations.\n   Process batches sequentially and report failures explicitly.\n"
+    },
+    {
+      "slug": "sample-skill",
+      "name": "sample-skill",
+      "dir": "demo-docs/sample-skill",
+      "path": "demo-docs/sample-skill/SKILL.md",
+      "desc": "Utility for working with files",
+      "descZh": "",
+      "triggers": [],
+      "version": "",
+      "license": "MIT",
+      "allowedTools": [],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "codex",
+        "mcp"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": false,
+        "bins": []
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/spboyer/sensei.git",
+        "copy": "cp -r demo-docs/sample-skill ~/.claude/skills/sample-skill",
+        "raw": "https://raw.githubusercontent.com/spboyer/sensei/6cf7d2fad5a80f68bd1e59449809f16bb734ebcf/demo-docs/sample-skill/SKILL.md",
+        "saveAs": "~/.claude/skills/sample-skill/SKILL.md",
+        "marketplace": ""
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:2dc3fe424744577541f11384bcd969727fee7bb6fd03347ed32d47c5461fcc9d",
+      "bytes": 211,
+      "wordCount": 24,
+      "repoLicense": "MIT",
+      "commit": "6cf7d2fad5a80f68bd1e59449809f16bb734ebcf",
+      "branch": "main",
+      "body": "---\nname: sample-skill\ndescription: 'Utility for working with files'\n---\n\n# Sample Skill\n\nThis skill helps with file operations.\n\n## Commands\n\n- Read files\n- Write files\n- Delete files\n- List directory contents\n",
+      "bodyMd": "# Sample Skill\n\nThis skill helps with file operations.\n\n## Commands\n\n- Read files\n- Write files\n- Delete files\n- List directory contents\n"
+    }
+  ]
+}
