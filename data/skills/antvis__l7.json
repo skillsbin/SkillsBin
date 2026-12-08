@@ -1,0 +1,54 @@
+{
+  "repo": "antvis/L7",
+  "commit": "860075ed3021a1c34d45c7783e27dd6b4f9de602",
+  "branch": "v3",
+  "fetchedAt": "2026-12-08T01:27:54.644Z",
+  "parseFail": 2,
+  "skills": [
+    {
+      "slug": "antv-l7",
+      "name": "antv-l7",
+      "dir": "skills/antv-l7",
+      "path": "skills/antv-l7/SKILL.md",
+      "desc": "Build, update, and troubleshoot interactive web maps with AntV L7 3.x (@antv/l7). Use when choosing basemaps and projections, preparing GeoJSON or tabular data, or visualizing vector tiles, raster imagery, terrain, 3D data, and animated routes. Covers data-driven styling, feature picking, popups, map controls, React and Vue integration, and saving layer configurations as JSON.",
+      "descZh": "",
+      "triggers": [
+        "preparing GeoJSON",
+        "tabular data",
+        "visualizing vecto"
+      ],
+      "version": "",
+      "license": "MIT",
+      "allowedTools": [],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "codex"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": true,
+        "bins": [
+          "npm"
+        ]
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/antvis/L7.git",
+        "copy": "cp -r skills/antv-l7 ~/.claude/skills/antv-l7",
+        "raw": "https://raw.githubusercontent.com/antvis/L7/860075ed3021a1c34d45c7783e27dd6b4f9de602/skills/antv-l7/SKILL.md",
+        "saveAs": "~/.claude/skills/antv-l7/SKILL.md",
+        "marketplace": ""
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:f2465196e104f01f2efb0b71cd078fe82df804e7b029ef4406d7d5777d9c8159",
+      "bytes": 4069,
+      "wordCount": 518,
+      "repoLicense": "MIT",
+      "commit": "860075ed3021a1c34d45c7783e27dd6b4f9de602",
+      "branch": "v3",
+      "body": "---\nname: antv-l7\ndescription: >-\n  Build, update, and troubleshoot interactive web maps with AntV L7 3.x (@antv/l7).\n  Use when choosing basemaps and projections, preparing GeoJSON or tabular data,\n  or visualizing vector tiles, raster imagery, terrain, 3D data, and animated routes.\n  Covers data-driven styling, feature picking, popups, map controls, React and Vue\n  integration, and saving layer configurations as JSON.\n---\n\n# AntV L7 3.x\n\n## Load L7 3.x\n\nL7 3.x is in alpha. To use ES module imports, install the `alpha` tag and use the named `Map` export as shown in the quick start.\n\n```sh\nnpm install @antv/l7@alpha\n```\n\nTo load the UMD bundle directly in a browser, place these scripts after the map container. The bundle exposes the same API on `window.L7`.\n\n```html\n<script src=\"https://unpkg.com/@antv/l7@alpha/dist/l7.min.js\"></script>\n<script type=\"module\">\n  const map = new window.L7.Map({ container: 'map' });\n  await map.ready;\n</script>\n```\n\n## Choose the view deliberately\n\n- Use a real basemap when the user expects roads, place names, imagery, or geographic context. Prefer the provider the user names and use supplied credentials without repeating them in generated explanations or logs.\n- Use `none` for credential-free layer rendering, isolated visual tests, or applications that intentionally provide no geographic background. State that choice when a conventional map was requested or might be expected.\n- Use `simple` only for local XY coordinates such as floor plans and diagrams. It is not a substitute for a geographic basemap.\n- For a gallery or stress test, vary both basemap styles and L7 layer capabilities. Keep only a small visible page of SDK-backed maps mounted at once and destroy the previous page before mounting the next.\n\n## Start with a visible layer\n\nMount a browser container with nonzero width and height, for example `<div id=\"map\" style=\"height: 400px\"></div>`. Run this JavaScript module in a WebGL 2-capable browser. The built-in `none` view keeps the example independent of tile servers and credentials.\n\n```javascript\nimport { Map } from '@antv/l7';\n\nconst coordinates = [120.148, 30.249];\nconst places = {\n  type: 'FeatureCollection',\n  features: [{\n    type: 'Feature',\n    geometry: { type: 'Point', coordinates },\n    properties: { name: 'West Lake', visits: 82 },\n  }],\n};\nconst map = new Map({\n  container: 'map',\n  map: { type: 'none', center: coordinates, zoom: 12 },\n});\n\nawait map.addLayer({\n  id: 'places', type: 'point', data: places,\n  getRadius: 8, getFillColor: '#1677ff',\n});\n```\n\n- Await layer and component additions and updates. `addLayer` and `addComponent` wait for initialization internally. Use `await map.ready` before camera calls. Destroy the map with `map.destroy()` on unmount.\n- Match the layer to its input. For GeoJSON inputs, use a nonempty `FeatureCollection` with one supported geometry type. Coordinates are `[longitude, latitude]` in geographic views and `[x, y]` in `simple`. Use `properties` for fields read by styles and interactions.\n- If the map is blank, check container size, WebGL 2, rejected setup or layer promises, and whether the camera covers the data. Then check asset responses and CORS, layer visibility and zoom bounds, and mask or layer order.\n\n## Read only the reference relevant to the task\n\n- Basemap SDKs, coordinate systems, camera, framework lifecycle, and image export. [Map setup](references/map.md)\n- Data preparation, layer selection, tiles, imagery, aggregation, 3D, and animation. [Data and layers](references/layers.md)\n- Style mappings, layer updates, JSON configuration, and picking. [Styling and interaction](references/styling-and-interaction.md)\n- Controls, scale bars, popups, and component updates. [Map components](references/components.md)\n\nFor exact option names, use the installed TypeScript declarations. In the L7 repo, see `src/index.ts` for public exports, `src/layer/factory.ts` for layer inputs, and `site/demos/` for runnable code. [API reference](https://l7.antv.vision/api/) · [Live examples](https://l7.antv.vision/examples/)\n",
+      "bodyMd": "# AntV L7 3.x\n\n## Load L7 3.x\n\nL7 3.x is in alpha. To use ES module imports, install the `alpha` tag and use the named `Map` export as shown in the quick start.\n\n```sh\nnpm install @antv/l7@alpha\n```\n\nTo load the UMD bundle directly in a browser, place these scripts after the map container. The bundle exposes the same API on `window.L7`.\n\n```html\n<script src=\"https://unpkg.com/@antv/l7@alpha/dist/l7.min.js\"></script>\n<script type=\"module\">\n  const map = new window.L7.Map({ container: 'map' });\n  await map.ready;\n</script>\n```\n\n## Choose the view deliberately\n\n- Use a real basemap when the user expects roads, place names, imagery, or geographic context. Prefer the provider the user names and use supplied credentials without repeating them in generated explanations or logs.\n- Use `none` for credential-free layer rendering, isolated visual tests, or applications that intentionally provide no geographic background. State that choice when a conventional map was requested or might be expected.\n- Use `simple` only for local XY coordinates such as floor plans and diagrams. It is not a substitute for a geographic basemap.\n- For a gallery or stress test, vary both basemap styles and L7 layer capabilities. Keep only a small visible page of SDK-backed maps mounted at once and destroy the previous page before mounting the next.\n\n## Start with a visible layer\n\nMount a browser container with nonzero width and height, for example `<div id=\"map\" style=\"height: 400px\"></div>`. Run this JavaScript module in a WebGL 2-capable browser. The built-in `none` view keeps the example independent of tile servers and credentials.\n\n```javascript\nimport { Map } from '@antv/l7';\n\nconst coordinates = [120.148, 30.249];\nconst places = {\n  type: 'FeatureCollection',\n  features: [{\n    type: 'Feature',\n    geometry: { type: 'Point', coordinates },\n    properties: { name: 'West Lake', visits: 82 },\n  }],\n};\nconst map = new Map({\n  container: 'map',\n  map: { type: 'none', center: coordinates, zoom: 12 },\n});\n\nawait map.addLayer({\n  id: 'places', type: 'point', data: places,\n  getRadius: 8, getFillColor: '#1677ff',\n});\n```\n\n- Await layer and component additions and updates. `addLayer` and `addComponent` wait for initialization internally. Use `await map.ready` before camera calls. Destroy the map with `map.destroy()` on unmount.\n- Match the layer to its input. For GeoJSON inputs, use a nonempty `FeatureCollection` with one supported geometry type. Coordinates are `[longitude, latitude]` in geographic views and `[x, y]` in `simple`. Use `properties` for fields read by styles and interactions.\n- If the map is blank, check container size, WebGL 2, rejected setup or layer promises, and whether the camera covers the data. Then check asset responses and CORS, layer visibility and zoom bounds, and mask or layer order.\n\n## Read only the reference relevant to the task\n\n- Basemap SDKs, coordinate systems, camera, framework lifecycle, and image export. [Map setup](references/map.md)\n- Data preparation, layer selection, tiles, imagery, aggregation, 3D, and animation. [Data and layers](references/layers.md)\n- Style mappings, layer updates, JSON configuration, and picking. [Styling and interaction](references/styling-and-interaction.md)\n- Controls, scale bars, popups, and component updates. [Map components](references/components.md)\n\nFor exact option names, use the installed TypeScript declarations. In the L7 repo, see `src/index.ts` for public exports, `src/layer/factory.ts` for layer inputs, and `site/demos/` for runnable code. [API reference](https://l7.antv.vision/api/) · [Live examples](https://l7.antv.vision/examples/)\n"
+    }
+  ]
+}
