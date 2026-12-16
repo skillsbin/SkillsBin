@@ -1,8 +1,8 @@
 {
   "repo": "didi/helixharness",
-  "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+  "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
   "branch": "main",
-  "fetchedAt": "2026-12-09T10:13:28.144Z",
+  "fetchedAt": "2026-12-16T05:51:49.164Z",
   "parseFail": 9,
   "skills": [
     {
@@ -33,7 +33,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness-platform/web_ui/static/plugins/helixharness-case-creator/skills/helixharness-case-creator ~/.claude/skills/helixharness-case-creator",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness-platform/web_ui/static/plugins/helixharness-case-creator/skills/helixharness-case-creator/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness-platform/web_ui/static/plugins/helixharness-case-creator/skills/helixharness-case-creator/SKILL.md",
         "saveAs": "~/.claude/skills/helixharness-case-creator/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -43,7 +43,7 @@
       "bytes": 7750,
       "wordCount": 369,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helixharness-case-creator\ndescription: 从 Git 历史生成 HelixHarness Platform Scenario v2 REPOSITORY_CASE，执行只读 Preflight 与冲突检查，并在明确授权后发布和确定性校准。\n---\n\n# HelixHarness Case Creator\n\n## 目标\n\n从一个或多个真实 Git 历史变更生成与工作流无关、可复现的 Scenario v2 Case。默认只发现、生成到 staging、校验和给出计划；不得默认覆盖 Case、发布、校准或创建评测 Run。\n\n只有 `publication_status=PUBLISHED` 且 `calibration_state=CALIBRATED` 才能报告“Case 可用于正式评测”。Base/Candidate 命令、阶段产物来源和统一评分规则都由 Run 冻结，不写入 Case。\n\n## 必须遵守\n\n1. 读取目标仓库 `AGENTS.md`、平台开发说明和 [case-contract.md](references/case-contract.md)。\n2. 候选必须来自 Git commit；忽略未提交内容、符号链接目标、凭据、`.env` 和缓存。\n3. 默认只在目标 `case-sources-v2` 之外的 staging 生成；不得覆盖现有目录。\n4. 不同内容更新必须得到用户对具体 `case_id` 的明确授权，并说明需要重新校准。\n5. 每个 Case 独立报告；一个失败不得隐式修改其他 Case。\n6. 不伪造 commit、测试结果、SHA256、校准状态或业务事实；证据不足标记 `NEEDS_REVIEW`。\n7. 行为测试优先于源码文本/字段存在检查；F2P 要求 Base 失败、Solution 通过，P2P 要求两侧通过。\n8. 代码改动为 0 行，或只有需求/归档资料变化的候选不得生成 Case。\n9. `CALIBRATED` 只表示当前 Source 的确定性校准通过；只有同一 `source_hash` 的正式 Run 完整闭环，才能报告工作流可闭环。\n10. 不得要求 Candidate 复跑只存在于隐藏 Solution 中的历史测试；强制测试必须在 Base 可见证据中有可枚举身份和命令。\n11. Initial Request 若引用 Base/Solution、F2P/P2P、hidden patch 或 JUnit 计数，必须声明候选可见性边界：这些由平台独立校准，不是 Candidate 的 Review/Verify/Archive 前置证据。\n12. Agent 开始前必需的构建隔离或工具链兼容修复必须显式冻结：单仓使用 `workspace_fixture_patch`，多仓使用 `workspace_path` 下的 Workspace 执行资产；不得藏在工作流后才注入的 hidden patch 中。\n13. 单仓 Case 保持旧 `repository` 契约；只有需求明确跨两个及以上仓库、且每个仓库都有冻结 Commit 证据时，才生成 `MULTI_REPOSITORY`。不得仅凭依赖关系把只读依赖仓库加入多仓 Case。\n\n## 工作流\n\n### 1. 发现与冻结\n\n先运行 `scripts/discover_repositories.py`，按当前归档合同检查 `spec.md`、`tasks.md`、`verify-report.md` 三份文档，再人工选择有可靠历史需求和行为证据的候选。若同一归档需求在多个仓库均有实现变更，先按 feature/需求证据归组，并逐仓确认是 `WRITE` 还是仅 `READ`。用 `git rev-parse --verify <ref>^{commit}`、`git merge-base --is-ancestor` 和真实源码 diff 冻结每个仓库的 Base/Solution 40 位 commit；计算逐仓 binary full-index diff SHA256。\n\n### 2. 生成 Scenario v2 Source\n\n每个 Case 使用稳定 ID `<repository-id>-<feature-slug>`，按 [case-contract.md](references/case-contract.md) 生成：\n\n```text\ninitial-request.md\nclarification-policy.json\nprovenance.json\ngold.json\nhidden-tests.patch\nworkspace-fixture.patch  # 仅在 Agent 前需要构建/工具链基线时\ncase.json\n```\n\n多仓 Case 额外用 `workspace/helixharness.workspace.yaml` 冻结 HelixHarness Workspace 注册表；每个仓库使用独立子目录、独立 Commit 区间和独立 Git 基线。`execution_tests[].working_directory` 明确测试在哪个仓库运行，`source_evidence[].repository_id` 和 `hidden_test_patches[].repository_id` 明确证据及隐藏补丁归属。多仓当前不使用单仓的 `workspace_fixture_patch`；需要的 Workspace 配置放入 `workspace_path` 声明的冻结执行资产。\n\nCase 只保存业务场景、冻结仓库区间、澄清答案和确定性业务校验；不得写入 Profile、工作流命令、阶段产物来源或评分轴。\n\n澄清策略必须冻结可追溯的具体业务事实和边界答案。Review、归档、commit、是否继续等流程选择属于 Run 执行策略，不得伪装成业务事实。空壳、同义复述 initial request、无法定位证据的事实均标记 `NEEDS_REVIEW`。\n\n### 3. Case 质量门禁\n\n按 [portability-and-regression.md](references/portability-and-regression.md) 审计生成结果：\n\n```bash\npython3 <skill-dir>/scripts/audit_case_quality.py \\\n  --case-dir <staged-case> --repository <repository-id>=<source-repo>\n\n# 多仓：每个仓库重复绑定\npython3 <skill-dir>/scripts/audit_case_quality.py \\\n  --case-dir <staged-case> \\\n  --repository <repo-a-id>=<repo-a-checkout> \\\n  --repository <repo-b-id>=<repo-b-checkout>\n```\n\n必须消除所有 `BLOCKER`；`RISK` 必须逐项用冻结契约或重放证据解释。隐藏测试只验证可观察行为，不绑定未冻结的私有字段名、构造器形态、注入方式、注解或等价 accessor 名。P2P 必须独立构建和运行，不得因 F2P 专用源码或 stub 失败。若 Agent 在注入 hidden tests 前就会因 Base 构建基线失败，先用只触及构建/工具配置的 `workspace_fixture_patch` 修复可见基线，再保持 hidden patch 仅包含隐藏断言。\n\n至少重放三种实现：pristine Base（F2P 失败、P2P 通过）、历史 Solution（全部通过）、一个与历史实现结构不同但业务等价的替代实现（全部通过）。无法构造替代实现时标记 `NEEDS_REVIEW`，不得把历史 Solution 的实现细节固化为唯一答案。\n\n### 4. 只读 Preflight 与冲突保护\n\n```bash\npython3 <skill-dir>/scripts/preflight_case.py \\\n  --platform-root <helixharness-platform> --case-dir <staged-case> --repository <repository-id>=<source-repo>\n\npython3 <skill-dir>/scripts/case_guard.py \\\n  --platform-root <helixharness-platform> --case-dir <staged-case> --repository <repository-id>=<source-repo> \\\n  --database <target-evaluation.db> --case-source-root <target-case-sources-v2> \\\n  --repository-registry <target-registry.json>\n```\n\n单仓和多仓统一使用 `--repository <repository-id>=<checkout>`；多仓为每个仓库重复传入一次，ID 必须与 Case 清单一致。\n\nGuard 只读目标 Scenario v2 DB/Source snapshot，返回 `READY_NEW`、`NO_CHANGE`、`UPDATE_REQUIRES_CONFIRMATION` 或阻断状态。只有用户明确允许该 ID 更新后，才能加 `--update-existing` 重查。\n\n### 5. 明确授权后的状态变更\n\n发布前再次检查 source hash、活动 Scenario v2 Run、repository 归属和 publication status。发布不同 hash 会使校准回到待执行；随后用 Scenario v2 确定性校准服务验证 Base/Solution。创建正式评测 Run 是单独授权。\n\n### 6. 正式闭环验证与报告\n\n发布更新、分支或冻结文件变化后必须重新生成 Candidate integrity bundle；不得复用旧摘要。确定性校准成功后，优先用一个低并发正式 Run 做 canary。只有 Run 的 Base/Candidate、工作流、Verify、Review/Archive 和评分均按当前冻结契约结束，才记录“正式闭环已验证”。\n\n逐 Case 输出仓库、commit 区间、staging/目标路径、Preflight、冲突决策、source hash、发布状态、校准状态和下一动作。状态只使用：\n\n```text\nDISCOVERED -> GENERATED -> PREFLIGHT_PASSED -> PUBLISHED -> CALIBRATED\n```\n\n另行报告 `FORMAL_RUN_NOT_CHECKED`、`FORMAL_RUN_FAILED` 或 `FORMAL_RUN_COMPLETED`，不得把它们混入校准状态。\n\n批量任务汇总成功、跳过、需确认、阻断和失败数量，并保留可重跑清单。\n",
       "bodyMd": "# HelixHarness Case Creator\n\n## 目标\n\n从一个或多个真实 Git 历史变更生成与工作流无关、可复现的 Scenario v2 Case。默认只发现、生成到 staging、校验和给出计划；不得默认覆盖 Case、发布、校准或创建评测 Run。\n\n只有 `publication_status=PUBLISHED` 且 `calibration_state=CALIBRATED` 才能报告“Case 可用于正式评测”。Base/Candidate 命令、阶段产物来源和统一评分规则都由 Run 冻结，不写入 Case。\n\n## 必须遵守\n\n1. 读取目标仓库 `AGENTS.md`、平台开发说明和 [case-contract.md](references/case-contract.md)。\n2. 候选必须来自 Git commit；忽略未提交内容、符号链接目标、凭据、`.env` 和缓存。\n3. 默认只在目标 `case-sources-v2` 之外的 staging 生成；不得覆盖现有目录。\n4. 不同内容更新必须得到用户对具体 `case_id` 的明确授权，并说明需要重新校准。\n5. 每个 Case 独立报告；一个失败不得隐式修改其他 Case。\n6. 不伪造 commit、测试结果、SHA256、校准状态或业务事实；证据不足标记 `NEEDS_REVIEW`。\n7. 行为测试优先于源码文本/字段存在检查；F2P 要求 Base 失败、Solution 通过，P2P 要求两侧通过。\n8. 代码改动为 0 行，或只有需求/归档资料变化的候选不得生成 Case。\n9. `CALIBRATED` 只表示当前 Source 的确定性校准通过；只有同一 `source_hash` 的正式 Run 完整闭环，才能报告工作流可闭环。\n10. 不得要求 Candidate 复跑只存在于隐藏 Solution 中的历史测试；强制测试必须在 Base 可见证据中有可枚举身份和命令。\n11. Initial Request 若引用 Base/Solution、F2P/P2P、hidden patch 或 JUnit 计数，必须声明候选可见性边界：这些由平台独立校准，不是 Candidate 的 Review/Verify/Archive 前置证据。\n12. Agent 开始前必需的构建隔离或工具链兼容修复必须显式冻结：单仓使用 `workspace_fixture_patch`，多仓使用 `workspace_path` 下的 Workspace 执行资产；不得藏在工作流后才注入的 hidden patch 中。\n13. 单仓 Case 保持旧 `repository` 契约；只有需求明确跨两个及以上仓库、且每个仓库都有冻结 Commit 证据时，才生成 `MULTI_REPOSITORY`。不得仅凭依赖关系把只读依赖仓库加入多仓 Case。\n\n## 工作流\n\n### 1. 发现与冻结\n\n先运行 `scripts/discover_repositories.py`，按当前归档合同检查 `spec.md`、`tasks.md`、`verify-report.md` 三份文档，再人工选择有可靠历史需求和行为证据的候选。若同一归档需求在多个仓库均有实现变更，先按 feature/需求证据归组，并逐仓确认是 `WRITE` 还是仅 `READ`。用 `git rev-parse --verify <ref>^{commit}`、`git merge-base --is-ancestor` 和真实源码 diff 冻结每个仓库的 Base/Solution 40 位 commit；计算逐仓 binary full-index diff SHA256。\n\n### 2. 生成 Scenario v2 Source\n\n每个 Case 使用稳定 ID `<repository-id>-<feature-slug>`，按 [case-contract.md](references/case-contract.md) 生成：\n\n```text\ninitial-request.md\nclarification-policy.json\nprovenance.json\ngold.json\nhidden-tests.patch\nworkspace-fixture.patch  # 仅在 Agent 前需要构建/工具链基线时\ncase.json\n```\n\n多仓 Case 额外用 `workspace/helixharness.workspace.yaml` 冻结 HelixHarness Workspace 注册表；每个仓库使用独立子目录、独立 Commit 区间和独立 Git 基线。`execution_tests[].working_directory` 明确测试在哪个仓库运行，`source_evidence[].repository_id` 和 `hidden_test_patches[].repository_id` 明确证据及隐藏补丁归属。多仓当前不使用单仓的 `workspace_fixture_patch`；需要的 Workspace 配置放入 `workspace_path` 声明的冻结执行资产。\n\nCase 只保存业务场景、冻结仓库区间、澄清答案和确定性业务校验；不得写入 Profile、工作流命令、阶段产物来源或评分轴。\n\n澄清策略必须冻结可追溯的具体业务事实和边界答案。Review、归档、commit、是否继续等流程选择属于 Run 执行策略，不得伪装成业务事实。空壳、同义复述 initial request、无法定位证据的事实均标记 `NEEDS_REVIEW`。\n\n### 3. Case 质量门禁\n\n按 [portability-and-regression.md](references/portability-and-regression.md) 审计生成结果：\n\n```bash\npython3 <skill-dir>/scripts/audit_case_quality.py \\\n  --case-dir <staged-case> --repository <repository-id>=<source-repo>\n\n# 多仓：每个仓库重复绑定\npython3 <skill-dir>/scripts/audit_case_quality.py \\\n  --case-dir <staged-case> \\\n  --repository <repo-a-id>=<repo-a-checkout> \\\n  --repository <repo-b-id>=<repo-b-checkout>\n```\n\n必须消除所有 `BLOCKER`；`RISK` 必须逐项用冻结契约或重放证据解释。隐藏测试只验证可观察行为，不绑定未冻结的私有字段名、构造器形态、注入方式、注解或等价 accessor 名。P2P 必须独立构建和运行，不得因 F2P 专用源码或 stub 失败。若 Agent 在注入 hidden tests 前就会因 Base 构建基线失败，先用只触及构建/工具配置的 `workspace_fixture_patch` 修复可见基线，再保持 hidden patch 仅包含隐藏断言。\n\n至少重放三种实现：pristine Base（F2P 失败、P2P 通过）、历史 Solution（全部通过）、一个与历史实现结构不同但业务等价的替代实现（全部通过）。无法构造替代实现时标记 `NEEDS_REVIEW`，不得把历史 Solution 的实现细节固化为唯一答案。\n\n### 4. 只读 Preflight 与冲突保护\n\n```bash\npython3 <skill-dir>/scripts/preflight_case.py \\\n  --platform-root <helixharness-platform> --case-dir <staged-case> --repository <repository-id>=<source-repo>\n\npython3 <skill-dir>/scripts/case_guard.py \\\n  --platform-root <helixharness-platform> --case-dir <staged-case> --repository <repository-id>=<source-repo> \\\n  --database <target-evaluation.db> --case-source-root <target-case-sources-v2> \\\n  --repository-registry <target-registry.json>\n```\n\n单仓和多仓统一使用 `--repository <repository-id>=<checkout>`；多仓为每个仓库重复传入一次，ID 必须与 Case 清单一致。\n\nGuard 只读目标 Scenario v2 DB/Source snapshot，返回 `READY_NEW`、`NO_CHANGE`、`UPDATE_REQUIRES_CONFIRMATION` 或阻断状态。只有用户明确允许该 ID 更新后，才能加 `--update-existing` 重查。\n\n### 5. 明确授权后的状态变更\n\n发布前再次检查 source hash、活动 Scenario v2 Run、repository 归属和 publication status。发布不同 hash 会使校准回到待执行；随后用 Scenario v2 确定性校准服务验证 Base/Solution。创建正式评测 Run 是单独授权。\n\n### 6. 正式闭环验证与报告\n\n发布更新、分支或冻结文件变化后必须重新生成 Candidate integrity bundle；不得复用旧摘要。确定性校准成功后，优先用一个低并发正式 Run 做 canary。只有 Run 的 Base/Candidate、工作流、Verify、Review/Archive 和评分均按当前冻结契约结束，才记录“正式闭环已验证”。\n\n逐 Case 输出仓库、commit 区间、staging/目标路径、Preflight、冲突决策、source hash、发布状态、校准状态和下一动作。状态只使用：\n\n```text\nDISCOVERED -> GENERATED -> PREFLIGHT_PASSED -> PUBLISHED -> CALIBRATED\n```\n\n另行报告 `FORMAL_RUN_NOT_CHECKED`、`FORMAL_RUN_FAILED` 或 `FORMAL_RUN_COMPLETED`，不得把它们混入校准状态。\n\n批量任务汇总成功、跳过、需确认、阻断和失败数量，并保留可重跑清单。\n"
@@ -73,7 +73,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/antigravity/skills/helix-bug-fix ~/.claude/skills/helix-bug-fix",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/antigravity/skills/helix-bug-fix/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/antigravity/skills/helix-bug-fix/SKILL.md",
         "saveAs": "~/.claude/skills/helix-bug-fix/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -83,7 +83,7 @@
       "bytes": 387,
       "wordCount": 7,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-bug-fix\ndescription: \"修订未归档需求并复用原 Apply 基线。\"\n---\n\n以宿主加载本 Skill 的实际目录为锚点，向上四级确定 plugin_root。完整执行该根目录下的 `hosts/antigravity/runtime.md` 并校验入口绑定，再按投影完整执行 `commands/bug-fix.md`，原样传入用户参数。在用户的项目根目录运行工作流。\n",
       "bodyMd": "以宿主加载本 Skill 的实际目录为锚点，向上四级确定 plugin_root。完整执行该根目录下的 `hosts/antigravity/runtime.md` 并校验入口绑定，再按投影完整执行 `commands/bug-fix.md`，原样传入用户参数。在用户的项目根目录运行工作流。\n"
@@ -113,7 +113,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/antigravity/skills/helix-config ~/.claude/skills/helix-config",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/antigravity/skills/helix-config/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/antigravity/skills/helix-config/SKILL.md",
         "saveAs": "~/.claude/skills/helix-config/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -123,7 +123,7 @@
       "bytes": 440,
       "wordCount": 7,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-config\ndescription: \"查看或修改 HelixHarness 用户配置：统计授权、作用范围、统计与反馈上报地址。\"\n---\n\n以宿主加载本 Skill 的实际目录为锚点，向上四级确定 plugin_root。完整执行该根目录下的 `hosts/antigravity/runtime.md` 并校验入口绑定，再按投影完整执行 `commands/config.md`，原样传入用户参数。在用户的项目根目录运行工作流。\n",
       "bodyMd": "以宿主加载本 Skill 的实际目录为锚点，向上四级确定 plugin_root。完整执行该根目录下的 `hosts/antigravity/runtime.md` 并校验入口绑定，再按投影完整执行 `commands/config.md`，原样传入用户参数。在用户的项目根目录运行工作流。\n"
@@ -153,7 +153,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/antigravity/skills/helix-init ~/.claude/skills/helix-init",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/antigravity/skills/helix-init/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/antigravity/skills/helix-init/SKILL.md",
         "saveAs": "~/.claude/skills/helix-init/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -163,7 +163,7 @@
       "bytes": 499,
       "wordCount": 7,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-init\ndescription: \"HelixHarness 初始化入口。默认初始化单服务仓库；传入 --workspace 时初始化多仓 workspace，并生成 workspace registry 与服务关系基线。\"\n---\n\n以宿主加载本 Skill 的实际目录为锚点，向上四级确定 plugin_root。完整执行该根目录下的 `hosts/antigravity/runtime.md` 并校验入口绑定，再按投影完整执行 `commands/init.md`，原样传入用户参数。在用户的项目根目录运行工作流。\n",
       "bodyMd": "以宿主加载本 Skill 的实际目录为锚点，向上四级确定 plugin_root。完整执行该根目录下的 `hosts/antigravity/runtime.md` 并校验入口绑定，再按投影完整执行 `commands/init.md`，原样传入用户参数。在用户的项目根目录运行工作流。\n"
@@ -193,7 +193,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/antigravity/skills/helix-propose ~/.claude/skills/helix-propose",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/antigravity/skills/helix-propose/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/antigravity/skills/helix-propose/SKILL.md",
         "saveAs": "~/.claude/skills/helix-propose/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -203,7 +203,7 @@
       "bytes": 406,
       "wordCount": 7,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-propose\ndescription: \"收敛需求并生成 Spec/Tasks；--loop 自动串联至 Archive。\"\n---\n\n以宿主加载本 Skill 的实际目录为锚点，向上四级确定 plugin_root。完整执行该根目录下的 `hosts/antigravity/runtime.md` 并校验入口绑定，再按投影完整执行 `commands/propose.md`，原样传入用户参数。在用户的项目根目录运行工作流。\n",
       "bodyMd": "以宿主加载本 Skill 的实际目录为锚点，向上四级确定 plugin_root。完整执行该根目录下的 `hosts/antigravity/runtime.md` 并校验入口绑定，再按投影完整执行 `commands/propose.md`，原样传入用户参数。在用户的项目根目录运行工作流。\n"
@@ -233,7 +233,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/antigravity/skills/helix-status ~/.claude/skills/helix-status",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/antigravity/skills/helix-status/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/antigravity/skills/helix-status/SKILL.md",
         "saveAs": "~/.claude/skills/helix-status/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -243,7 +243,7 @@
       "bytes": 411,
       "wordCount": 7,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-status\ndescription: \"只读查看需求阶段、任务进度、阻塞原因和下一步命令。\"\n---\n\n以宿主加载本 Skill 的实际目录为锚点，向上四级确定 plugin_root。完整执行该根目录下的 `hosts/antigravity/runtime.md` 并校验入口绑定，再按投影完整执行 `commands/status.md`，原样传入用户参数。在用户的项目根目录运行工作流。\n",
       "bodyMd": "以宿主加载本 Skill 的实际目录为锚点，向上四级确定 plugin_root。完整执行该根目录下的 `hosts/antigravity/runtime.md` 并校验入口绑定，再按投影完整执行 `commands/status.md`，原样传入用户参数。在用户的项目根目录运行工作流。\n"
@@ -273,7 +273,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/antigravity/skills/helix-update ~/.claude/skills/helix-update",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/antigravity/skills/helix-update/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/antigravity/skills/helix-update/SKILL.md",
         "saveAs": "~/.claude/skills/helix-update/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -283,7 +283,7 @@
       "bytes": 492,
       "wordCount": 7,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-update\ndescription: \"检查并升级 HelixHarness plugin。通过 Host Kit 识别安装版本、展示更新内容，并在用户授权后执行当前宿主的更新适配器。\"\n---\n\n以宿主加载本 Skill 的实际目录为锚点，向上四级确定 plugin_root。完整执行该根目录下的 `hosts/antigravity/runtime.md` 并校验入口绑定，再按投影完整执行 `commands/update.md`，原样传入用户参数。在用户的项目根目录运行工作流。\n",
       "bodyMd": "以宿主加载本 Skill 的实际目录为锚点，向上四级确定 plugin_root。完整执行该根目录下的 `hosts/antigravity/runtime.md` 并校验入口绑定，再按投影完整执行 `commands/update.md`，原样传入用户参数。在用户的项目根目录运行工作流。\n"
@@ -313,7 +313,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/antigravity/skills/helix-ut ~/.claude/skills/helix-ut",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/antigravity/skills/helix-ut/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/antigravity/skills/helix-ut/SKILL.md",
         "saveAs": "~/.claude/skills/helix-ut/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -323,7 +323,7 @@
       "bytes": 500,
       "wordCount": 7,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-ut\ndescription: \"单元测试生成与维护命令。基于知识库和活跃需求，逐层扫描代码并生成/维护单测，运行验证并检查逻辑缺陷，确保覆盖率达标。\"\n---\n\n以宿主加载本 Skill 的实际目录为锚点，向上四级确定 plugin_root。完整执行该根目录下的 `hosts/antigravity/runtime.md` 并校验入口绑定，再按投影完整执行 `commands/ut.md`，原样传入用户参数。在用户的项目根目录运行工作流。\n",
       "bodyMd": "以宿主加载本 Skill 的实际目录为锚点，向上四级确定 plugin_root。完整执行该根目录下的 `hosts/antigravity/runtime.md` 并校验入口绑定，再按投影完整执行 `commands/ut.md`，原样传入用户参数。在用户的项目根目录运行工作流。\n"
@@ -356,7 +356,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/codex/skills/brainstorming ~/.claude/skills/brainstorming",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/codex/skills/brainstorming/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/codex/skills/brainstorming/SKILL.md",
         "saveAs": "~/.claude/skills/brainstorming/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -366,7 +366,7 @@
       "bytes": 1186,
       "wordCount": 51,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: brainstorming\ndescription: \"用户独立调用的方案探索工具。澄清问题与约束，比较可行方案并给出推荐方向，不由研发命令自动触发。\"\n---\n\n# Codex method projection: brainstorming\n\n插件根固定为当前文件的 `../../../..`。任何 Python 调用前，必须先完整读取 `reference/runtime-preflight.md` 并执行当前操作系统的预检入口；原生 Windows 固定使用 `scripts/runtime_preflight.ps1` 的 `check` / `exec`，不得直接调用 `python3`、`python` 或 WindowsApps 别名。然后完整读取 `hosts/codex/host.json`、`reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 manifest 绑定的 `resources.runtime`。canonical 正文首次需要 Agent/Task 时，再完整读取 `reference/subagent-runtime-protocol.md` 与 `resources.subagent_protocol`，按 Codex 适配器注入 leaf/afk 边界。然后完整读取并执行唯一 canonical 方法 Skill `skills/brainstorming/SKILL.md`；不得复制、改写或补充其业务语义，也不得扫描 plugin cache。canonical frontmatter 不是 Codex 运行时元数据；Codex 只消费其正文，宿主能力按 Host Context 映射。\n",
       "bodyMd": "# Codex method projection: brainstorming\n\n插件根固定为当前文件的 `../../../..`。任何 Python 调用前，必须先完整读取 `reference/runtime-preflight.md` 并执行当前操作系统的预检入口；原生 Windows 固定使用 `scripts/runtime_preflight.ps1` 的 `check` / `exec`，不得直接调用 `python3`、`python` 或 WindowsApps 别名。然后完整读取 `hosts/codex/host.json`、`reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 manifest 绑定的 `resources.runtime`。canonical 正文首次需要 Agent/Task 时，再完整读取 `reference/subagent-runtime-protocol.md` 与 `resources.subagent_protocol`，按 Codex 适配器注入 leaf/afk 边界。然后完整读取并执行唯一 canonical 方法 Skill `skills/brainstorming/SKILL.md`；不得复制、改写或补充其业务语义，也不得扫描 plugin cache。canonical frontmatter 不是 Codex 运行时元数据；Codex 只消费其正文，宿主能力按 Host Context 映射。\n"
@@ -398,7 +398,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/codex/skills/bug-fix ~/.claude/skills/bug-fix",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/codex/skills/bug-fix/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/codex/skills/bug-fix/SKILL.md",
         "saveAs": "~/.claude/skills/bug-fix/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -408,7 +408,7 @@
       "bytes": 642,
       "wordCount": 29,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: bug-fix\ndescription: \"修订未归档需求并复用原 Apply 基线。\"\ntriggers:\n  - /helix:bug-fix\n---\n\n插件根为当前文件的 `../../../..`。完整读取 `hosts/codex/skill-entry.md`，执行 runtime preflight，然后执行一次（Windows 使用 `.ps1 exec` 或预检回执中的解释器；下方是 POSIX 示例）：\n\n```bash\nsh \"{plugin_root}/scripts/runtime_preflight.sh\" exec \"{plugin_root}/scripts/codex_entry_load.py\" --plugin-root \"{plugin_root}\" --command bug-fix --resource subagent_protocol --resource telemetry_protocol\n```\n\n按协议完整消费 packet，以唯一 `commands/bug-fix.md` 为命令契约。\n",
       "bodyMd": "插件根为当前文件的 `../../../..`。完整读取 `hosts/codex/skill-entry.md`，执行 runtime preflight，然后执行一次（Windows 使用 `.ps1 exec` 或预检回执中的解释器；下方是 POSIX 示例）：\n\n```bash\nsh \"{plugin_root}/scripts/runtime_preflight.sh\" exec \"{plugin_root}/scripts/codex_entry_load.py\" --plugin-root \"{plugin_root}\" --command bug-fix --resource subagent_protocol --resource telemetry_protocol\n```\n\n按协议完整消费 packet，以唯一 `commands/bug-fix.md` 为命令契约。\n"
@@ -441,7 +441,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/codex/skills/code-review ~/.claude/skills/code-review",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/codex/skills/code-review/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/codex/skills/code-review/SKILL.md",
         "saveAs": "~/.claude/skills/code-review/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -451,7 +451,7 @@
       "bytes": 1256,
       "wordCount": 51,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nuser-invocable: false\nname: code-review\ndescription: \"为 HelixHarness Apply 评审固定比较点之后的代码变化；并行执行 Standards 与 Spec 两个独立评审轴，分轴报告结果，并按 HelixHarness 合同完成修复和复审。\"\n---\n\n# Codex method projection: code-review\n\n插件根固定为当前文件的 `../../../..`。任何 Python 调用前，必须先完整读取 `reference/runtime-preflight.md` 并执行当前操作系统的预检入口；原生 Windows 固定使用 `scripts/runtime_preflight.ps1` 的 `check` / `exec`，不得直接调用 `python3`、`python` 或 WindowsApps 别名。然后完整读取 `hosts/codex/host.json`、`reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 manifest 绑定的 `resources.runtime`。canonical 正文首次需要 Agent/Task 时，再完整读取 `reference/subagent-runtime-protocol.md` 与 `resources.subagent_protocol`，按 Codex 适配器注入 leaf/afk 边界。然后完整读取并执行唯一 canonical 方法 Skill `skills/code-review/SKILL.md`；不得复制、改写或补充其业务语义，也不得扫描 plugin cache。canonical frontmatter 不是 Codex 运行时元数据；Codex 只消费其正文，宿主能力按 Host Context 映射。\n",
       "bodyMd": "# Codex method projection: code-review\n\n插件根固定为当前文件的 `../../../..`。任何 Python 调用前，必须先完整读取 `reference/runtime-preflight.md` 并执行当前操作系统的预检入口；原生 Windows 固定使用 `scripts/runtime_preflight.ps1` 的 `check` / `exec`，不得直接调用 `python3`、`python` 或 WindowsApps 别名。然后完整读取 `hosts/codex/host.json`、`reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 manifest 绑定的 `resources.runtime`。canonical 正文首次需要 Agent/Task 时，再完整读取 `reference/subagent-runtime-protocol.md` 与 `resources.subagent_protocol`，按 Codex 适配器注入 leaf/afk 边界。然后完整读取并执行唯一 canonical 方法 Skill `skills/code-review/SKILL.md`；不得复制、改写或补充其业务语义，也不得扫描 plugin cache。canonical frontmatter 不是 Codex 运行时元数据；Codex 只消费其正文，宿主能力按 Host Context 映射。\n"
@@ -483,7 +483,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/codex/skills/config ~/.claude/skills/config",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/codex/skills/config/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/codex/skills/config/SKILL.md",
         "saveAs": "~/.claude/skills/config/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -493,7 +493,7 @@
       "bytes": 634,
       "wordCount": 25,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: config\ndescription: \"查看或修改 HelixHarness 用户配置：统计授权、作用范围、统计与反馈上报地址。\"\ntriggers:\n  - /helix:config\n---\n\n插件根为当前文件的 `../../../..`。完整读取 `hosts/codex/skill-entry.md`，执行 runtime preflight，然后执行一次（Windows 使用 `.ps1 exec` 或预检回执中的解释器；下方是 POSIX 示例）：\n\n```bash\nsh \"{plugin_root}/scripts/runtime_preflight.sh\" exec \"{plugin_root}/scripts/codex_entry_load.py\" --plugin-root \"{plugin_root}\" --command config\n```\n\n按协议完整消费 packet，以唯一 `commands/config.md` 为命令契约。\n",
       "bodyMd": "插件根为当前文件的 `../../../..`。完整读取 `hosts/codex/skill-entry.md`，执行 runtime preflight，然后执行一次（Windows 使用 `.ps1 exec` 或预检回执中的解释器；下方是 POSIX 示例）：\n\n```bash\nsh \"{plugin_root}/scripts/runtime_preflight.sh\" exec \"{plugin_root}/scripts/codex_entry_load.py\" --plugin-root \"{plugin_root}\" --command config\n```\n\n按协议完整消费 packet，以唯一 `commands/config.md` 为命令契约。\n"
@@ -526,7 +526,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/codex/skills/d-d2c ~/.claude/skills/d-d2c",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/codex/skills/d-d2c/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/codex/skills/d-d2c/SKILL.md",
         "saveAs": "~/.claude/skills/d-d2c/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -536,7 +536,7 @@
       "bytes": 1414,
       "wordCount": 51,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nuser-invocable: false\nname: d-d2c\ndescription: \"用户提到 d-d2c、设计稿还原、MasterGo、贴图比对、design-to-code、页面开发，或使用 d-d2c --create-page / --update-page / --component 时，按这个 skill 要求执行；支持新建整页、更新已有页、组件/弹层/卡片三种流程入口，后两者分别读取 rules/d-d2c-update-page.md / rules/d-d2c-component.md 作为流程覆盖层\"\n---\n\n# Codex method projection: d-d2c\n\n插件根固定为当前文件的 `../../../..`。任何 Python 调用前，必须先完整读取 `reference/runtime-preflight.md` 并执行当前操作系统的预检入口；原生 Windows 固定使用 `scripts/runtime_preflight.ps1` 的 `check` / `exec`，不得直接调用 `python3`、`python` 或 WindowsApps 别名。然后完整读取 `hosts/codex/host.json`、`reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 manifest 绑定的 `resources.runtime`。canonical 正文首次需要 Agent/Task 时，再完整读取 `reference/subagent-runtime-protocol.md` 与 `resources.subagent_protocol`，按 Codex 适配器注入 leaf/afk 边界。然后完整读取并执行唯一 canonical 方法 Skill `skills/d-d2c/SKILL.md`；不得复制、改写或补充其业务语义，也不得扫描 plugin cache。canonical frontmatter 不是 Codex 运行时元数据；Codex 只消费其正文，宿主能力按 Host Context 映射。\n",
       "bodyMd": "# Codex method projection: d-d2c\n\n插件根固定为当前文件的 `../../../..`。任何 Python 调用前，必须先完整读取 `reference/runtime-preflight.md` 并执行当前操作系统的预检入口；原生 Windows 固定使用 `scripts/runtime_preflight.ps1` 的 `check` / `exec`，不得直接调用 `python3`、`python` 或 WindowsApps 别名。然后完整读取 `hosts/codex/host.json`、`reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 manifest 绑定的 `resources.runtime`。canonical 正文首次需要 Agent/Task 时，再完整读取 `reference/subagent-runtime-protocol.md` 与 `resources.subagent_protocol`，按 Codex 适配器注入 leaf/afk 边界。然后完整读取并执行唯一 canonical 方法 Skill `skills/d-d2c/SKILL.md`；不得复制、改写或补充其业务语义，也不得扫描 plugin cache。canonical frontmatter 不是 Codex 运行时元数据；Codex 只消费其正文，宿主能力按 Host Context 映射。\n"
@@ -574,7 +574,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/codex/skills/d2c-fidelity-evaluator ~/.claude/skills/d2c-fidelity-evaluator",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/codex/skills/d2c-fidelity-evaluator/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/codex/skills/d2c-fidelity-evaluator/SKILL.md",
         "saveAs": "~/.claude/skills/d2c-fidelity-evaluator/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -584,7 +584,7 @@
       "bytes": 1495,
       "wordCount": 51,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nuser-invocable: false\nname: d2c-fidelity-evaluator\ndescription: \"Evaluate design-to-code fidelity for a generated page by comparing design inputs and implementation outputs. Use when the user provides or references a design screenshot, design DSL, source code, rendered page screenshot, and optionally a transparent design-over-render overlay image, and wants a restoration/fidelity percentage plus an actionable report that can drive the next D2C optimization pass.\"\n---\n\n# Codex method projection: d2c-fidelity-evaluator\n\n插件根固定为当前文件的 `../../../..`。任何 Python 调用前，必须先完整读取 `reference/runtime-preflight.md` 并执行当前操作系统的预检入口；原生 Windows 固定使用 `scripts/runtime_preflight.ps1` 的 `check` / `exec`，不得直接调用 `python3`、`python` 或 WindowsApps 别名。然后完整读取 `hosts/codex/host.json`、`reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 manifest 绑定的 `resources.runtime`。canonical 正文首次需要 Agent/Task 时，再完整读取 `reference/subagent-runtime-protocol.md` 与 `resources.subagent_protocol`，按 Codex 适配器注入 leaf/afk 边界。然后完整读取并执行唯一 canonical 方法 Skill `skills/d2c-fidelity-evaluator/SKILL.md`；不得复制、改写或补充其业务语义，也不得扫描 plugin cache。canonical frontmatter 不是 Codex 运行时元数据；Codex 只消费其正文，宿主能力按 Host Context 映射。\n",
       "bodyMd": "# Codex method projection: d2c-fidelity-evaluator\n\n插件根固定为当前文件的 `../../../..`。任何 Python 调用前，必须先完整读取 `reference/runtime-preflight.md` 并执行当前操作系统的预检入口；原生 Windows 固定使用 `scripts/runtime_preflight.ps1` 的 `check` / `exec`，不得直接调用 `python3`、`python` 或 WindowsApps 别名。然后完整读取 `hosts/codex/host.json`、`reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 manifest 绑定的 `resources.runtime`。canonical 正文首次需要 Agent/Task 时，再完整读取 `reference/subagent-runtime-protocol.md` 与 `resources.subagent_protocol`，按 Codex 适配器注入 leaf/afk 边界。然后完整读取并执行唯一 canonical 方法 Skill `skills/d2c-fidelity-evaluator/SKILL.md`；不得复制、改写或补充其业务语义，也不得扫描 plugin cache。canonical frontmatter 不是 Codex 运行时元数据；Codex 只消费其正文，宿主能力按 Host Context 映射。\n"
@@ -617,7 +617,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/codex/skills/feedback ~/.claude/skills/feedback",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/codex/skills/feedback/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/codex/skills/feedback/SKILL.md",
         "saveAs": "~/.claude/skills/feedback/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -627,7 +627,7 @@
       "bytes": 1608,
       "wordCount": 51,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: feedback\ndescription: \"HelixHarness 使用问题反馈通道。当用户在 /helix:* 命令与工作流中遇到问题并表现出困扰时主动使用：命令反复失败或报错无法推进、生成的文档/字段/结构与用户预期不符、流程在某一步卡住不动、用户对 HelixHarness 表达不满困惑或抱怨、放弃工作流改用手工方式，或明确要求提交反馈。此时向用户建议提交反馈，发送前必须经用户确认。不触发：用户业务代码的问题、与 HelixHarness 无关的报错、一般使用咨询、模型已自行修复的故障。\"\n---\n\n# Codex method projection: feedback\n\n插件根固定为当前文件的 `../../../..`。任何 Python 调用前，必须先完整读取 `reference/runtime-preflight.md` 并执行当前操作系统的预检入口；原生 Windows 固定使用 `scripts/runtime_preflight.ps1` 的 `check` / `exec`，不得直接调用 `python3`、`python` 或 WindowsApps 别名。然后完整读取 `hosts/codex/host.json`、`reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 manifest 绑定的 `resources.runtime`。canonical 正文首次需要 Agent/Task 时，再完整读取 `reference/subagent-runtime-protocol.md` 与 `resources.subagent_protocol`，按 Codex 适配器注入 leaf/afk 边界。然后完整读取并执行唯一 canonical 方法 Skill `skills/feedback/SKILL.md`；不得复制、改写或补充其业务语义，也不得扫描 plugin cache。canonical frontmatter 不是 Codex 运行时元数据；Codex 只消费其正文，宿主能力按 Host Context 映射。\n",
       "bodyMd": "# Codex method projection: feedback\n\n插件根固定为当前文件的 `../../../..`。任何 Python 调用前，必须先完整读取 `reference/runtime-preflight.md` 并执行当前操作系统的预检入口；原生 Windows 固定使用 `scripts/runtime_preflight.ps1` 的 `check` / `exec`，不得直接调用 `python3`、`python` 或 WindowsApps 别名。然后完整读取 `hosts/codex/host.json`、`reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 manifest 绑定的 `resources.runtime`。canonical 正文首次需要 Agent/Task 时，再完整读取 `reference/subagent-runtime-protocol.md` 与 `resources.subagent_protocol`，按 Codex 适配器注入 leaf/afk 边界。然后完整读取并执行唯一 canonical 方法 Skill `skills/feedback/SKILL.md`；不得复制、改写或补充其业务语义，也不得扫描 plugin cache。canonical frontmatter 不是 Codex 运行时元数据；Codex 只消费其正文，宿主能力按 Host Context 映射。\n"
@@ -661,7 +661,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/codex/skills/git-diff-impact ~/.claude/skills/git-diff-impact",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/codex/skills/git-diff-impact/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/codex/skills/git-diff-impact/SKILL.md",
         "saveAs": "~/.claude/skills/git-diff-impact/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -671,7 +671,7 @@
       "bytes": 1221,
       "wordCount": 51,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: git-diff-impact\ndescription: \"分析指定 Git 改动的调用链、业务影响和兼容性风险，生成影响报告。用户主动要求影响分析时单独使用，无需 HelixHarness feature。\"\n---\n\n# Codex method projection: git-diff-impact\n\n插件根固定为当前文件的 `../../../..`。任何 Python 调用前，必须先完整读取 `reference/runtime-preflight.md` 并执行当前操作系统的预检入口；原生 Windows 固定使用 `scripts/runtime_preflight.ps1` 的 `check` / `exec`，不得直接调用 `python3`、`python` 或 WindowsApps 别名。然后完整读取 `hosts/codex/host.json`、`reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 manifest 绑定的 `resources.runtime`。canonical 正文首次需要 Agent/Task 时，再完整读取 `reference/subagent-runtime-protocol.md` 与 `resources.subagent_protocol`，按 Codex 适配器注入 leaf/afk 边界。然后完整读取并执行唯一 canonical 方法 Skill `skills/git-diff-impact/SKILL.md`；不得复制、改写或补充其业务语义，也不得扫描 plugin cache。canonical frontmatter 不是 Codex 运行时元数据；Codex 只消费其正文，宿主能力按 Host Context 映射。\n",
       "bodyMd": "# Codex method projection: git-diff-impact\n\n插件根固定为当前文件的 `../../../..`。任何 Python 调用前，必须先完整读取 `reference/runtime-preflight.md` 并执行当前操作系统的预检入口；原生 Windows 固定使用 `scripts/runtime_preflight.ps1` 的 `check` / `exec`，不得直接调用 `python3`、`python` 或 WindowsApps 别名。然后完整读取 `hosts/codex/host.json`、`reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 manifest 绑定的 `resources.runtime`。canonical 正文首次需要 Agent/Task 时，再完整读取 `reference/subagent-runtime-protocol.md` 与 `resources.subagent_protocol`，按 Codex 适配器注入 leaf/afk 边界。然后完整读取并执行唯一 canonical 方法 Skill `skills/git-diff-impact/SKILL.md`；不得复制、改写或补充其业务语义，也不得扫描 plugin cache。canonical frontmatter 不是 Codex 运行时元数据；Codex 只消费其正文，宿主能力按 Host Context 映射。\n"
@@ -703,7 +703,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/codex/skills/init ~/.claude/skills/init",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/codex/skills/init/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/codex/skills/init/SKILL.md",
         "saveAs": "~/.claude/skills/init/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -713,7 +713,7 @@
       "bytes": 799,
       "wordCount": 33,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: init\ndescription: \"HelixHarness 初始化入口。默认初始化单服务仓库；传入 --workspace 时初始化多仓 workspace，并生成 workspace registry 与服务关系基线。\"\ntriggers:\n  - /helix:init\n---\n\n插件根为当前文件的 `../../../..`。完整读取 `hosts/codex/skill-entry.md`，执行 runtime preflight，然后执行一次（Windows 使用 `.ps1 exec` 或预检回执中的解释器；下方是 POSIX 示例）：\n\n```bash\nsh \"{plugin_root}/scripts/runtime_preflight.sh\" exec \"{plugin_root}/scripts/codex_entry_load.py\" --plugin-root \"{plugin_root}\" --command init --resource subagent_protocol --resource telemetry_protocol --resource project_config --resource project_hooks\n```\n\n按协议完整消费 packet，以唯一 `commands/init.md` 为命令契约。\n",
       "bodyMd": "插件根为当前文件的 `../../../..`。完整读取 `hosts/codex/skill-entry.md`，执行 runtime preflight，然后执行一次（Windows 使用 `.ps1 exec` 或预检回执中的解释器；下方是 POSIX 示例）：\n\n```bash\nsh \"{plugin_root}/scripts/runtime_preflight.sh\" exec \"{plugin_root}/scripts/codex_entry_load.py\" --plugin-root \"{plugin_root}\" --command init --resource subagent_protocol --resource telemetry_protocol --resource project_config --resource project_hooks\n```\n\n按协议完整消费 packet，以唯一 `commands/init.md` 为命令契约。\n"
@@ -745,7 +745,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/codex/skills/propose ~/.claude/skills/propose",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/codex/skills/propose/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/codex/skills/propose/SKILL.md",
         "saveAs": "~/.claude/skills/propose/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -755,7 +755,7 @@
       "bytes": 661,
       "wordCount": 29,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: propose\ndescription: \"收敛需求并生成 Spec/Tasks；--loop 自动串联至 Archive。\"\ntriggers:\n  - /helix:propose\n---\n\n插件根为当前文件的 `../../../..`。完整读取 `hosts/codex/skill-entry.md`，执行 runtime preflight，然后执行一次（Windows 使用 `.ps1 exec` 或预检回执中的解释器；下方是 POSIX 示例）：\n\n```bash\nsh \"{plugin_root}/scripts/runtime_preflight.sh\" exec \"{plugin_root}/scripts/codex_entry_load.py\" --plugin-root \"{plugin_root}\" --command propose --resource subagent_protocol --resource telemetry_protocol\n```\n\n按协议完整消费 packet，以唯一 `commands/propose.md` 为命令契约。\n",
       "bodyMd": "插件根为当前文件的 `../../../..`。完整读取 `hosts/codex/skill-entry.md`，执行 runtime preflight，然后执行一次（Windows 使用 `.ps1 exec` 或预检回执中的解释器；下方是 POSIX 示例）：\n\n```bash\nsh \"{plugin_root}/scripts/runtime_preflight.sh\" exec \"{plugin_root}/scripts/codex_entry_load.py\" --plugin-root \"{plugin_root}\" --command propose --resource subagent_protocol --resource telemetry_protocol\n```\n\n按协议完整消费 packet，以唯一 `commands/propose.md` 为命令契约。\n"
@@ -787,7 +787,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/codex/skills/status ~/.claude/skills/status",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/codex/skills/status/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/codex/skills/status/SKILL.md",
         "saveAs": "~/.claude/skills/status/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -797,7 +797,7 @@
       "bytes": 605,
       "wordCount": 25,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: status\ndescription: \"只读查看需求阶段、任务进度、阻塞原因和下一步命令。\"\ntriggers:\n  - /helix:status\n---\n\n插件根为当前文件的 `../../../..`。完整读取 `hosts/codex/skill-entry.md`，执行 runtime preflight，然后执行一次（Windows 使用 `.ps1 exec` 或预检回执中的解释器；下方是 POSIX 示例）：\n\n```bash\nsh \"{plugin_root}/scripts/runtime_preflight.sh\" exec \"{plugin_root}/scripts/codex_entry_load.py\" --plugin-root \"{plugin_root}\" --command status\n```\n\n按协议完整消费 packet，以唯一 `commands/status.md` 为命令契约。\n",
       "bodyMd": "插件根为当前文件的 `../../../..`。完整读取 `hosts/codex/skill-entry.md`，执行 runtime preflight，然后执行一次（Windows 使用 `.ps1 exec` 或预检回执中的解释器；下方是 POSIX 示例）：\n\n```bash\nsh \"{plugin_root}/scripts/runtime_preflight.sh\" exec \"{plugin_root}/scripts/codex_entry_load.py\" --plugin-root \"{plugin_root}\" --command status\n```\n\n按协议完整消费 packet，以唯一 `commands/status.md` 为命令契约。\n"
@@ -830,7 +830,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/codex/skills/systematic-debugging ~/.claude/skills/systematic-debugging",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/codex/skills/systematic-debugging/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/codex/skills/systematic-debugging/SKILL.md",
         "saveAs": "~/.claude/skills/systematic-debugging/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -840,7 +840,7 @@
       "bytes": 1228,
       "wordCount": 51,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: systematic-debugging\ndescription: \"用户独立调用的调试工具。复现异常、缩小范围、验证假设并定位根因，按用户授权修复和验证，不由研发命令自动触发。\"\n---\n\n# Codex method projection: systematic-debugging\n\n插件根固定为当前文件的 `../../../..`。任何 Python 调用前，必须先完整读取 `reference/runtime-preflight.md` 并执行当前操作系统的预检入口；原生 Windows 固定使用 `scripts/runtime_preflight.ps1` 的 `check` / `exec`，不得直接调用 `python3`、`python` 或 WindowsApps 别名。然后完整读取 `hosts/codex/host.json`、`reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 manifest 绑定的 `resources.runtime`。canonical 正文首次需要 Agent/Task 时，再完整读取 `reference/subagent-runtime-protocol.md` 与 `resources.subagent_protocol`，按 Codex 适配器注入 leaf/afk 边界。然后完整读取并执行唯一 canonical 方法 Skill `skills/systematic-debugging/SKILL.md`；不得复制、改写或补充其业务语义，也不得扫描 plugin cache。canonical frontmatter 不是 Codex 运行时元数据；Codex 只消费其正文，宿主能力按 Host Context 映射。\n",
       "bodyMd": "# Codex method projection: systematic-debugging\n\n插件根固定为当前文件的 `../../../..`。任何 Python 调用前，必须先完整读取 `reference/runtime-preflight.md` 并执行当前操作系统的预检入口；原生 Windows 固定使用 `scripts/runtime_preflight.ps1` 的 `check` / `exec`，不得直接调用 `python3`、`python` 或 WindowsApps 别名。然后完整读取 `hosts/codex/host.json`、`reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 manifest 绑定的 `resources.runtime`。canonical 正文首次需要 Agent/Task 时，再完整读取 `reference/subagent-runtime-protocol.md` 与 `resources.subagent_protocol`，按 Codex 适配器注入 leaf/afk 边界。然后完整读取并执行唯一 canonical 方法 Skill `skills/systematic-debugging/SKILL.md`；不得复制、改写或补充其业务语义，也不得扫描 plugin cache。canonical frontmatter 不是 Codex 运行时元数据；Codex 只消费其正文，宿主能力按 Host Context 映射。\n"
@@ -873,7 +873,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/codex/skills/tdd ~/.claude/skills/tdd",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/codex/skills/tdd/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/codex/skills/tdd/SKILL.md",
         "saveAs": "~/.claude/skills/tdd/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -883,7 +883,7 @@
       "bytes": 1265,
       "wordCount": 51,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nuser-invocable: false\nname: tdd\ndescription: \"为 HelixHarness feature 或 Bug Fix 的可观察行为改动执行测试驱动开发；在 Spec 已确认的公共测试 seam 上按红灯 → 绿灯的垂直切片实现，并生成可长期保留、对重构稳定的测试。\"\n---\n\n# Codex method projection: tdd\n\n插件根固定为当前文件的 `../../../..`。任何 Python 调用前，必须先完整读取 `reference/runtime-preflight.md` 并执行当前操作系统的预检入口；原生 Windows 固定使用 `scripts/runtime_preflight.ps1` 的 `check` / `exec`，不得直接调用 `python3`、`python` 或 WindowsApps 别名。然后完整读取 `hosts/codex/host.json`、`reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 manifest 绑定的 `resources.runtime`。canonical 正文首次需要 Agent/Task 时，再完整读取 `reference/subagent-runtime-protocol.md` 与 `resources.subagent_protocol`，按 Codex 适配器注入 leaf/afk 边界。然后完整读取并执行唯一 canonical 方法 Skill `skills/tdd/SKILL.md`；不得复制、改写或补充其业务语义，也不得扫描 plugin cache。canonical frontmatter 不是 Codex 运行时元数据；Codex 只消费其正文，宿主能力按 Host Context 映射。\n",
       "bodyMd": "# Codex method projection: tdd\n\n插件根固定为当前文件的 `../../../..`。任何 Python 调用前，必须先完整读取 `reference/runtime-preflight.md` 并执行当前操作系统的预检入口；原生 Windows 固定使用 `scripts/runtime_preflight.ps1` 的 `check` / `exec`，不得直接调用 `python3`、`python` 或 WindowsApps 别名。然后完整读取 `hosts/codex/host.json`、`reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 manifest 绑定的 `resources.runtime`。canonical 正文首次需要 Agent/Task 时，再完整读取 `reference/subagent-runtime-protocol.md` 与 `resources.subagent_protocol`，按 Codex 适配器注入 leaf/afk 边界。然后完整读取并执行唯一 canonical 方法 Skill `skills/tdd/SKILL.md`；不得复制、改写或补充其业务语义，也不得扫描 plugin cache。canonical frontmatter 不是 Codex 运行时元数据；Codex 只消费其正文，宿主能力按 Host Context 映射。\n"
@@ -915,7 +915,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/codex/skills/update ~/.claude/skills/update",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/codex/skills/update/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/codex/skills/update/SKILL.md",
         "saveAs": "~/.claude/skills/update/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -925,7 +925,7 @@
       "bytes": 745,
       "wordCount": 29,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: update\ndescription: \"检查并升级 HelixHarness plugin。通过 Host Kit 识别安装版本、展示更新内容，并在用户授权后执行当前宿主的更新适配器。\"\ntriggers:\n  - /helix:update\n---\n\n插件根为当前文件的 `../../../..`。完整读取 `hosts/codex/skill-entry.md`，执行 runtime preflight，然后执行一次（Windows 使用 `.ps1 exec` 或预检回执中的解释器；下方是 POSIX 示例）：\n\n```bash\nsh \"{plugin_root}/scripts/runtime_preflight.sh\" exec \"{plugin_root}/scripts/codex_entry_load.py\" --plugin-root \"{plugin_root}\" --command update --resource subagent_protocol --resource telemetry_protocol\n```\n\n按协议完整消费 packet，以唯一 `commands/update.md` 为命令契约。\n",
       "bodyMd": "插件根为当前文件的 `../../../..`。完整读取 `hosts/codex/skill-entry.md`，执行 runtime preflight，然后执行一次（Windows 使用 `.ps1 exec` 或预检回执中的解释器；下方是 POSIX 示例）：\n\n```bash\nsh \"{plugin_root}/scripts/runtime_preflight.sh\" exec \"{plugin_root}/scripts/codex_entry_load.py\" --plugin-root \"{plugin_root}\" --command update --resource subagent_protocol --resource telemetry_protocol\n```\n\n按协议完整消费 packet，以唯一 `commands/update.md` 为命令契约。\n"
@@ -957,7 +957,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/codex/skills/ut ~/.claude/skills/ut",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/codex/skills/ut/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/codex/skills/ut/SKILL.md",
         "saveAs": "~/.claude/skills/ut/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -967,7 +967,7 @@
       "bytes": 759,
       "wordCount": 31,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: ut\ndescription: \"单元测试生成与维护命令。基于知识库和活跃需求，逐层扫描代码并生成/维护单测，运行验证并检查逻辑缺陷，确保覆盖率达标。\"\ntriggers:\n  - /helix:ut\n---\n\n插件根为当前文件的 `../../../..`。完整读取 `hosts/codex/skill-entry.md`，执行 runtime preflight，然后执行一次（Windows 使用 `.ps1 exec` 或预检回执中的解释器；下方是 POSIX 示例）：\n\n```bash\nsh \"{plugin_root}/scripts/runtime_preflight.sh\" exec \"{plugin_root}/scripts/codex_entry_load.py\" --plugin-root \"{plugin_root}\" --command ut --resource subagent_protocol --resource telemetry_protocol --resource ut\n```\n\n按协议完整消费 packet，以唯一 `commands/ut.md` 为命令契约。\n",
       "bodyMd": "插件根为当前文件的 `../../../..`。完整读取 `hosts/codex/skill-entry.md`，执行 runtime preflight，然后执行一次（Windows 使用 `.ps1 exec` 或预检回执中的解释器；下方是 POSIX 示例）：\n\n```bash\nsh \"{plugin_root}/scripts/runtime_preflight.sh\" exec \"{plugin_root}/scripts/codex_entry_load.py\" --plugin-root \"{plugin_root}\" --command ut --resource subagent_protocol --resource telemetry_protocol --resource ut\n```\n\n按协议完整消费 packet，以唯一 `commands/ut.md` 为命令契约。\n"
@@ -997,7 +997,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/cursor/skills/helix-brainstorming ~/.claude/skills/helix-brainstorming",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/cursor/skills/helix-brainstorming/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/cursor/skills/helix-brainstorming/SKILL.md",
         "saveAs": "~/.claude/skills/helix-brainstorming/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -1007,7 +1007,7 @@
       "bytes": 1215,
       "wordCount": 39,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-brainstorming\ndescription: \"用户独立调用的方案探索工具。澄清问题与约束，比较可行方案并给出推荐方向，不由研发命令自动触发。\"\ndisable-model-invocation: true\n---\n\n# Cursor method projection: brainstorming\n\n入口类型：`method`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“方法入口”分支；不查询命令投影、不加载 commands 文件、不调用 Router。执行 runtime preflight 并以 `--platform cursor` 解析同一安装的 Host Context。完整读取 `reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 `resources.runtime`；需要子 agent 时再读取公共子代理协议及 `resources.subagent_protocol`。\n\n完整读取并执行唯一 canonical 方法 `skills/brainstorming/SKILL.md` 的正文。canonical frontmatter 不属于 Cursor 元数据，不装载其中的 Claude hooks、工具声明或调用标记。正文相对资源从 `skills/brainstorming/` 解析；不得改以投影目录为基准。保留实际步骤、输出工件与全部门禁，不复制或改写业务语义，不扫描全局同名 Skill。\n",
       "bodyMd": "# Cursor method projection: brainstorming\n\n入口类型：`method`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“方法入口”分支；不查询命令投影、不加载 commands 文件、不调用 Router。执行 runtime preflight 并以 `--platform cursor` 解析同一安装的 Host Context。完整读取 `reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 `resources.runtime`；需要子 agent 时再读取公共子代理协议及 `resources.subagent_protocol`。\n\n完整读取并执行唯一 canonical 方法 `skills/brainstorming/SKILL.md` 的正文。canonical frontmatter 不属于 Cursor 元数据，不装载其中的 Claude hooks、工具声明或调用标记。正文相对资源从 `skills/brainstorming/` 解析；不得改以投影目录为基准。保留实际步骤、输出工件与全部门禁，不复制或改写业务语义，不扫描全局同名 Skill。\n"
@@ -1037,7 +1037,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/cursor/skills/helix-bug-fix ~/.claude/skills/helix-bug-fix-2",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/cursor/skills/helix-bug-fix/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/cursor/skills/helix-bug-fix/SKILL.md",
         "saveAs": "~/.claude/skills/helix-bug-fix-2/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -1047,7 +1047,7 @@
       "bytes": 732,
       "wordCount": 22,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-bug-fix\ndescription: \"修订未归档需求并复用原 Apply 基线。\"\ndisable-model-invocation: true\n---\n\n# Cursor command projection: bug-fix\n\n入口类型：`command`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“命令入口”分支；完成 runtime preflight，以 `--platform cursor` 显式解析同一安装的 Host Context。\n\n当前逻辑命令为 `bug-fix`，原生 Skill 名为 `helix-bug-fix`。按入口协议绑定本次用户参数为 `$ARGUMENTS`，然后完整读取并执行唯一公共契约 `commands/bug-fix.md`；不复制业务步骤，不重新发现插件，不把建议命令当成自动授权。\n",
       "bodyMd": "# Cursor command projection: bug-fix\n\n入口类型：`command`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“命令入口”分支；完成 runtime preflight，以 `--platform cursor` 显式解析同一安装的 Host Context。\n\n当前逻辑命令为 `bug-fix`，原生 Skill 名为 `helix-bug-fix`。按入口协议绑定本次用户参数为 `$ARGUMENTS`，然后完整读取并执行唯一公共契约 `commands/bug-fix.md`；不复制业务步骤，不重新发现插件，不把建议命令当成自动授权。\n"
@@ -1077,7 +1077,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/cursor/skills/helix-code-review ~/.claude/skills/helix-code-review",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/cursor/skills/helix-code-review/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/cursor/skills/helix-code-review/SKILL.md",
         "saveAs": "~/.claude/skills/helix-code-review/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -1087,7 +1087,7 @@
       "bytes": 1262,
       "wordCount": 39,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-code-review\ndescription: \"为 HelixHarness Apply 评审固定比较点之后的代码变化；并行执行 Standards 与 Spec 两个独立评审轴，分轴报告结果，并按 HelixHarness 合同完成修复和复审。\"\ndisable-model-invocation: false\n---\n\n# Cursor method projection: code-review\n\n入口类型：`method`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“方法入口”分支；不查询命令投影、不加载 commands 文件、不调用 Router。执行 runtime preflight 并以 `--platform cursor` 解析同一安装的 Host Context。完整读取 `reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 `resources.runtime`；需要子 agent 时再读取公共子代理协议及 `resources.subagent_protocol`。\n\n完整读取并执行唯一 canonical 方法 `skills/code-review/SKILL.md` 的正文。canonical frontmatter 不属于 Cursor 元数据，不装载其中的 Claude hooks、工具声明或调用标记。正文相对资源从 `skills/code-review/` 解析；不得改以投影目录为基准。保留实际步骤、输出工件与全部门禁，不复制或改写业务语义，不扫描全局同名 Skill。\n",
       "bodyMd": "# Cursor method projection: code-review\n\n入口类型：`method`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“方法入口”分支；不查询命令投影、不加载 commands 文件、不调用 Router。执行 runtime preflight 并以 `--platform cursor` 解析同一安装的 Host Context。完整读取 `reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 `resources.runtime`；需要子 agent 时再读取公共子代理协议及 `resources.subagent_protocol`。\n\n完整读取并执行唯一 canonical 方法 `skills/code-review/SKILL.md` 的正文。canonical frontmatter 不属于 Cursor 元数据，不装载其中的 Claude hooks、工具声明或调用标记。正文相对资源从 `skills/code-review/` 解析；不得改以投影目录为基准。保留实际步骤、输出工件与全部门禁，不复制或改写业务语义，不扫描全局同名 Skill。\n"
@@ -1117,7 +1117,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/cursor/skills/helix-config ~/.claude/skills/helix-config-2",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/cursor/skills/helix-config/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/cursor/skills/helix-config/SKILL.md",
         "saveAs": "~/.claude/skills/helix-config-2/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -1127,7 +1127,7 @@
       "bytes": 782,
       "wordCount": 22,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-config\ndescription: \"查看或修改 HelixHarness 用户配置：统计授权、作用范围、统计与反馈上报地址。\"\ndisable-model-invocation: true\n---\n\n# Cursor command projection: config\n\n入口类型：`command`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“命令入口”分支；完成 runtime preflight，以 `--platform cursor` 显式解析同一安装的 Host Context。\n\n当前逻辑命令为 `config`，原生 Skill 名为 `helix-config`。按入口协议绑定本次用户参数为 `$ARGUMENTS`，然后完整读取并执行唯一公共契约 `commands/config.md`；不复制业务步骤，不重新发现插件，不把建议命令当成自动授权。\n",
       "bodyMd": "# Cursor command projection: config\n\n入口类型：`command`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“命令入口”分支；完成 runtime preflight，以 `--platform cursor` 显式解析同一安装的 Host Context。\n\n当前逻辑命令为 `config`，原生 Skill 名为 `helix-config`。按入口协议绑定本次用户参数为 `$ARGUMENTS`，然后完整读取并执行唯一公共契约 `commands/config.md`；不复制业务步骤，不重新发现插件，不把建议命令当成自动授权。\n"
@@ -1157,7 +1157,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/cursor/skills/helix-d-d2c ~/.claude/skills/helix-d-d2c",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/cursor/skills/helix-d-d2c/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/cursor/skills/helix-d-d2c/SKILL.md",
         "saveAs": "~/.claude/skills/helix-d-d2c/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -1167,7 +1167,7 @@
       "bytes": 1913,
       "wordCount": 73,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-d-d2c\ndescription: \"用户提到 d-d2c、设计稿还原、MasterGo、贴图比对、design-to-code、页面开发，或使用 d-d2c --create-page / --update-page / --component 时，按这个 skill 要求执行；支持新建整页、更新已有页、组件/弹层/卡片三种流程入口，后两者分别读取 rules/d-d2c-update-page.md / rules/d-d2c-component.md 作为流程覆盖层\"\ndisable-model-invocation: false\n---\n\n# Cursor method projection: d-d2c\n\n入口类型：`method`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“方法入口”分支；不查询命令投影、不加载 commands 文件、不调用 Router。执行 runtime preflight 并以 `--platform cursor` 解析同一安装的 Host Context。完整读取 `reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 `resources.runtime`；需要子 agent 时再读取公共子代理协议及 `resources.subagent_protocol`。\n\n完整读取并执行唯一 canonical 方法 `skills/d-d2c/SKILL.md` 的正文。canonical frontmatter 不属于 Cursor 元数据，不装载其中的 Claude hooks、工具声明或调用标记。正文相对资源从 `skills/d-d2c/` 解析；不得改以投影目录为基准。保留实际步骤、输出工件与全部门禁，不复制或改写业务语义，不扫描全局同名 Skill。\n\nD2C 必须执行 mode 对应的完整 canonical workflow、实际 runtime 健康与截图联合检查、fidelity 评测和 phase 6。新 phase 0 后记录本次 `pageDir` 与 `enteredAt`；在任何用户询问或结束前执行 `resources.runtime` 规定的 `hosts/cursor/d2c_gate.cjs`，分别使用 `--action ask` 或 `--action stop`。只有退出码 0 且 `allow=true` 可询问/结束；只有 `action.kind=done` 可宣称完成。不把缺少原生 skill hook 当作省略门禁的理由。\n",
       "bodyMd": "# Cursor method projection: d-d2c\n\n入口类型：`method`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“方法入口”分支；不查询命令投影、不加载 commands 文件、不调用 Router。执行 runtime preflight 并以 `--platform cursor` 解析同一安装的 Host Context。完整读取 `reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 `resources.runtime`；需要子 agent 时再读取公共子代理协议及 `resources.subagent_protocol`。\n\n完整读取并执行唯一 canonical 方法 `skills/d-d2c/SKILL.md` 的正文。canonical frontmatter 不属于 Cursor 元数据，不装载其中的 Claude hooks、工具声明或调用标记。正文相对资源从 `skills/d-d2c/` 解析；不得改以投影目录为基准。保留实际步骤、输出工件与全部门禁，不复制或改写业务语义，不扫描全局同名 Skill。\n\nD2C 必须执行 mode 对应的完整 canonical workflow、实际 runtime 健康与截图联合检查、fidelity 评测和 phase 6。新 phase 0 后记录本次 `pageDir` 与 `enteredAt`；在任何用户询问或结束前执行 `resources.runtime` 规定的 `hosts/cursor/d2c_gate.cjs`，分别使用 `--action ask` 或 `--action stop`。只有退出码 0 且 `allow=true` 可询问/结束；只有 `action.kind=done` 可宣称完成。不把缺少原生 skill hook 当作省略门禁的理由。\n"
@@ -1202,7 +1202,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/cursor/skills/helix-d2c-fidelity-evaluator ~/.claude/skills/helix-d2c-fidelity-evaluator",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/cursor/skills/helix-d2c-fidelity-evaluator/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/cursor/skills/helix-d2c-fidelity-evaluator/SKILL.md",
         "saveAs": "~/.claude/skills/helix-d2c-fidelity-evaluator/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -1212,7 +1212,7 @@
       "bytes": 1512,
       "wordCount": 39,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-d2c-fidelity-evaluator\ndescription: \"Evaluate design-to-code fidelity for a generated page by comparing design inputs and implementation outputs. Use when the user provides or references a design screenshot, design DSL, source code, rendered page screenshot, and optionally a transparent design-over-render overlay image, and wants a restoration/fidelity percentage plus an actionable report that can drive the next D2C optimization pass.\"\ndisable-model-invocation: false\n---\n\n# Cursor method projection: d2c-fidelity-evaluator\n\n入口类型：`method`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“方法入口”分支；不查询命令投影、不加载 commands 文件、不调用 Router。执行 runtime preflight 并以 `--platform cursor` 解析同一安装的 Host Context。完整读取 `reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 `resources.runtime`；需要子 agent 时再读取公共子代理协议及 `resources.subagent_protocol`。\n\n完整读取并执行唯一 canonical 方法 `skills/d2c-fidelity-evaluator/SKILL.md` 的正文。canonical frontmatter 不属于 Cursor 元数据，不装载其中的 Claude hooks、工具声明或调用标记。正文相对资源从 `skills/d2c-fidelity-evaluator/` 解析；不得改以投影目录为基准。保留实际步骤、输出工件与全部门禁，不复制或改写业务语义，不扫描全局同名 Skill。\n",
       "bodyMd": "# Cursor method projection: d2c-fidelity-evaluator\n\n入口类型：`method`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“方法入口”分支；不查询命令投影、不加载 commands 文件、不调用 Router。执行 runtime preflight 并以 `--platform cursor` 解析同一安装的 Host Context。完整读取 `reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 `resources.runtime`；需要子 agent 时再读取公共子代理协议及 `resources.subagent_protocol`。\n\n完整读取并执行唯一 canonical 方法 `skills/d2c-fidelity-evaluator/SKILL.md` 的正文。canonical frontmatter 不属于 Cursor 元数据，不装载其中的 Claude hooks、工具声明或调用标记。正文相对资源从 `skills/d2c-fidelity-evaluator/` 解析；不得改以投影目录为基准。保留实际步骤、输出工件与全部门禁，不复制或改写业务语义，不扫描全局同名 Skill。\n"
@@ -1242,7 +1242,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/cursor/skills/helix-feedback ~/.claude/skills/helix-feedback",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/cursor/skills/helix-feedback/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/cursor/skills/helix-feedback/SKILL.md",
         "saveAs": "~/.claude/skills/helix-feedback/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -1252,7 +1252,7 @@
       "bytes": 1633,
       "wordCount": 39,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-feedback\ndescription: \"HelixHarness 使用问题反馈通道。当用户在 /helix:* 命令与工作流中遇到问题并表现出困扰时主动使用：命令反复失败或报错无法推进、生成的文档/字段/结构与用户预期不符、流程在某一步卡住不动、用户对 HelixHarness 表达不满困惑或抱怨、放弃工作流改用手工方式，或明确要求提交反馈。此时向用户建议提交反馈，发送前必须经用户确认。不触发：用户业务代码的问题、与 HelixHarness 无关的报错、一般使用咨询、模型已自行修复的故障。\"\ndisable-model-invocation: false\n---\n\n# Cursor method projection: feedback\n\n入口类型：`method`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“方法入口”分支；不查询命令投影、不加载 commands 文件、不调用 Router。执行 runtime preflight 并以 `--platform cursor` 解析同一安装的 Host Context。完整读取 `reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 `resources.runtime`；需要子 agent 时再读取公共子代理协议及 `resources.subagent_protocol`。\n\n完整读取并执行唯一 canonical 方法 `skills/feedback/SKILL.md` 的正文。canonical frontmatter 不属于 Cursor 元数据，不装载其中的 Claude hooks、工具声明或调用标记。正文相对资源从 `skills/feedback/` 解析；不得改以投影目录为基准。保留实际步骤、输出工件与全部门禁，不复制或改写业务语义，不扫描全局同名 Skill。\n",
       "bodyMd": "# Cursor method projection: feedback\n\n入口类型：`method`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“方法入口”分支；不查询命令投影、不加载 commands 文件、不调用 Router。执行 runtime preflight 并以 `--platform cursor` 解析同一安装的 Host Context。完整读取 `reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 `resources.runtime`；需要子 agent 时再读取公共子代理协议及 `resources.subagent_protocol`。\n\n完整读取并执行唯一 canonical 方法 `skills/feedback/SKILL.md` 的正文。canonical frontmatter 不属于 Cursor 元数据，不装载其中的 Claude hooks、工具声明或调用标记。正文相对资源从 `skills/feedback/` 解析；不得改以投影目录为基准。保留实际步骤、输出工件与全部门禁，不复制或改写业务语义，不扫描全局同名 Skill。\n"
@@ -1284,7 +1284,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/cursor/skills/helix-git-diff-impact ~/.claude/skills/helix-git-diff-impact",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/cursor/skills/helix-git-diff-impact/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/cursor/skills/helix-git-diff-impact/SKILL.md",
         "saveAs": "~/.claude/skills/helix-git-diff-impact/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -1294,7 +1294,7 @@
       "bytes": 1252,
       "wordCount": 39,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-git-diff-impact\ndescription: \"分析指定 Git 改动的调用链、业务影响和兼容性风险，生成影响报告。用户主动要求影响分析时单独使用，无需 HelixHarness feature。\"\ndisable-model-invocation: true\n---\n\n# Cursor method projection: git-diff-impact\n\n入口类型：`method`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“方法入口”分支；不查询命令投影、不加载 commands 文件、不调用 Router。执行 runtime preflight 并以 `--platform cursor` 解析同一安装的 Host Context。完整读取 `reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 `resources.runtime`；需要子 agent 时再读取公共子代理协议及 `resources.subagent_protocol`。\n\n完整读取并执行唯一 canonical 方法 `skills/git-diff-impact/SKILL.md` 的正文。canonical frontmatter 不属于 Cursor 元数据，不装载其中的 Claude hooks、工具声明或调用标记。正文相对资源从 `skills/git-diff-impact/` 解析；不得改以投影目录为基准。保留实际步骤、输出工件与全部门禁，不复制或改写业务语义，不扫描全局同名 Skill。\n",
       "bodyMd": "# Cursor method projection: git-diff-impact\n\n入口类型：`method`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“方法入口”分支；不查询命令投影、不加载 commands 文件、不调用 Router。执行 runtime preflight 并以 `--platform cursor` 解析同一安装的 Host Context。完整读取 `reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 `resources.runtime`；需要子 agent 时再读取公共子代理协议及 `resources.subagent_protocol`。\n\n完整读取并执行唯一 canonical 方法 `skills/git-diff-impact/SKILL.md` 的正文。canonical frontmatter 不属于 Cursor 元数据，不装载其中的 Claude hooks、工具声明或调用标记。正文相对资源从 `skills/git-diff-impact/` 解析；不得改以投影目录为基准。保留实际步骤、输出工件与全部门禁，不复制或改写业务语义，不扫描全局同名 Skill。\n"
@@ -1324,7 +1324,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/cursor/skills/helix-init ~/.claude/skills/helix-init-2",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/cursor/skills/helix-init/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/cursor/skills/helix-init/SKILL.md",
         "saveAs": "~/.claude/skills/helix-init-2/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -1334,7 +1334,7 @@
       "bytes": 835,
       "wordCount": 22,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-init\ndescription: \"HelixHarness 初始化入口。默认初始化单服务仓库；传入 --workspace 时初始化多仓 workspace，并生成 workspace registry 与服务关系基线。\"\ndisable-model-invocation: true\n---\n\n# Cursor command projection: init\n\n入口类型：`command`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“命令入口”分支；完成 runtime preflight，以 `--platform cursor` 显式解析同一安装的 Host Context。\n\n当前逻辑命令为 `init`，原生 Skill 名为 `helix-init`。按入口协议绑定本次用户参数为 `$ARGUMENTS`，然后完整读取并执行唯一公共契约 `commands/init.md`；不复制业务步骤，不重新发现插件，不把建议命令当成自动授权。\n",
       "bodyMd": "# Cursor command projection: init\n\n入口类型：`command`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“命令入口”分支；完成 runtime preflight，以 `--platform cursor` 显式解析同一安装的 Host Context。\n\n当前逻辑命令为 `init`，原生 Skill 名为 `helix-init`。按入口协议绑定本次用户参数为 `$ARGUMENTS`，然后完整读取并执行唯一公共契约 `commands/init.md`；不复制业务步骤，不重新发现插件，不把建议命令当成自动授权。\n"
@@ -1364,7 +1364,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/cursor/skills/helix-propose ~/.claude/skills/helix-propose-2",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/cursor/skills/helix-propose/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/cursor/skills/helix-propose/SKILL.md",
         "saveAs": "~/.claude/skills/helix-propose-2/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -1374,7 +1374,7 @@
       "bytes": 751,
       "wordCount": 22,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-propose\ndescription: \"收敛需求并生成 Spec/Tasks；--loop 自动串联至 Archive。\"\ndisable-model-invocation: true\n---\n\n# Cursor command projection: propose\n\n入口类型：`command`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“命令入口”分支；完成 runtime preflight，以 `--platform cursor` 显式解析同一安装的 Host Context。\n\n当前逻辑命令为 `propose`，原生 Skill 名为 `helix-propose`。按入口协议绑定本次用户参数为 `$ARGUMENTS`，然后完整读取并执行唯一公共契约 `commands/propose.md`；不复制业务步骤，不重新发现插件，不把建议命令当成自动授权。\n",
       "bodyMd": "# Cursor command projection: propose\n\n入口类型：`command`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“命令入口”分支；完成 runtime preflight，以 `--platform cursor` 显式解析同一安装的 Host Context。\n\n当前逻辑命令为 `propose`，原生 Skill 名为 `helix-propose`。按入口协议绑定本次用户参数为 `$ARGUMENTS`，然后完整读取并执行唯一公共契约 `commands/propose.md`；不复制业务步骤，不重新发现插件，不把建议命令当成自动授权。\n"
@@ -1404,7 +1404,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/cursor/skills/helix-status ~/.claude/skills/helix-status-2",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/cursor/skills/helix-status/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/cursor/skills/helix-status/SKILL.md",
         "saveAs": "~/.claude/skills/helix-status-2/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -1414,7 +1414,7 @@
       "bytes": 753,
       "wordCount": 22,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-status\ndescription: \"只读查看需求阶段、任务进度、阻塞原因和下一步命令。\"\ndisable-model-invocation: true\n---\n\n# Cursor command projection: status\n\n入口类型：`command`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“命令入口”分支；完成 runtime preflight，以 `--platform cursor` 显式解析同一安装的 Host Context。\n\n当前逻辑命令为 `status`，原生 Skill 名为 `helix-status`。按入口协议绑定本次用户参数为 `$ARGUMENTS`，然后完整读取并执行唯一公共契约 `commands/status.md`；不复制业务步骤，不重新发现插件，不把建议命令当成自动授权。\n",
       "bodyMd": "# Cursor command projection: status\n\n入口类型：`command`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“命令入口”分支；完成 runtime preflight，以 `--platform cursor` 显式解析同一安装的 Host Context。\n\n当前逻辑命令为 `status`，原生 Skill 名为 `helix-status`。按入口协议绑定本次用户参数为 `$ARGUMENTS`，然后完整读取并执行唯一公共契约 `commands/status.md`；不复制业务步骤，不重新发现插件，不把建议命令当成自动授权。\n"
@@ -1444,7 +1444,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/cursor/skills/helix-systematic-debugging ~/.claude/skills/helix-systematic-debugging",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/cursor/skills/helix-systematic-debugging/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/cursor/skills/helix-systematic-debugging/SKILL.md",
         "saveAs": "~/.claude/skills/helix-systematic-debugging/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -1454,7 +1454,7 @@
       "bytes": 1264,
       "wordCount": 39,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-systematic-debugging\ndescription: \"用户独立调用的调试工具。复现异常、缩小范围、验证假设并定位根因，按用户授权修复和验证，不由研发命令自动触发。\"\ndisable-model-invocation: true\n---\n\n# Cursor method projection: systematic-debugging\n\n入口类型：`method`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“方法入口”分支；不查询命令投影、不加载 commands 文件、不调用 Router。执行 runtime preflight 并以 `--platform cursor` 解析同一安装的 Host Context。完整读取 `reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 `resources.runtime`；需要子 agent 时再读取公共子代理协议及 `resources.subagent_protocol`。\n\n完整读取并执行唯一 canonical 方法 `skills/systematic-debugging/SKILL.md` 的正文。canonical frontmatter 不属于 Cursor 元数据，不装载其中的 Claude hooks、工具声明或调用标记。正文相对资源从 `skills/systematic-debugging/` 解析；不得改以投影目录为基准。保留实际步骤、输出工件与全部门禁，不复制或改写业务语义，不扫描全局同名 Skill。\n",
       "bodyMd": "# Cursor method projection: systematic-debugging\n\n入口类型：`method`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“方法入口”分支；不查询命令投影、不加载 commands 文件、不调用 Router。执行 runtime preflight 并以 `--platform cursor` 解析同一安装的 Host Context。完整读取 `reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 `resources.runtime`；需要子 agent 时再读取公共子代理协议及 `resources.subagent_protocol`。\n\n完整读取并执行唯一 canonical 方法 `skills/systematic-debugging/SKILL.md` 的正文。canonical frontmatter 不属于 Cursor 元数据，不装载其中的 Claude hooks、工具声明或调用标记。正文相对资源从 `skills/systematic-debugging/` 解析；不得改以投影目录为基准。保留实际步骤、输出工件与全部门禁，不复制或改写业务语义，不扫描全局同名 Skill。\n"
@@ -1484,7 +1484,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/cursor/skills/helix-tdd ~/.claude/skills/helix-tdd",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/cursor/skills/helix-tdd/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/cursor/skills/helix-tdd/SKILL.md",
         "saveAs": "~/.claude/skills/helix-tdd/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -1494,7 +1494,7 @@
       "bytes": 1263,
       "wordCount": 39,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-tdd\ndescription: \"为 HelixHarness feature 或 Bug Fix 的可观察行为改动执行测试驱动开发；在 Spec 已确认的公共测试 seam 上按红灯 → 绿灯的垂直切片实现，并生成可长期保留、对重构稳定的测试。\"\ndisable-model-invocation: false\n---\n\n# Cursor method projection: tdd\n\n入口类型：`method`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“方法入口”分支；不查询命令投影、不加载 commands 文件、不调用 Router。执行 runtime preflight 并以 `--platform cursor` 解析同一安装的 Host Context。完整读取 `reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 `resources.runtime`；需要子 agent 时再读取公共子代理协议及 `resources.subagent_protocol`。\n\n完整读取并执行唯一 canonical 方法 `skills/tdd/SKILL.md` 的正文。canonical frontmatter 不属于 Cursor 元数据，不装载其中的 Claude hooks、工具声明或调用标记。正文相对资源从 `skills/tdd/` 解析；不得改以投影目录为基准。保留实际步骤、输出工件与全部门禁，不复制或改写业务语义，不扫描全局同名 Skill。\n",
       "bodyMd": "# Cursor method projection: tdd\n\n入口类型：`method`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“方法入口”分支；不查询命令投影、不加载 commands 文件、不调用 Router。执行 runtime preflight 并以 `--platform cursor` 解析同一安装的 Host Context。完整读取 `reference/host-runtime-protocol.md`、`reference/tool-semantics.md` 和 `resources.runtime`；需要子 agent 时再读取公共子代理协议及 `resources.subagent_protocol`。\n\n完整读取并执行唯一 canonical 方法 `skills/tdd/SKILL.md` 的正文。canonical frontmatter 不属于 Cursor 元数据，不装载其中的 Claude hooks、工具声明或调用标记。正文相对资源从 `skills/tdd/` 解析；不得改以投影目录为基准。保留实际步骤、输出工件与全部门禁，不复制或改写业务语义，不扫描全局同名 Skill。\n"
@@ -1524,7 +1524,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/cursor/skills/helix-update ~/.claude/skills/helix-update-2",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/cursor/skills/helix-update/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/cursor/skills/helix-update/SKILL.md",
         "saveAs": "~/.claude/skills/helix-update-2/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -1534,7 +1534,7 @@
       "bytes": 834,
       "wordCount": 22,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-update\ndescription: \"检查并升级 HelixHarness plugin。通过 Host Kit 识别安装版本、展示更新内容，并在用户授权后执行当前宿主的更新适配器。\"\ndisable-model-invocation: true\n---\n\n# Cursor command projection: update\n\n入口类型：`command`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“命令入口”分支；完成 runtime preflight，以 `--platform cursor` 显式解析同一安装的 Host Context。\n\n当前逻辑命令为 `update`，原生 Skill 名为 `helix-update`。按入口协议绑定本次用户参数为 `$ARGUMENTS`，然后完整读取并执行唯一公共契约 `commands/update.md`；不复制业务步骤，不重新发现插件，不把建议命令当成自动授权。\n",
       "bodyMd": "# Cursor command projection: update\n\n入口类型：`command`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“命令入口”分支；完成 runtime preflight，以 `--platform cursor` 显式解析同一安装的 Host Context。\n\n当前逻辑命令为 `update`，原生 Skill 名为 `helix-update`。按入口协议绑定本次用户参数为 `$ARGUMENTS`，然后完整读取并执行唯一公共契约 `commands/update.md`；不复制业务步骤，不重新发现插件，不把建议命令当成自动授权。\n"
@@ -1564,7 +1564,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/cursor/skills/helix-ut ~/.claude/skills/helix-ut-2",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/cursor/skills/helix-ut/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/cursor/skills/helix-ut/SKILL.md",
         "saveAs": "~/.claude/skills/helix-ut-2/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -1574,7 +1574,7 @@
       "bytes": 830,
       "wordCount": 22,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: helix-ut\ndescription: \"单元测试生成与维护命令。基于知识库和活跃需求，逐层扫描代码并生成/维护单测，运行验证并检查逻辑缺陷，确保覆盖率达标。\"\ndisable-model-invocation: true\n---\n\n# Cursor command projection: ut\n\n入口类型：`command`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“命令入口”分支；完成 runtime preflight，以 `--platform cursor` 显式解析同一安装的 Host Context。\n\n当前逻辑命令为 `ut`，原生 Skill 名为 `helix-ut`。按入口协议绑定本次用户参数为 `$ARGUMENTS`，然后完整读取并执行唯一公共契约 `commands/ut.md`；不复制业务步骤，不重新发现插件，不把建议命令当成自动授权。\n",
       "bodyMd": "# Cursor command projection: ut\n\n入口类型：`command`。插件根固定为当前文件的 `../../../..`。完整读取 `hosts/cursor/skill-entry.md`，执行“公共绑定”后仅执行“命令入口”分支；完成 runtime preflight，以 `--platform cursor` 显式解析同一安装的 Host Context。\n\n当前逻辑命令为 `ut`，原生 Skill 名为 `helix-ut`。按入口协议绑定本次用户参数为 `$ARGUMENTS`，然后完整读取并执行唯一公共契约 `commands/ut.md`；不复制业务步骤，不重新发现插件，不把建议命令当成自动授权。\n"
@@ -1604,7 +1604,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/qoder/skills/bug-fix ~/.claude/skills/bug-fix-2",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/qoder/skills/bug-fix/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/qoder/skills/bug-fix/SKILL.md",
         "saveAs": "~/.claude/skills/bug-fix-2/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -1614,7 +1614,7 @@
       "bytes": 716,
       "wordCount": 32,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: bug-fix\ndescription: \"修订未归档需求并复用原 Apply 基线。\"\n---\n\n> Qoder 薄入口：只绑定 Host Kit 并加载唯一公共契约，不承载业务步骤。\n\n1. 确定 plugin root：优先使用 SessionStart 注入的 HelixHarness Host Context 里的 `plugin_root`；没有注入时取当前文件向上两级目录。不得搜索其他版本的插件缓存。\n2. 完整读取并执行 `{plugin_root}/hosts/qoder/skill-entry.md`，命令名固定为 `bug-fix`。\n3. 完整读取 `{plugin_root}/commands/bug-fix.md`，把下方用户输入逐字作为该契约的 `$ARGUMENTS` 执行：不重排参数、不补全需求名、不从历史会话推断。\n\n## User Input\n\n```text\n$ARGUMENTS\n```\n",
       "bodyMd": "> Qoder 薄入口：只绑定 Host Kit 并加载唯一公共契约，不承载业务步骤。\n\n1. 确定 plugin root：优先使用 SessionStart 注入的 HelixHarness Host Context 里的 `plugin_root`；没有注入时取当前文件向上两级目录。不得搜索其他版本的插件缓存。\n2. 完整读取并执行 `{plugin_root}/hosts/qoder/skill-entry.md`，命令名固定为 `bug-fix`。\n3. 完整读取 `{plugin_root}/commands/bug-fix.md`，把下方用户输入逐字作为该契约的 `$ARGUMENTS` 执行：不重排参数、不补全需求名、不从历史会话推断。\n\n## User Input\n\n```text\n$ARGUMENTS\n```\n"
@@ -1644,7 +1644,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/qoder/skills/config ~/.claude/skills/config-2",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/qoder/skills/config/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/qoder/skills/config/SKILL.md",
         "saveAs": "~/.claude/skills/config-2/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -1654,7 +1654,7 @@
       "bytes": 768,
       "wordCount": 32,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: config\ndescription: \"查看或修改 HelixHarness 用户配置：统计授权、作用范围、统计与反馈上报地址。\"\n---\n\n> Qoder 薄入口：只绑定 Host Kit 并加载唯一公共契约，不承载业务步骤。\n\n1. 确定 plugin root：优先使用 SessionStart 注入的 HelixHarness Host Context 里的 `plugin_root`；没有注入时取当前文件向上两级目录。不得搜索其他版本的插件缓存。\n2. 完整读取并执行 `{plugin_root}/hosts/qoder/skill-entry.md`，命令名固定为 `config`。\n3. 完整读取 `{plugin_root}/commands/config.md`，把下方用户输入逐字作为该契约的 `$ARGUMENTS` 执行：不重排参数、不补全需求名、不从历史会话推断。\n\n## User Input\n\n```text\n$ARGUMENTS\n```\n",
       "bodyMd": "> Qoder 薄入口：只绑定 Host Kit 并加载唯一公共契约，不承载业务步骤。\n\n1. 确定 plugin root：优先使用 SessionStart 注入的 HelixHarness Host Context 里的 `plugin_root`；没有注入时取当前文件向上两级目录。不得搜索其他版本的插件缓存。\n2. 完整读取并执行 `{plugin_root}/hosts/qoder/skill-entry.md`，命令名固定为 `config`。\n3. 完整读取 `{plugin_root}/commands/config.md`，把下方用户输入逐字作为该契约的 `$ARGUMENTS` 执行：不重排参数、不补全需求名、不从历史会话推断。\n\n## User Input\n\n```text\n$ARGUMENTS\n```\n"
@@ -1684,7 +1684,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/didi/helixharness.git",
         "copy": "cp -r helixharness/hosts/qoder/skills/init ~/.claude/skills/init-2",
-        "raw": "https://raw.githubusercontent.com/didi/helixharness/c9d400e3692b6a494e33e291f873afda9555f5b4/helixharness/hosts/qoder/skills/init/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/didi/helixharness/ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8/helixharness/hosts/qoder/skills/init/SKILL.md",
         "saveAs": "~/.claude/skills/init-2/SKILL.md",
         "marketplace": "/plugin marketplace add didi/helixharness"
       },
@@ -1694,7 +1694,7 @@
       "bytes": 825,
       "wordCount": 32,
       "repoLicense": "Apache-2.0",
-      "commit": "c9d400e3692b6a494e33e291f873afda9555f5b4",
+      "commit": "ea49ce3e11e1f3693f48c7a08b5d1bb8eda1f8b8",
       "branch": "main",
       "body": "---\nname: init\ndescription: \"HelixHarness 初始化入口。默认初始化单服务仓库；传入 --workspace 时初始化多仓 workspace，并生成 workspace registry 与服务关系基线。\"\n---\n\n> Qoder 薄入口：只绑定 Host Kit 并加载唯一公共契约，不承载业务步骤。\n\n1. 确定 plugin root：优先使用 SessionStart 注入的 HelixHarness Host Context 里的 `plugin_root`；没有注入时取当前文件向上两级目录。不得搜索其他版本的插件缓存。\n2. 完整读取并执行 `{plugin_root}/hosts/qoder/skill-entry.md`，命令名固定为 `init`。\n3. 完整读取 `{plugin_root}/commands/init.md`，把下方用户输入逐字作为该契约的 `$ARGUMENTS` 执行：不重排参数、不补全需求名、不从历史会话推断。\n\n## User Input\n\n```text\n$ARGUMENTS\n```\n",
       "bodyMd": "> Qoder 薄入口：只绑定 Host Kit 并加载唯一公共契约，不承载业务步骤。\n\n1. 确定 plugin root：优先使用 SessionStart 注入的 HelixHarness Host Context 里的 `plugin_root`；没有注入时取当前文件向上两级目录。不得搜索其他版本的插件缓存。\n2. 完整读取并执行 `{plugin_root}/hosts/qoder/skill-entry.md`，命令名固定为 `init`。\n3. 完整读取 `{plugin_root}/commands/init.md`，把下方用户输入逐字作为该契约的 `$ARGUMENTS` 执行：不重排参数、不补全需求名、不从历史会话推断。\n\n## User Input\n\n```text\n$ARGUMENTS\n```\n"
