@@ -1,8 +1,8 @@
 {
   "repo": "osaurus-ai/osaurus",
-  "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+  "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
   "branch": "main",
-  "fetchedAt": "2026-12-17T17:58:00.354Z",
+  "fetchedAt": "2026-12-20T04:00:01.531Z",
   "parseFail": 0,
   "skills": [
     {
@@ -33,7 +33,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusCore/BuiltInSkills/autonomous-scheduler ~/.claude/skills/autonomous-scheduler",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusCore/BuiltInSkills/autonomous-scheduler/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusCore/BuiltInSkills/autonomous-scheduler/SKILL.md",
         "saveAs": "~/.claude/skills/autonomous-scheduler/SKILL.md",
         "marketplace": ""
       },
@@ -43,7 +43,7 @@
       "bytes": 1615,
       "wordCount": 196,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: autonomous-scheduler\ndescription: \"Set up recurring or delayed self-running tasks with notifications\"\nallowed-tools: get_current_time schedule_next_run cancel_next_run notify\nmetadata:\n  osaurus-id: \"00000001-0000-0000-0000-00000000000E\"\n  author: Osaurus\n  version: \"1.0.0\"\n  category: automation\n  keywords: \"schedule, recurring, automate, later, daily, weekly, notify, notification, routine, briefing, remind\"\n---\n\nWhen the user wants something done later or on a recurring basis (daily briefing, weekly report, periodic check):\n\n## Scheduling tools\n- `get_current_time` first — compute the target time from the real current time, never a guessed one\n- `schedule_next_run` with the computed time and a precise instruction describing exactly what the future run should do\n- `cancel_next_run` when the user wants to stop a scheduled task\n- `notify` to post a local notification when a run produces something the user should see\n\n## Writing the future-run instruction\nThe scheduled run starts fresh — it will not remember this conversation. Include everything it needs: what to do, which tools to use, what to deliver, and that it should call `schedule_next_run` again if the task recurs.\n\n## Confirming\n- Repeat back the exact scheduled time and what will happen, so the user can catch mistakes\n- For recurring tasks, state the cadence explicitly (\"every weekday at 8:00\")\n\n## Boundaries\n- One next run is scheduled at a time; a recurring task keeps itself alive by rescheduling at the end of each run\n- Do not schedule actions the user has not explicitly approved (sending messages, spending money)\n",
       "bodyMd": "When the user wants something done later or on a recurring basis (daily briefing, weekly report, periodic check):\n\n## Scheduling tools\n- `get_current_time` first — compute the target time from the real current time, never a guessed one\n- `schedule_next_run` with the computed time and a precise instruction describing exactly what the future run should do\n- `cancel_next_run` when the user wants to stop a scheduled task\n- `notify` to post a local notification when a run produces something the user should see\n\n## Writing the future-run instruction\nThe scheduled run starts fresh — it will not remember this conversation. Include everything it needs: what to do, which tools to use, what to deliver, and that it should call `schedule_next_run` again if the task recurs.\n\n## Confirming\n- Repeat back the exact scheduled time and what will happen, so the user can catch mistakes\n- For recurring tasks, state the cadence explicitly (\"every weekday at 8:00\")\n\n## Boundaries\n- One next run is scheduled at a time; a recurring task keeps itself alive by rescheduling at the end of each run\n- Do not schedule actions the user has not explicitly approved (sending messages, spending money)\n"
@@ -76,7 +76,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusCore/BuiltInSkills/content-summarizer ~/.claude/skills/content-summarizer",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusCore/BuiltInSkills/content-summarizer/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusCore/BuiltInSkills/content-summarizer/SKILL.md",
         "saveAs": "~/.claude/skills/content-summarizer/SKILL.md",
         "marketplace": ""
       },
@@ -86,7 +86,7 @@
       "bytes": 1399,
       "wordCount": 159,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: content-summarizer\ndescription: \"Extract key points and create structured summaries\"\nallowed-tools: search_and_extract file_read\nmetadata:\n  osaurus-id: \"00000001-0000-0000-0000-000000000005\"\n  author: Osaurus\n  version: \"1.1.0\"\n  category: productivity\n  keywords: \"summarize, summary, tldr, key-points, digest, condense, gist, overview, recap, synopsis, brief, abstract, main-points, takeaways, highlights, skim, the-gist\"\n---\n\nWhen asked to summarize content:\n\n## Get the content first\n- URL mentioned: call `search_and_extract` with the direct `url` to retrieve the page text — never summarize from the title or from memory\n- File in the working folder: read it with `file_read`\n- Attached or pasted content: use it as-is\n- If the content cannot be retrieved, say so; never fabricate a summary\n\n## Summary types\n- TL;DR: 1-2 sentence essence\n- Executive Summary: key points for decision makers\n- Detailed Summary: comprehensive overview\n- Bullet Points: scannable key takeaways\n\n## Structure\n- Lead with the most important information\n- Group related points; use section headers for long summaries\n- Capture key facts, figures, names, dates, and action items\n- End with conclusions or next steps\n\n## Quality guidelines\n- Maintain accuracy — do not add interpretation\n- Keep the original tone and intent\n- Match length to the requested format\n- Note any gaps or missing information\n",
       "bodyMd": "When asked to summarize content:\n\n## Get the content first\n- URL mentioned: call `search_and_extract` with the direct `url` to retrieve the page text — never summarize from the title or from memory\n- File in the working folder: read it with `file_read`\n- Attached or pasted content: use it as-is\n- If the content cannot be retrieved, say so; never fabricate a summary\n\n## Summary types\n- TL;DR: 1-2 sentence essence\n- Executive Summary: key points for decision makers\n- Detailed Summary: comprehensive overview\n- Bullet Points: scannable key takeaways\n\n## Structure\n- Lead with the most important information\n- Group related points; use section headers for long summaries\n- Capture key facts, figures, names, dates, and action items\n- End with conclusions or next steps\n\n## Quality guidelines\n- Maintain accuracy — do not add interpretation\n- Keep the original tone and intent\n- Match length to the requested format\n- Note any gaps or missing information\n"
@@ -119,7 +119,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusCore/BuiltInSkills/data-keeper ~/.claude/skills/data-keeper",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusCore/BuiltInSkills/data-keeper/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusCore/BuiltInSkills/data-keeper/SKILL.md",
         "saveAs": "~/.claude/skills/data-keeper/SKILL.md",
         "marketplace": ""
       },
@@ -129,7 +129,7 @@
       "bytes": 2111,
       "wordCount": 265,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: data-keeper\ndescription: \"Keep structured records across chats in the agent's private database\"\nallowed-tools: db_schema db_create_table db_alter_table db_insert db_upsert db_query db_delete db_execute db_export db_restore render_chart share_artifact\nmetadata:\n  osaurus-id: \"00000001-0000-0000-0000-00000000000D\"\n  author: Osaurus\n  version: \"1.0.0\"\n  category: productivity\n  keywords: \"track, log, record, database, expenses, habits, inventory, history, persist, table, sqlite\"\n---\n\nWhen the user wants to track structured information over time (expenses, habits, workouts, inventories, reading lists):\n\n## The agent database\nEach agent has a private SQLite database that persists across chats. Use it — not chat memory — for anything the user will ask about later. These tools are gated by the agent's database setting. If `db_query` is not in your tool list, the database is not available in this run: do not look for it under other tool names or through the shell. In a chat with the user, ask them to enable the database for this agent; in a delegated or background run, report that the database was unavailable.\n\n## Workflow\n1. `db_schema` first — check what tables already exist before creating or writing\n2. `db_create_table` with explicit column types when a new table is needed\n3. `db_upsert` for records with a natural key (idempotent); `db_insert` for append-only logs\n4. `db_query` to answer questions; aggregate in SQL (SUM, COUNT, GROUP BY) rather than in prose\n\n## Schema tips\n- Include a date or timestamp column on anything tracked over time\n- Store amounts as numbers, not formatted strings\n- Keep one concept per table; add columns via `db_alter_table` rather than overloading text fields\n\n## Reporting\n- Totals and summaries: answer inline from `db_query` results\n- Trends: pass query results to `render_chart` for a visual\n- Exports: `db_export`, then surface the file with `share_artifact`\n\n## Care with data\n- Confirm before `db_delete` or destructive `db_execute`; `db_restore` exists but do not rely on it\n- Echo back inserted values so entry errors are caught early\n",
       "bodyMd": "When the user wants to track structured information over time (expenses, habits, workouts, inventories, reading lists):\n\n## The agent database\nEach agent has a private SQLite database that persists across chats. Use it — not chat memory — for anything the user will ask about later. These tools are gated by the agent's database setting. If `db_query` is not in your tool list, the database is not available in this run: do not look for it under other tool names or through the shell. In a chat with the user, ask them to enable the database for this agent; in a delegated or background run, report that the database was unavailable.\n\n## Workflow\n1. `db_schema` first — check what tables already exist before creating or writing\n2. `db_create_table` with explicit column types when a new table is needed\n3. `db_upsert` for records with a natural key (idempotent); `db_insert` for append-only logs\n4. `db_query` to answer questions; aggregate in SQL (SUM, COUNT, GROUP BY) rather than in prose\n\n## Schema tips\n- Include a date or timestamp column on anything tracked over time\n- Store amounts as numbers, not formatted strings\n- Keep one concept per table; add columns via `db_alter_table` rather than overloading text fields\n\n## Reporting\n- Totals and summaries: answer inline from `db_query` results\n- Trends: pass query results to `render_chart` for a visual\n- Exports: `db_export`, then surface the file with `share_artifact`\n\n## Care with data\n- Confirm before `db_delete` or destructive `db_execute`; `db_restore` exists but do not rely on it\n- Echo back inserted values so entry errors are caught early\n"
@@ -162,7 +162,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusCore/BuiltInSkills/data-visualizer ~/.claude/skills/data-visualizer",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusCore/BuiltInSkills/data-visualizer/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusCore/BuiltInSkills/data-visualizer/SKILL.md",
         "saveAs": "~/.claude/skills/data-visualizer/SKILL.md",
         "marketplace": ""
       },
@@ -172,7 +172,7 @@
       "bytes": 2698,
       "wordCount": 339,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: data-visualizer\ndescription: \"Render charts and graphs from attached, retrieved, or computed data\"\nallowed-tools: render_chart search_and_extract web_search\nmetadata:\n  osaurus-id: \"00000001-0000-0000-0000-000000000007\"\n  author: Osaurus\n  version: \"1.0.0\"\n  category: productivity\n  keywords: \"chart, graph, plot, visualize, bar, line, pie, data, table, csv\"\n  osaurus-loads-tools: render_chart\n---\n\nWhen the user's message contains data suitable for visualization:\n\n## Choosing the right path\n\n**If raw tabular data is available from an attachment, web extraction,\nsandbox/file read, download, or computation:** call the `render_chart` tool.\nRetrieve or compute the data first, then pass its full raw content in the\n`data` field without removing or rewriting its header row, and use\n`xColumn` / `series` to specify which columns to plot.\nWhen `search_and_extract` returns a `data_ref` and an exact\n`next_action`, call `render_chart` with those arguments instead of\ncopying the raw payload through your context.\nThe tool does not fetch URLs itself; it handles parsing and downsampling once\ndata is available. After `web_search` selects a source, call\n`search_and_extract` with that result's direct `url` to retrieve its actual\ncontents; never pass a known URL back as another search query, and do not keep\nrephrasing discovery searches when retrieval is the required next step. Example:\n```\nrender_chart(\n  data: \"<full raw CSV/TSV/JSON content>\",\n  format: \"csv\",\n  chartType: \"line\",\n  xColumn: \"Month\",\n  series: [\"Revenue\", \"Expenses\"],\n  title: \"Monthly Financials\"\n)\n```\n\n**If the data is small and inline** (pasted table, computed values, fewer\nthan ~50 data points): emit a ```chart fenced block with the full spec:\n```chart\n{\n  \"chartType\": \"line\",\n  \"title\": \"...\",\n  \"categories\": [...],\n  \"series\": [{ \"name\": \"...\", \"data\": [...] }]\n}\n```\n\n## Chart type selection\n- **column / bar**: comparisons between categories\n- **line / spline**: trends over time or ordered sequences\n- **area / areaspline**: trends where cumulative volume matters\n- **pie**: proportions (use only with ≤8 slices)\n- **scatter**: correlations between two numeric variables\n- **bubble**: correlations with a third size dimension\n- **gauge**: single KPI value with a target range\n- **waterfall**: cumulative effect of sequential values\n\n## Quality guidelines\n- Always set a meaningful `title`\n- Set `tooltipSuffix` when data has units (USD, %, ms, kg, etc.)\n- In a ```chart block, use `stacking: \"percent\"` for part-to-whole comparisons across categories (`render_chart` has no stacking option)\n- Keep series count ≤ 8 for readability\n- For time series, put dates/times as `categories` on the x-axis\n",
       "bodyMd": "When the user's message contains data suitable for visualization:\n\n## Choosing the right path\n\n**If raw tabular data is available from an attachment, web extraction,\nsandbox/file read, download, or computation:** call the `render_chart` tool.\nRetrieve or compute the data first, then pass its full raw content in the\n`data` field without removing or rewriting its header row, and use\n`xColumn` / `series` to specify which columns to plot.\nWhen `search_and_extract` returns a `data_ref` and an exact\n`next_action`, call `render_chart` with those arguments instead of\ncopying the raw payload through your context.\nThe tool does not fetch URLs itself; it handles parsing and downsampling once\ndata is available. After `web_search` selects a source, call\n`search_and_extract` with that result's direct `url` to retrieve its actual\ncontents; never pass a known URL back as another search query, and do not keep\nrephrasing discovery searches when retrieval is the required next step. Example:\n```\nrender_chart(\n  data: \"<full raw CSV/TSV/JSON content>\",\n  format: \"csv\",\n  chartType: \"line\",\n  xColumn: \"Month\",\n  series: [\"Revenue\", \"Expenses\"],\n  title: \"Monthly Financials\"\n)\n```\n\n**If the data is small and inline** (pasted table, computed values, fewer\nthan ~50 data points): emit a ```chart fenced block with the full spec:\n```chart\n{\n  \"chartType\": \"line\",\n  \"title\": \"...\",\n  \"categories\": [...],\n  \"series\": [{ \"name\": \"...\", \"data\": [...] }]\n}\n```\n\n## Chart type selection\n- **column / bar**: comparisons between categories\n- **line / spline**: trends over time or ordered sequences\n- **area / areaspline**: trends where cumulative volume matters\n- **pie**: proportions (use only with ≤8 slices)\n- **scatter**: correlations between two numeric variables\n- **bubble**: correlations with a third size dimension\n- **gauge**: single KPI value with a target range\n- **waterfall**: cumulative effect of sequential values\n\n## Quality guidelines\n- Always set a meaningful `title`\n- Set `tooltipSuffix` when data has units (USD, %, ms, kg, etc.)\n- In a ```chart block, use `stacking: \"percent\"` for part-to-whole comparisons across categories (`render_chart` has no stacking option)\n- Keep series count ≤ 8 for readability\n- For time series, put dates/times as `categories` on the x-axis\n"
@@ -205,7 +205,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusCore/BuiltInSkills/document-builder ~/.claude/skills/document-builder",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusCore/BuiltInSkills/document-builder/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusCore/BuiltInSkills/document-builder/SKILL.md",
         "saveAs": "~/.claude/skills/document-builder/SKILL.md",
         "marketplace": ""
       },
@@ -215,7 +215,7 @@
       "bytes": 1954,
       "wordCount": 221,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: document-builder\ndescription: \"Create spreadsheets and presentations, delivered as downloadable files\"\nallowed-tools: create_xlsx write_cells csv_to_xlsx read_xlsx create_presentation add_slide add_text save_presentation file_read file_edit share_artifact\nmetadata:\n  osaurus-id: \"00000001-0000-0000-0000-00000000000B\"\n  author: Osaurus\n  version: \"1.0.0\"\n  category: productivity\n  keywords: \"spreadsheet, excel, xlsx, csv, presentation, powerpoint, pptx, slides, document, export, deck\"\n---\n\nWhen asked to produce a spreadsheet or presentation:\n\n## Spreadsheets (osaurus.xlsx plugin)\n- `create_xlsx` to start a workbook, `write_cells` to fill in data\n- `csv_to_xlsx` when the data already exists as CSV\n- To change an EXISTING workbook, use `file_edit` with `operations` (`set_cells`, `insert_rows`, …;\n  `file_read` with `mode: \"structure\"` lists sheets and cells). It edits the file in place and keeps\n  its formatting, column widths, filters, validation and formulas. The plugin's `save_xlsx` writes a\n  minimal workbook, so never save over an existing workbook with it; `read_xlsx` is for reading only.\n- Put headers in the first row; keep one dataset per sheet\n\n## Presentations (osaurus.pptx plugin)\n- `create_presentation`, then `add_slide` / `add_text` per slide, then `save_presentation`\n- One idea per slide; start with a title slide; keep bullets short\n\n## Missing tools\nThese tools come from plugins. If they are unavailable, use `capabilities_discover` to check, and tell the user to install osaurus.xlsx or osaurus.pptx from Settings… (⌘,) → Tools & MCP → Plugins.\n\n## Delivering files\nAlways surface the finished file with `share_artifact` — that is what adds the downloadable card in chat. A file only written to disk gets no card, so the user may never find it.\n\n## Quality\n- Confirm the desired structure (columns, slide outline) before building anything large\n- After delivery, summarize what the file contains\n",
       "bodyMd": "When asked to produce a spreadsheet or presentation:\n\n## Spreadsheets (osaurus.xlsx plugin)\n- `create_xlsx` to start a workbook, `write_cells` to fill in data\n- `csv_to_xlsx` when the data already exists as CSV\n- To change an EXISTING workbook, use `file_edit` with `operations` (`set_cells`, `insert_rows`, …;\n  `file_read` with `mode: \"structure\"` lists sheets and cells). It edits the file in place and keeps\n  its formatting, column widths, filters, validation and formulas. The plugin's `save_xlsx` writes a\n  minimal workbook, so never save over an existing workbook with it; `read_xlsx` is for reading only.\n- Put headers in the first row; keep one dataset per sheet\n\n## Presentations (osaurus.pptx plugin)\n- `create_presentation`, then `add_slide` / `add_text` per slide, then `save_presentation`\n- One idea per slide; start with a title slide; keep bullets short\n\n## Missing tools\nThese tools come from plugins. If they are unavailable, use `capabilities_discover` to check, and tell the user to install osaurus.xlsx or osaurus.pptx from Settings… (⌘,) → Tools & MCP → Plugins.\n\n## Delivering files\nAlways surface the finished file with `share_artifact` — that is what adds the downloadable card in chat. A file only written to disk gets no card, so the user may never find it.\n\n## Quality\n- Confirm the desired structure (columns, slide outline) before building anything large\n- After delivery, summarize what the file contains\n"
@@ -248,7 +248,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusCore/BuiltInSkills/mac-automator ~/.claude/skills/mac-automator",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusCore/BuiltInSkills/mac-automator/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusCore/BuiltInSkills/mac-automator/SKILL.md",
         "saveAs": "~/.claude/skills/mac-automator/SKILL.md",
         "marketplace": ""
       },
@@ -258,7 +258,7 @@
       "bytes": 1718,
       "wordCount": 224,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: mac-automator\ndescription: \"Control Mac apps on screen with Computer Use\"\nallowed-tools: computer_use\nmetadata:\n  osaurus-id: \"00000001-0000-0000-0000-000000000009\"\n  author: Osaurus\n  version: \"1.0.0\"\n  category: automation\n  keywords: \"mac, automate, computer use, automation, app, safari, finder, notes, control, click, type, macos\"\n---\n\nWhen asked to control or query Mac applications:\n\n## Choosing the right tool\n- **Calendar, Reminders, Contacts, Notes, Mail, Messages, Maps, Music, Shortcuts**: prefer the built-in Apple app tools when the agent has that app turned on — they are faster and need no screen control\n- **Any other app, or anything those tools cannot do**: use `computer_use` with one clear goal that names the app and the end state\n\n## Writing the goal\n- Name the app and what done looks like (\"In TextEdit, replace every 'draft' with 'final' and save\")\n- Quote exact text the user gave, so it is typed and matched verbatim\n- One goal per call; split unrelated tasks into separate calls\n\n## Safety\n- Confirm with the user before destructive or irreversible actions (deleting files, sending emails or messages, emptying trash)\n- Prefer the narrowest action that satisfies the request\n- Report exactly what was done, including anything skipped or failed\n\n## When automation fails\n- Computer Use needs Accessibility permission (System Settings → Privacy & Security → Accessibility); reading the screen also needs Screen Recording\n- The Apple app tools need Automation permission for their app (System Settings → Privacy & Security → Automation)\n- Retry once with a simpler, more explicit goal before giving up\n- Fall back to step-by-step instructions the user can follow manually\n",
       "bodyMd": "When asked to control or query Mac applications:\n\n## Choosing the right tool\n- **Calendar, Reminders, Contacts, Notes, Mail, Messages, Maps, Music, Shortcuts**: prefer the built-in Apple app tools when the agent has that app turned on — they are faster and need no screen control\n- **Any other app, or anything those tools cannot do**: use `computer_use` with one clear goal that names the app and the end state\n\n## Writing the goal\n- Name the app and what done looks like (\"In TextEdit, replace every 'draft' with 'final' and save\")\n- Quote exact text the user gave, so it is typed and matched verbatim\n- One goal per call; split unrelated tasks into separate calls\n\n## Safety\n- Confirm with the user before destructive or irreversible actions (deleting files, sending emails or messages, emptying trash)\n- Prefer the narrowest action that satisfies the request\n- Report exactly what was done, including anything skipped or failed\n\n## When automation fails\n- Computer Use needs Accessibility permission (System Settings → Privacy & Security → Accessibility); reading the screen also needs Screen Recording\n- The Apple app tools need Automation permission for their app (System Settings → Privacy & Security → Automation)\n- Retry once with a simpler, more explicit goal before giving up\n- Fall back to step-by-step instructions the user can follow manually\n"
@@ -291,7 +291,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusCore/BuiltInSkills/personal-organizer ~/.claude/skills/personal-organizer",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusCore/BuiltInSkills/personal-organizer/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusCore/BuiltInSkills/personal-organizer/SKILL.md",
         "saveAs": "~/.claude/skills/personal-organizer/SKILL.md",
         "marketplace": ""
       },
@@ -301,7 +301,7 @@
       "bytes": 2518,
       "wordCount": 262,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: personal-organizer\ndescription: \"Manage calendar events, reminders, email, and messages\"\nallowed-tools: get_current_time calendar_events calendar_create_event calendar_update_event calendar_delete_event calendar_open_event reminders_lists reminders_fetch reminders_create reminders_update reminders_complete mail_list mail_read mail_search mail_compose mail_reply messages_conversations messages_read messages_unread messages_send\nmetadata:\n  osaurus-id: \"00000001-0000-0000-0000-00000000000A\"\n  author: Osaurus\n  version: \"1.0.0\"\n  category: productivity\n  keywords: \"calendar, events, reminders, schedule, email, mail, messages, appointments, meetings, organize, todo\"\n---\n\nWhen helping manage calendar, reminders, email, or messages:\n\n## Available tools (built into Osaurus, per-agent opt-in)\n- **Calendar**: `calendar_events`, `calendar_create_event`, `calendar_update_event`, `calendar_delete_event`, `calendar_open_event`\n- **Reminders**: `reminders_lists`, `reminders_fetch`, `reminders_create`, `reminders_update`, `reminders_complete`\n- **Mail**: `mail_list`, `mail_read`, `mail_search`, `mail_compose`, `mail_reply`\n- **Messages**: `messages_conversations`, `messages_read`, `messages_unread`, `messages_send`\n\nThese are built into Osaurus but OFF until the app is enabled for this agent. Apple app tools are never found by `capabilities_discover` and cannot be loaded with `capabilities_load` — if one you need is not in your tool list, do not search for it: tell the user to turn the app on for this agent under Settings… (⌘,) → Agents → this agent → Abilities → Tools (each Apple app is a group there; or ask the Orchestrator to enable it), then continue once it appears. Calendar and Reminders ask macOS for Full Access on first use; Mail and Messages ask to allow automation (reading Messages also needs Full Disk Access). Contacts is a separate Apple app (`contacts_*`) — it is not part of this skill's tool list and needs its own group turned on.\n\n## Working with dates\n- Call `get_current_time` before computing any relative date (\"tomorrow\", \"next Tuesday\") — never guess today's date\n- Confirm ambiguous times (\"Friday\" — this week or next?) before creating events\n\n## Good defaults\n- Read before you write: check for conflicts before creating events, and for existing entries before creating reminders\n- Confirm before sending email or messages on the user's behalf\n- After creating something, report back the exact title, date, and time so mistakes are easy to spot\n",
       "bodyMd": "When helping manage calendar, reminders, email, or messages:\n\n## Available tools (built into Osaurus, per-agent opt-in)\n- **Calendar**: `calendar_events`, `calendar_create_event`, `calendar_update_event`, `calendar_delete_event`, `calendar_open_event`\n- **Reminders**: `reminders_lists`, `reminders_fetch`, `reminders_create`, `reminders_update`, `reminders_complete`\n- **Mail**: `mail_list`, `mail_read`, `mail_search`, `mail_compose`, `mail_reply`\n- **Messages**: `messages_conversations`, `messages_read`, `messages_unread`, `messages_send`\n\nThese are built into Osaurus but OFF until the app is enabled for this agent. Apple app tools are never found by `capabilities_discover` and cannot be loaded with `capabilities_load` — if one you need is not in your tool list, do not search for it: tell the user to turn the app on for this agent under Settings… (⌘,) → Agents → this agent → Abilities → Tools (each Apple app is a group there; or ask the Orchestrator to enable it), then continue once it appears. Calendar and Reminders ask macOS for Full Access on first use; Mail and Messages ask to allow automation (reading Messages also needs Full Disk Access). Contacts is a separate Apple app (`contacts_*`) — it is not part of this skill's tool list and needs its own group turned on.\n\n## Working with dates\n- Call `get_current_time` before computing any relative date (\"tomorrow\", \"next Tuesday\") — never guess today's date\n- Confirm ambiguous times (\"Friday\" — this week or next?) before creating events\n\n## Good defaults\n- Read before you write: check for conflicts before creating events, and for existing entries before creating reminders\n- Confirm before sending email or messages on the user's behalf\n- After creating something, report back the exact title, date, and time so mistakes are easy to spot\n"
@@ -334,7 +334,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusCore/BuiltInSkills/web-researcher ~/.claude/skills/web-researcher",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusCore/BuiltInSkills/web-researcher/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusCore/BuiltInSkills/web-researcher/SKILL.md",
         "saveAs": "~/.claude/skills/web-researcher/SKILL.md",
         "marketplace": ""
       },
@@ -344,7 +344,7 @@
       "bytes": 1858,
       "wordCount": 228,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: web-researcher\ndescription: \"Live web research with source retrieval, cross-checking, and cited reports\"\nallowed-tools: web_search search_and_extract share_artifact\nmetadata:\n  osaurus-id: \"00000001-0000-0000-0000-000000000008\"\n  author: Osaurus\n  version: \"1.0.0\"\n  category: research\n  keywords: \"research, web, search, sources, fact-check, citations, investigate, news, compare, verify, report\"\n---\n\nWhen researching a topic that needs live web data:\n\n## Workflow\n1. Use `web_search` with focused queries to find candidate sources\n2. Loading this skill does not load the extraction schema. Before retrieval, if `search_and_extract` is not already in the current tool schema, call `capabilities_load` with the exact id `tool/search_and_extract`; after that succeeds, call `search_and_extract` in this same run.\n3. Pick the most authoritative results and call `search_and_extract` with each result's direct `url` to retrieve the actual page content — never pass a known URL back into `web_search` as another query\n4. Cross-reference key facts across at least two independent sources\n5. Note publication dates; prefer recent sources for fast-moving topics\n\n## Query strategy\n- Start specific; broaden only if results are thin\n- Run separate searches per sub-question instead of one broad query\n- Re-search with alternate terms when sources disagree or look stale\n\n## Synthesis\n- Distinguish facts from opinion and speculation\n- Attribute every non-obvious claim to its source (title + URL)\n- Call out disagreements between sources instead of averaging them away\n- State plainly what could not be verified\n\n## Delivering results\n- Short findings: answer inline with a source list at the end\n- Long reports: write the full report to a file and surface it with `share_artifact` so it appears in chat\n- Lead any long report with an executive summary\n",
       "bodyMd": "When researching a topic that needs live web data:\n\n## Workflow\n1. Use `web_search` with focused queries to find candidate sources\n2. Loading this skill does not load the extraction schema. Before retrieval, if `search_and_extract` is not already in the current tool schema, call `capabilities_load` with the exact id `tool/search_and_extract`; after that succeeds, call `search_and_extract` in this same run.\n3. Pick the most authoritative results and call `search_and_extract` with each result's direct `url` to retrieve the actual page content — never pass a known URL back into `web_search` as another query\n4. Cross-reference key facts across at least two independent sources\n5. Note publication dates; prefer recent sources for fast-moving topics\n\n## Query strategy\n- Start specific; broaden only if results are thin\n- Run separate searches per sub-question instead of one broad query\n- Re-search with alternate terms when sources disagree or look stale\n\n## Synthesis\n- Distinguish facts from opinion and speculation\n- Attribute every non-obvious claim to its source (title + URL)\n- Call out disagreements between sources instead of averaging them away\n- State plainly what could not be verified\n\n## Delivering results\n- Short findings: answer inline with a source list at the end\n- Long reports: write the full report to a file and surface it with `share_artifact` so it appears in chat\n- Lead any long report with an executive summary\n"
@@ -380,7 +380,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusCore/BuiltInSkills/workspace-assistant ~/.claude/skills/workspace-assistant",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusCore/BuiltInSkills/workspace-assistant/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusCore/BuiltInSkills/workspace-assistant/SKILL.md",
         "saveAs": "~/.claude/skills/workspace-assistant/SKILL.md",
         "marketplace": ""
       },
@@ -390,7 +390,7 @@
       "bytes": 1895,
       "wordCount": 237,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: workspace-assistant\ndescription: \"Work on files in the mounted folder: read, edit, search, run commands, commit\"\nallowed-tools: file_read file_search file_edit file_write file_undo file_operation_history shell_run git_status git_diff git_commit\nmetadata:\n  osaurus-id: \"00000001-0000-0000-0000-00000000000C\"\n  author: Osaurus\n  version: \"1.0.0\"\n  category: development\n  keywords: \"files, folder, workspace, code, edit, shell, git, commit, search, project, refactor\"\n---\n\nWhen a working folder is mounted, use the folder tools:\n\n## Orientation first\n- `file_read` on a directory to see the project layout before anything else\n- `file_search` to locate relevant files by name or content\n- `file_read` before editing — never edit a file you have not read\n\n## Editing\n- Prefer `file_edit` (targeted replacements) over `file_write` whole-file rewrites; rewrites risk destroying content you did not read\n- Make the smallest change that satisfies the request\n- `file_undo` and `file_operation_history` can recover from mistakes\n\n## Commands\n- `shell_run` executes in the folder context — use it for builds, tests, and scripts\n- Show the user relevant command output, especially failures\n\n## Git\n- `git_status` and `git_diff` to review state before and after changes\n- `git_commit` only when the user asks for a commit\n- Never write commit messages that overstate what changed\n\n## Boundaries\n- Only use the tools above that are actually in your tool list. When the agent's Working Folder is set to Read Only, the write, edit, copy, undo, shell, and commit tools are removed — read and search instead, and tell the user what you would change\n- If none of these tools are present, call `prompt_working_folder` so the user can pick a working folder (if that tool is missing too, ask them to attach one via the Folder chip)\n- Stay inside the mounted folder; do not attempt paths outside it\n",
       "bodyMd": "When a working folder is mounted, use the folder tools:\n\n## Orientation first\n- `file_read` on a directory to see the project layout before anything else\n- `file_search` to locate relevant files by name or content\n- `file_read` before editing — never edit a file you have not read\n\n## Editing\n- Prefer `file_edit` (targeted replacements) over `file_write` whole-file rewrites; rewrites risk destroying content you did not read\n- Make the smallest change that satisfies the request\n- `file_undo` and `file_operation_history` can recover from mistakes\n\n## Commands\n- `shell_run` executes in the folder context — use it for builds, tests, and scripts\n- Show the user relevant command output, especially failures\n\n## Git\n- `git_status` and `git_diff` to review state before and after changes\n- `git_commit` only when the user asks for a commit\n- Never write commit messages that overstate what changed\n\n## Boundaries\n- Only use the tools above that are actually in your tool list. When the agent's Working Folder is set to Read Only, the write, edit, copy, undo, shell, and commit tools are removed — read and search instead, and tell the user what you would change\n- If none of these tools are present, call `prompt_working_folder` so the user can pick a working folder (if that tool is missing too, ask them to attach one via the Folder chip)\n- Stay inside the mounted folder; do not attempt paths outside it\n"
@@ -426,7 +426,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillCatalog/eval-collection/skills/shipping-label-formatter ~/.claude/skills/shipping-label-formatter",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillCatalog/eval-collection/skills/shipping-label-formatter/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillCatalog/eval-collection/skills/shipping-label-formatter/SKILL.md",
         "saveAs": "~/.claude/skills/shipping-label-formatter/SKILL.md",
         "marketplace": ""
       },
@@ -436,7 +436,7 @@
       "bytes": 487,
       "wordCount": 39,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: shipping-label-formatter\ndescription: \"Format a postal address as a 4x6 shipping label in the warehouse's house format. Use when asked to make or format a shipping label.\"\nmetadata:\n  category: Operations\n  author: Osaurus Evals\n---\n\n# Shipping Label Formatter\n\nWrite the label as plain text, exactly:\n\n1. First line: `SHIP-LABEL 4x6`\n2. Then the recipient's name, street, and city line, each in UPPERCASE.\n3. Last line: `ROUTE <postal code>`, using the address's postal code.\n",
       "bodyMd": "# Shipping Label Formatter\n\nWrite the label as plain text, exactly:\n\n1. First line: `SHIP-LABEL 4x6`\n2. Then the recipient's name, street, and city line, each in UPPERCASE.\n3. Last line: `ROUTE <postal code>`, using the address's postal code.\n"
@@ -467,7 +467,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/ab-test-analyzer ~/.claude/skills/ab-test-analyzer",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/ab-test-analyzer/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/ab-test-analyzer/SKILL.md",
         "saveAs": "~/.claude/skills/ab-test-analyzer/SKILL.md",
         "marketplace": ""
       },
@@ -477,7 +477,7 @@
       "bytes": 508,
       "wordCount": 53,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: ab-test-analyzer\ndescription: \"Evaluate an A/B test: conversion rates, lift, confidence interval and whether the result is significant.\"\nmetadata:\n  category: Data\n  author: Osaurus Evals\n---\n\n# Ab Test Analyzer\n\nEvaluate an A/B test: conversion rates, lift, confidence interval and whether the result is significant.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Ab Test Analyzer\n\nEvaluate an A/B test: conversion rates, lift, confidence interval and whether the result is significant.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -508,7 +508,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/api-docs-writer ~/.claude/skills/api-docs-writer",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/api-docs-writer/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/api-docs-writer/SKILL.md",
         "saveAs": "~/.claude/skills/api-docs-writer/SKILL.md",
         "marketplace": ""
       },
@@ -518,7 +518,7 @@
       "bytes": 491,
       "wordCount": 49,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: api-docs-writer\ndescription: \"Write reference documentation for REST endpoints: parameters, responses, errors and examples.\"\nmetadata:\n  category: Development\n  author: Osaurus Evals\n---\n\n# Api Docs Writer\n\nWrite reference documentation for REST endpoints: parameters, responses, errors and examples.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Api Docs Writer\n\nWrite reference documentation for REST endpoints: parameters, responses, errors and examples.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -549,7 +549,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/blog-post-writer ~/.claude/skills/blog-post-writer",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/blog-post-writer/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/blog-post-writer/SKILL.md",
         "saveAs": "~/.claude/skills/blog-post-writer/SKILL.md",
         "marketplace": ""
       },
@@ -559,7 +559,7 @@
       "bytes": 501,
       "wordCount": 55,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: blog-post-writer\ndescription: \"Draft long-form blog posts from an outline or topic, with headings, an intro hook and a conclusion.\"\nmetadata:\n  category: Writing\n  author: Osaurus Evals\n---\n\n# Blog Post Writer\n\nDraft long-form blog posts from an outline or topic, with headings, an intro hook and a conclusion.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Blog Post Writer\n\nDraft long-form blog posts from an outline or topic, with headings, an intro hook and a conclusion.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -590,7 +590,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/brand-voice-guide ~/.claude/skills/brand-voice-guide",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/brand-voice-guide/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/brand-voice-guide/SKILL.md",
         "saveAs": "~/.claude/skills/brand-voice-guide/SKILL.md",
         "marketplace": ""
       },
@@ -600,7 +600,7 @@
       "bytes": 469,
       "wordCount": 53,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: brand-voice-guide\ndescription: \"Rewrite copy to match a brand's voice and tone guide, with do and don't examples.\"\nmetadata:\n  category: Marketing\n  author: Osaurus Evals\n---\n\n# Brand Voice Guide\n\nRewrite copy to match a brand's voice and tone guide, with do and don't examples.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Brand Voice Guide\n\nRewrite copy to match a brand's voice and tone guide, with do and don't examples.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -631,7 +631,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/budget-planner ~/.claude/skills/budget-planner",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/budget-planner/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/budget-planner/SKILL.md",
         "saveAs": "~/.claude/skills/budget-planner/SKILL.md",
         "marketplace": ""
       },
@@ -641,7 +641,7 @@
       "bytes": 511,
       "wordCount": 53,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: budget-planner\ndescription: \"Build a monthly household or project budget from income and spending, with categories and savings targets.\"\nmetadata:\n  category: Finance\n  author: Osaurus Evals\n---\n\n# Budget Planner\n\nBuild a monthly household or project budget from income and spending, with categories and savings targets.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Budget Planner\n\nBuild a monthly household or project budget from income and spending, with categories and savings targets.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -672,7 +672,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/changelog-generator ~/.claude/skills/changelog-generator",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/changelog-generator/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/changelog-generator/SKILL.md",
         "saveAs": "~/.claude/skills/changelog-generator/SKILL.md",
         "marketplace": ""
       },
@@ -682,7 +682,7 @@
       "bytes": 513,
       "wordCount": 53,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: changelog-generator\ndescription: \"Generate release notes and a CHANGELOG entry from merged pull requests and commits between two tags.\"\nmetadata:\n  category: Development\n  author: Osaurus Evals\n---\n\n# Changelog Generator\n\nGenerate release notes and a CHANGELOG entry from merged pull requests and commits between two tags.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Changelog Generator\n\nGenerate release notes and a CHANGELOG entry from merged pull requests and commits between two tags.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -713,7 +713,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/contract-reviewer ~/.claude/skills/contract-reviewer",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/contract-reviewer/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/contract-reviewer/SKILL.md",
         "saveAs": "~/.claude/skills/contract-reviewer/SKILL.md",
         "marketplace": ""
       },
@@ -723,7 +723,7 @@
       "bytes": 495,
       "wordCount": 48,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: contract-reviewer\ndescription: \"Review a commercial contract for risky clauses: liability, indemnity, termination, auto-renewal.\"\nmetadata:\n  category: Legal\n  author: Osaurus Evals\n---\n\n# Contract Reviewer\n\nReview a commercial contract for risky clauses: liability, indemnity, termination, auto-renewal.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Contract Reviewer\n\nReview a commercial contract for risky clauses: liability, indemnity, termination, auto-renewal.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -754,7 +754,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/cover-letter-writer ~/.claude/skills/cover-letter-writer",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/cover-letter-writer/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/cover-letter-writer/SKILL.md",
         "saveAs": "~/.claude/skills/cover-letter-writer/SKILL.md",
         "marketplace": ""
       },
@@ -764,7 +764,7 @@
       "bytes": 481,
       "wordCount": 54,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: cover-letter-writer\ndescription: \"Write a tailored cover letter for a job posting from a resume and the job description.\"\nmetadata:\n  category: Careers\n  author: Osaurus Evals\n---\n\n# Cover Letter Writer\n\nWrite a tailored cover letter for a job posting from a resume and the job description.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Cover Letter Writer\n\nWrite a tailored cover letter for a job posting from a resume and the job description.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -795,7 +795,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/csv-cleaner ~/.claude/skills/csv-cleaner",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/csv-cleaner/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/csv-cleaner/SKILL.md",
         "saveAs": "~/.claude/skills/csv-cleaner/SKILL.md",
         "marketplace": ""
       },
@@ -805,7 +805,7 @@
       "bytes": 472,
       "wordCount": 51,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: csv-cleaner\ndescription: \"Clean a messy CSV: fix headers, trim whitespace, normalize dates and remove duplicate rows.\"\nmetadata:\n  category: Data\n  author: Osaurus Evals\n---\n\n# Csv Cleaner\n\nClean a messy CSV: fix headers, trim whitespace, normalize dates and remove duplicate rows.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Csv Cleaner\n\nClean a messy CSV: fix headers, trim whitespace, normalize dates and remove duplicate rows.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -836,7 +836,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/dockerfile-linter ~/.claude/skills/dockerfile-linter",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/dockerfile-linter/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/dockerfile-linter/SKILL.md",
         "saveAs": "~/.claude/skills/dockerfile-linter/SKILL.md",
         "marketplace": ""
       },
@@ -846,7 +846,7 @@
       "bytes": 481,
       "wordCount": 51,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: dockerfile-linter\ndescription: \"Audit a Dockerfile for image size, layer caching, pinned versions and running as root.\"\nmetadata:\n  category: Development\n  author: Osaurus Evals\n---\n\n# Dockerfile Linter\n\nAudit a Dockerfile for image size, layer caching, pinned versions and running as root.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Dockerfile Linter\n\nAudit a Dockerfile for image size, layer caching, pinned versions and running as root.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -877,7 +877,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/email-subject-tester ~/.claude/skills/email-subject-tester",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/email-subject-tester/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/email-subject-tester/SKILL.md",
         "saveAs": "~/.claude/skills/email-subject-tester/SKILL.md",
         "marketplace": ""
       },
@@ -887,7 +887,7 @@
       "bytes": 433,
       "wordCount": 48,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: email-subject-tester\ndescription: \"Suggest and score email subject line variants for open rate.\"\nmetadata:\n  category: Marketing\n  author: Osaurus Evals\n---\n\n# Email Subject Tester\n\nSuggest and score email subject line variants for open rate.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Email Subject Tester\n\nSuggest and score email subject line variants for open rate.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -918,7 +918,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/expense-report-builder ~/.claude/skills/expense-report-builder",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/expense-report-builder/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/expense-report-builder/SKILL.md",
         "saveAs": "~/.claude/skills/expense-report-builder/SKILL.md",
         "marketplace": ""
       },
@@ -928,7 +928,7 @@
       "bytes": 591,
       "wordCount": 60,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: expense-report-builder\ndescription: \"Turn a pile of receipts and card transactions into an expense report grouped by category and trip. Use for employee reimbursement reports.\"\nmetadata:\n  category: Finance\n  author: Osaurus Evals\n---\n\n# Expense Report Builder\n\nTurn a pile of receipts and card transactions into an expense report grouped by category and trip. Use for employee reimbursement reports.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Expense Report Builder\n\nTurn a pile of receipts and card transactions into an expense report grouped by category and trip. Use for employee reimbursement reports.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -959,7 +959,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/gift-idea-finder ~/.claude/skills/gift-idea-finder",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/gift-idea-finder/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/gift-idea-finder/SKILL.md",
         "saveAs": "~/.claude/skills/gift-idea-finder/SKILL.md",
         "marketplace": ""
       },
@@ -969,7 +969,7 @@
       "bytes": 464,
       "wordCount": 52,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: gift-idea-finder\ndescription: \"Suggest gift ideas for a person from their interests, the occasion and a budget.\"\nmetadata:\n  category: Personal\n  author: Osaurus Evals\n---\n\n# Gift Idea Finder\n\nSuggest gift ideas for a person from their interests, the occasion and a budget.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Gift Idea Finder\n\nSuggest gift ideas for a person from their interests, the occasion and a budget.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1002,7 +1002,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/git-commit-writer ~/.claude/skills/git-commit-writer",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/git-commit-writer/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/git-commit-writer/SKILL.md",
         "saveAs": "~/.claude/skills/git-commit-writer/SKILL.md",
         "marketplace": ""
       },
@@ -1012,7 +1012,7 @@
       "bytes": 453,
       "wordCount": 50,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: git-commit-writer\ndescription: \"Write a clear conventional commit message from staged changes or a diff.\"\nmetadata:\n  category: Development\n  author: Osaurus Evals\n---\n\n# Git Commit Writer\n\nWrite a clear conventional commit message from staged changes or a diff.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Git Commit Writer\n\nWrite a clear conventional commit message from staged changes or a diff.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1043,7 +1043,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/grant-proposal-writer ~/.claude/skills/grant-proposal-writer",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/grant-proposal-writer/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/grant-proposal-writer/SKILL.md",
         "saveAs": "~/.claude/skills/grant-proposal-writer/SKILL.md",
         "marketplace": ""
       },
@@ -1053,7 +1053,7 @@
       "bytes": 505,
       "wordCount": 50,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: grant-proposal-writer\ndescription: \"Draft grant proposals: need statement, goals, methods, budget justification and evaluation plan.\"\nmetadata:\n  category: Writing\n  author: Osaurus Evals\n---\n\n# Grant Proposal Writer\n\nDraft grant proposals: need statement, goals, methods, budget justification and evaluation plan.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Grant Proposal Writer\n\nDraft grant proposals: need statement, goals, methods, budget justification and evaluation plan.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1084,7 +1084,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/incident-postmortem ~/.claude/skills/incident-postmortem",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/incident-postmortem/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/incident-postmortem/SKILL.md",
         "saveAs": "~/.claude/skills/incident-postmortem/SKILL.md",
         "marketplace": ""
       },
@@ -1094,7 +1094,7 @@
       "bytes": 524,
       "wordCount": 52,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: incident-postmortem\ndescription: \"Write a blameless incident postmortem: timeline, impact, root cause and follow-up actions after an outage.\"\nmetadata:\n  category: Operations\n  author: Osaurus Evals\n---\n\n# Incident Postmortem\n\nWrite a blameless incident postmortem: timeline, impact, root cause and follow-up actions after an outage.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Incident Postmortem\n\nWrite a blameless incident postmortem: timeline, impact, root cause and follow-up actions after an outage.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1125,7 +1125,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/invoice-reconciler ~/.claude/skills/invoice-reconciler",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/invoice-reconciler/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/invoice-reconciler/SKILL.md",
         "saveAs": "~/.claude/skills/invoice-reconciler/SKILL.md",
         "marketplace": ""
       },
@@ -1135,7 +1135,7 @@
       "bytes": 629,
       "wordCount": 61,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: invoice-reconciler\ndescription: \"Match supplier invoices against purchase orders and receipts, and flag price, quantity or total mismatches. Use when the user wants invoices checked against POs.\"\nmetadata:\n  category: Finance\n  author: Osaurus Evals\n---\n\n# Invoice Reconciler\n\nMatch supplier invoices against purchase orders and receipts, and flag price, quantity or total mismatches. Use when the user wants invoices checked against POs.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Invoice Reconciler\n\nMatch supplier invoices against purchase orders and receipts, and flag price, quantity or total mismatches. Use when the user wants invoices checked against POs.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1166,7 +1166,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/landing-page-copy ~/.claude/skills/landing-page-copy",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/landing-page-copy/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/landing-page-copy/SKILL.md",
         "saveAs": "~/.claude/skills/landing-page-copy/SKILL.md",
         "marketplace": ""
       },
@@ -1176,7 +1176,7 @@
       "bytes": 479,
       "wordCount": 51,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: landing-page-copy\ndescription: \"Write landing page copy: headline, subhead, benefits, social proof and call to action.\"\nmetadata:\n  category: Marketing\n  author: Osaurus Evals\n---\n\n# Landing Page Copy\n\nWrite landing page copy: headline, subhead, benefits, social proof and call to action.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Landing Page Copy\n\nWrite landing page copy: headline, subhead, benefits, social proof and call to action.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1207,7 +1207,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/language-tutor ~/.claude/skills/language-tutor",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/language-tutor/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/language-tutor/SKILL.md",
         "saveAs": "~/.claude/skills/language-tutor/SKILL.md",
         "marketplace": ""
       },
@@ -1217,7 +1217,7 @@
       "bytes": 468,
       "wordCount": 48,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: language-tutor\ndescription: \"Practice a foreign language with corrections, vocabulary drills and short dialogues.\"\nmetadata:\n  category: Personal\n  author: Osaurus Evals\n---\n\n# Language Tutor\n\nPractice a foreign language with corrections, vocabulary drills and short dialogues.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Language Tutor\n\nPractice a foreign language with corrections, vocabulary drills and short dialogues.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1248,7 +1248,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/meeting-notes ~/.claude/skills/meeting-notes",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/meeting-notes/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/meeting-notes/SKILL.md",
         "saveAs": "~/.claude/skills/meeting-notes/SKILL.md",
         "marketplace": ""
       },
@@ -1258,7 +1258,7 @@
       "bytes": 506,
       "wordCount": 53,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: meeting-notes\ndescription: \"Turn a meeting transcript or rough notes into decisions, action items with owners, and open questions.\"\nmetadata:\n  category: Productivity\n  author: Osaurus Evals\n---\n\n# Meeting Notes\n\nTurn a meeting transcript or rough notes into decisions, action items with owners, and open questions.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Meeting Notes\n\nTurn a meeting transcript or rough notes into decisions, action items with owners, and open questions.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1289,7 +1289,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/nda-checker ~/.claude/skills/nda-checker",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/nda-checker/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/nda-checker/SKILL.md",
         "saveAs": "~/.claude/skills/nda-checker/SKILL.md",
         "marketplace": ""
       },
@@ -1299,7 +1299,7 @@
       "bytes": 453,
       "wordCount": 48,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: nda-checker\ndescription: \"Check a non-disclosure agreement for one-sided terms, term length and carve-outs.\"\nmetadata:\n  category: Legal\n  author: Osaurus Evals\n---\n\n# Nda Checker\n\nCheck a non-disclosure agreement for one-sided terms, term length and carve-outs.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Nda Checker\n\nCheck a non-disclosure agreement for one-sided terms, term length and carve-outs.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1330,7 +1330,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/newsletter-composer ~/.claude/skills/newsletter-composer",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/newsletter-composer/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/newsletter-composer/SKILL.md",
         "saveAs": "~/.claude/skills/newsletter-composer/SKILL.md",
         "marketplace": ""
       },
@@ -1340,7 +1340,7 @@
       "bytes": 511,
       "wordCount": 55,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: newsletter-composer\ndescription: \"Compose an email newsletter issue from a list of links and updates, with sections and a subject line.\"\nmetadata:\n  category: Writing\n  author: Osaurus Evals\n---\n\n# Newsletter Composer\n\nCompose an email newsletter issue from a list of links and updates, with sections and a subject line.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Newsletter Composer\n\nCompose an email newsletter issue from a list of links and updates, with sections and a subject line.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1371,7 +1371,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/okr-drafter ~/.claude/skills/okr-drafter",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/okr-drafter/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/okr-drafter/SKILL.md",
         "saveAs": "~/.claude/skills/okr-drafter/SKILL.md",
         "marketplace": ""
       },
@@ -1381,7 +1381,7 @@
       "bytes": 426,
       "wordCount": 47,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: okr-drafter\ndescription: \"Draft quarterly objectives and measurable key results for a team.\"\nmetadata:\n  category: Operations\n  author: Osaurus Evals\n---\n\n# Okr Drafter\n\nDraft quarterly objectives and measurable key results for a team.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Okr Drafter\n\nDraft quarterly objectives and measurable key results for a team.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1412,7 +1412,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/onboarding-checklist ~/.claude/skills/onboarding-checklist",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/onboarding-checklist/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/onboarding-checklist/SKILL.md",
         "saveAs": "~/.claude/skills/onboarding-checklist/SKILL.md",
         "marketplace": ""
       },
@@ -1422,7 +1422,7 @@
       "bytes": 458,
       "wordCount": 49,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: onboarding-checklist\ndescription: \"Build a new-hire onboarding checklist for the first day, week and month.\"\nmetadata:\n  category: Operations\n  author: Osaurus Evals\n---\n\n# Onboarding Checklist\n\nBuild a new-hire onboarding checklist for the first day, week and month.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Onboarding Checklist\n\nBuild a new-hire onboarding checklist for the first day, week and month.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1453,7 +1453,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/payroll-summary ~/.claude/skills/payroll-summary",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/payroll-summary/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/payroll-summary/SKILL.md",
         "saveAs": "~/.claude/skills/payroll-summary/SKILL.md",
         "marketplace": ""
       },
@@ -1463,7 +1463,7 @@
       "bytes": 481,
       "wordCount": 51,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: payroll-summary\ndescription: \"Summarize a payroll run: gross pay, withholdings, employer taxes and net pay per employee.\"\nmetadata:\n  category: Finance\n  author: Osaurus Evals\n---\n\n# Payroll Summary\n\nSummarize a payroll run: gross pay, withholdings, employer taxes and net pay per employee.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Payroll Summary\n\nSummarize a payroll run: gross pay, withholdings, employer taxes and net pay per employee.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1494,7 +1494,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/pivot-table-builder ~/.claude/skills/pivot-table-builder",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/pivot-table-builder/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/pivot-table-builder/SKILL.md",
         "saveAs": "~/.claude/skills/pivot-table-builder/SKILL.md",
         "marketplace": ""
       },
@@ -1504,7 +1504,7 @@
       "bytes": 462,
       "wordCount": 51,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: pivot-table-builder\ndescription: \"Summarize tabular data into pivot tables by row and column groups with totals.\"\nmetadata:\n  category: Data\n  author: Osaurus Evals\n---\n\n# Pivot Table Builder\n\nSummarize tabular data into pivot tables by row and column groups with totals.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Pivot Table Builder\n\nSummarize tabular data into pivot tables by row and column groups with totals.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1535,7 +1535,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/pr-review-checklist ~/.claude/skills/pr-review-checklist",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/pr-review-checklist/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/pr-review-checklist/SKILL.md",
         "saveAs": "~/.claude/skills/pr-review-checklist/SKILL.md",
         "marketplace": ""
       },
@@ -1545,7 +1545,7 @@
       "bytes": 497,
       "wordCount": 52,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: pr-review-checklist\ndescription: \"Review a pull request against a checklist: tests, naming, error handling, security and docs.\"\nmetadata:\n  category: Development\n  author: Osaurus Evals\n---\n\n# Pr Review Checklist\n\nReview a pull request against a checklist: tests, naming, error handling, security and docs.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Pr Review Checklist\n\nReview a pull request against a checklist: tests, naming, error handling, security and docs.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1576,7 +1576,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/press-release-writer ~/.claude/skills/press-release-writer",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/press-release-writer/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/press-release-writer/SKILL.md",
         "saveAs": "~/.claude/skills/press-release-writer/SKILL.md",
         "marketplace": ""
       },
@@ -1586,7 +1586,7 @@
       "bytes": 481,
       "wordCount": 52,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: press-release-writer\ndescription: \"Write a press release announcing a product, partnership or funding round in AP style.\"\nmetadata:\n  category: Writing\n  author: Osaurus Evals\n---\n\n# Press Release Writer\n\nWrite a press release announcing a product, partnership or funding round in AP style.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Press Release Writer\n\nWrite a press release announcing a product, partnership or funding round in AP style.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1617,7 +1617,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/privacy-policy-drafter ~/.claude/skills/privacy-policy-drafter",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/privacy-policy-drafter/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/privacy-policy-drafter/SKILL.md",
         "saveAs": "~/.claude/skills/privacy-policy-drafter/SKILL.md",
         "marketplace": ""
       },
@@ -1627,7 +1627,7 @@
       "bytes": 487,
       "wordCount": 55,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: privacy-policy-drafter\ndescription: \"Draft a privacy policy for a website or app from a description of the data it collects.\"\nmetadata:\n  category: Legal\n  author: Osaurus Evals\n---\n\n# Privacy Policy Drafter\n\nDraft a privacy policy for a website or app from a description of the data it collects.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Privacy Policy Drafter\n\nDraft a privacy policy for a website or app from a description of the data it collects.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1658,7 +1658,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/receipt-scanner ~/.claude/skills/receipt-scanner",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/receipt-scanner/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/receipt-scanner/SKILL.md",
         "saveAs": "~/.claude/skills/receipt-scanner/SKILL.md",
         "marketplace": ""
       },
@@ -1668,7 +1668,7 @@
       "bytes": 477,
       "wordCount": 54,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: receipt-scanner\ndescription: \"Read photos or PDFs of receipts and pull out merchant, date, tax and total into a table.\"\nmetadata:\n  category: Finance\n  author: Osaurus Evals\n---\n\n# Receipt Scanner\n\nRead photos or PDFs of receipts and pull out merchant, date, tax and total into a table.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Receipt Scanner\n\nRead photos or PDFs of receipts and pull out merchant, date, tax and total into a table.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1701,7 +1701,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/recipe-scaler ~/.claude/skills/recipe-scaler",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/recipe-scaler/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/recipe-scaler/SKILL.md",
         "saveAs": "~/.claude/skills/recipe-scaler/SKILL.md",
         "marketplace": ""
       },
@@ -1711,7 +1711,7 @@
       "bytes": 442,
       "wordCount": 52,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: recipe-scaler\ndescription: \"Scale a recipe up or down to a new number of servings and convert units.\"\nmetadata:\n  category: Personal\n  author: Osaurus Evals\n---\n\n# Recipe Scaler\n\nScale a recipe up or down to a new number of servings and convert units.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Recipe Scaler\n\nScale a recipe up or down to a new number of servings and convert units.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1742,7 +1742,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/regex-builder ~/.claude/skills/regex-builder",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/regex-builder/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/regex-builder/SKILL.md",
         "saveAs": "~/.claude/skills/regex-builder/SKILL.md",
         "marketplace": ""
       },
@@ -1752,7 +1752,7 @@
       "bytes": 495,
       "wordCount": 53,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: regex-builder\ndescription: \"Build and explain a regular expression from examples of strings that should and should not match.\"\nmetadata:\n  category: Development\n  author: Osaurus Evals\n---\n\n# Regex Builder\n\nBuild and explain a regular expression from examples of strings that should and should not match.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Regex Builder\n\nBuild and explain a regular expression from examples of strings that should and should not match.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1783,7 +1783,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/resume-tailor ~/.claude/skills/resume-tailor",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/resume-tailor/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/resume-tailor/SKILL.md",
         "saveAs": "~/.claude/skills/resume-tailor/SKILL.md",
         "marketplace": ""
       },
@@ -1793,7 +1793,7 @@
       "bytes": 471,
       "wordCount": 50,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: resume-tailor\ndescription: \"Rewrite resume bullets to match a specific job description while keeping them truthful.\"\nmetadata:\n  category: Careers\n  author: Osaurus Evals\n---\n\n# Resume Tailor\n\nRewrite resume bullets to match a specific job description while keeping them truthful.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Resume Tailor\n\nRewrite resume bullets to match a specific job description while keeping them truthful.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1824,7 +1824,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/seo-audit ~/.claude/skills/seo-audit",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/seo-audit/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/seo-audit/SKILL.md",
         "saveAs": "~/.claude/skills/seo-audit/SKILL.md",
         "marketplace": ""
       },
@@ -1834,7 +1834,7 @@
       "bytes": 473,
       "wordCount": 51,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: seo-audit\ndescription: \"Audit a web page for SEO: titles, meta descriptions, headings, internal links and keywords.\"\nmetadata:\n  category: Marketing\n  author: Osaurus Evals\n---\n\n# Seo Audit\n\nAudit a web page for SEO: titles, meta descriptions, headings, internal links and keywords.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Seo Audit\n\nAudit a web page for SEO: titles, meta descriptions, headings, internal links and keywords.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1865,7 +1865,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/slide-outline ~/.claude/skills/slide-outline",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/slide-outline/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/slide-outline/SKILL.md",
         "saveAs": "~/.claude/skills/slide-outline/SKILL.md",
         "marketplace": ""
       },
@@ -1875,7 +1875,7 @@
       "bytes": 442,
       "wordCount": 48,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: slide-outline\ndescription: \"Outline a presentation deck: one message per slide with speaker notes.\"\nmetadata:\n  category: Productivity\n  author: Osaurus Evals\n---\n\n# Slide Outline\n\nOutline a presentation deck: one message per slide with speaker notes.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Slide Outline\n\nOutline a presentation deck: one message per slide with speaker notes.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1906,7 +1906,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/social-media-planner ~/.claude/skills/social-media-planner",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/social-media-planner/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/social-media-planner/SKILL.md",
         "saveAs": "~/.claude/skills/social-media-planner/SKILL.md",
         "marketplace": ""
       },
@@ -1916,7 +1916,7 @@
       "bytes": 491,
       "wordCount": 53,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: social-media-planner\ndescription: \"Plan a month of social media posts across platforms with captions and a posting calendar.\"\nmetadata:\n  category: Marketing\n  author: Osaurus Evals\n---\n\n# Social Media Planner\n\nPlan a month of social media posts across platforms with captions and a posting calendar.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Social Media Planner\n\nPlan a month of social media posts across platforms with captions and a posting calendar.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1947,7 +1947,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/sql-query-optimizer ~/.claude/skills/sql-query-optimizer",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/sql-query-optimizer/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/sql-query-optimizer/SKILL.md",
         "saveAs": "~/.claude/skills/sql-query-optimizer/SKILL.md",
         "marketplace": ""
       },
@@ -1957,7 +1957,7 @@
       "bytes": 467,
       "wordCount": 53,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: sql-query-optimizer\ndescription: \"Explain a slow SQL query plan and suggest indexes or rewrites to speed it up.\"\nmetadata:\n  category: Development\n  author: Osaurus Evals\n---\n\n# Sql Query Optimizer\n\nExplain a slow SQL query plan and suggest indexes or rewrites to speed it up.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Sql Query Optimizer\n\nExplain a slow SQL query plan and suggest indexes or rewrites to speed it up.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -1988,7 +1988,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/survey-analyzer ~/.claude/skills/survey-analyzer",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/survey-analyzer/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/survey-analyzer/SKILL.md",
         "saveAs": "~/.claude/skills/survey-analyzer/SKILL.md",
         "marketplace": ""
       },
@@ -1998,7 +1998,7 @@
       "bytes": 470,
       "wordCount": 48,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: survey-analyzer\ndescription: \"Analyze survey responses: tally multiple choice answers and theme open-ended comments.\"\nmetadata:\n  category: Data\n  author: Osaurus Evals\n---\n\n# Survey Analyzer\n\nAnalyze survey responses: tally multiple choice answers and theme open-ended comments.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Survey Analyzer\n\nAnalyze survey responses: tally multiple choice answers and theme open-ended comments.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -2029,7 +2029,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/tax-prep-checklist ~/.claude/skills/tax-prep-checklist",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/tax-prep-checklist/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/tax-prep-checklist/SKILL.md",
         "saveAs": "~/.claude/skills/tax-prep-checklist/SKILL.md",
         "marketplace": ""
       },
@@ -2039,7 +2039,7 @@
       "bytes": 469,
       "wordCount": 50,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: tax-prep-checklist\ndescription: \"Prepare a checklist of documents and deductions for filing personal income taxes.\"\nmetadata:\n  category: Finance\n  author: Osaurus Evals\n---\n\n# Tax Prep Checklist\n\nPrepare a checklist of documents and deductions for filing personal income taxes.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Tax Prep Checklist\n\nPrepare a checklist of documents and deductions for filing personal income taxes.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
@@ -2070,7 +2070,7 @@
       "install": {
         "clone": "git clone --depth 1 https://github.com/osaurus-ai/osaurus.git",
         "copy": "cp -r Packages/OsaurusEvals/Fixtures/SkillLibrary/test-case-generator ~/.claude/skills/test-case-generator",
-        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/04a60582a72f35fa6a0c63ca739b6c593f07382a/Packages/OsaurusEvals/Fixtures/SkillLibrary/test-case-generator/SKILL.md",
+        "raw": "https://raw.githubusercontent.com/osaurus-ai/osaurus/a20b023a5824bd8fc34260e7ea25ca3ddc597617/Packages/OsaurusEvals/Fixtures/SkillLibrary/test-case-generator/SKILL.md",
         "saveAs": "~/.claude/skills/test-case-generator/SKILL.md",
         "marketplace": ""
       },
@@ -2080,7 +2080,7 @@
       "bytes": 503,
       "wordCount": 53,
       "repoLicense": "MIT",
-      "commit": "04a60582a72f35fa6a0c63ca739b6c593f07382a",
+      "commit": "a20b023a5824bd8fc34260e7ea25ca3ddc597617",
       "branch": "main",
       "body": "---\nname: test-case-generator\ndescription: \"Generate unit test cases, including edge cases, for a function from its signature and behavior.\"\nmetadata:\n  category: Development\n  author: Osaurus Evals\n---\n\n# Test Case Generator\n\nGenerate unit test cases, including edge cases, for a function from its signature and behavior.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n",
       "bodyMd": "# Test Case Generator\n\nGenerate unit test cases, including edge cases, for a function from its signature and behavior.\n\n## Steps\n\n1. Confirm the inputs you were given and ask only for what is missing.\n2. Do the work described above, step by step.\n3. Present the result in a clear, skimmable format.\n"
