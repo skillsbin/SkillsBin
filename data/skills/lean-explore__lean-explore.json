@@ -1,0 +1,56 @@
+{
+  "repo": "lean-explore/lean-explore",
+  "commit": "7dcd094b8f8ee122dbe03bd63dcb92064e9774e2",
+  "branch": "main",
+  "fetchedAt": "2026-12-25T18:27:10.992Z",
+  "parseFail": 0,
+  "skills": [
+    {
+      "slug": "search-lean",
+      "name": "search-lean",
+      "dir": "plugins/lean-explore/skills/search-lean",
+      "path": "plugins/lean-explore/skills/search-lean/SKILL.md",
+      "desc": "Find and read Lean 4 declarations (theorems, lemmas, definitions, instances) in Mathlib, Lean core, and other indexed Lean packages with LeanExplore. Use when writing, repairing, or explaining Lean 4 code or proofs, when a lemma name or import is unknown or failing, when formalizing a mathematical statement, or when asked what a Lean library contains.",
+      "descZh": "",
+      "triggers": [
+        "writing",
+        "repairing",
+        "explaining Lean 4 code",
+        "proofs",
+        "when a lemma name",
+        "import is un"
+      ],
+      "version": "",
+      "license": "Apache-2.0",
+      "allowedTools": [],
+      "author": "",
+      "metaExtra": {},
+      "hosts": [
+        "claude-code",
+        "mcp"
+      ],
+      "requires": {
+        "apiKey": false,
+        "network": false,
+        "bins": []
+      },
+      "install": {
+        "clone": "git clone --depth 1 https://github.com/lean-explore/lean-explore.git",
+        "copy": "cp -r plugins/lean-explore/skills/search-lean ~/.claude/skills/search-lean",
+        "raw": "https://raw.githubusercontent.com/lean-explore/lean-explore/7dcd094b8f8ee122dbe03bd63dcb92064e9774e2/plugins/lean-explore/skills/search-lean/SKILL.md",
+        "saveAs": "~/.claude/skills/search-lean/SKILL.md",
+        "marketplace": "/plugin marketplace add lean-explore/lean-explore"
+      },
+      "bodyInline": true,
+      "excerpt": "",
+      "contentHash": "sha256:6a83eef793b1d3fecaf13f9ddb0b167294f1dd947e8f6db985caec23f4ad3b6c",
+      "bytes": 2304,
+      "wordCount": 314,
+      "repoLicense": "Apache-2.0",
+      "commit": "7dcd094b8f8ee122dbe03bd63dcb92064e9774e2",
+      "branch": "main",
+      "body": "---\nname: search-lean\ndescription: Find and read Lean 4 declarations (theorems, lemmas, definitions, instances) in Mathlib, Lean core, and other indexed Lean packages with LeanExplore. Use when writing, repairing, or explaining Lean 4 code or proofs, when a lemma name or import is unknown or failing, when formalizing a mathematical statement, or when asked what a Lean library contains.\n---\n\n# Search Lean with LeanExplore\n\nLook declarations up instead of recalling their names: libraries such as\nMathlib rename and move them often.\n\n## Find a declaration\n\n1. Call `search` with what the declaration says in plain English (\"a continuous\n   function on a compact set attains its maximum\") or with all or part of its\n   name (`IsCompact.exists_isMaxOn`). Each result has an `id`, its `name`, the\n   `module` to import, and usually a one-line description.\n2. Pass the ids of the few promising results, together, to `get_source_code`.\n   Check the hypotheses, type classes, and argument order against the goal.\n3. Import the `module` of the result, and use its full `name` or open its\n   namespace.\n\nIf nothing fits, search again for the same fact in other words, for a more\ngeneral statement, or for a likely name. Mathlib names describe the\nconclusion, as in `add_comm` and `continuous_of_discreteTopology`. A `note`\nin the answer says when no result is a confident match. Do not present such a\nresult as the lemma asked for.\n\n## Explore a package\n\n- `search_packages` finds packages by name or topic, or lists them without a\n  query. When `total` is more than it returned, raise `limit`.\n- `list_files` shows the folders and files directly in a package or folder.\n- `get_file_contents` lists the declarations of one file, in order. Give it the\n  `module` of a search result to see the lemmas around that result.\n\nTo search only some packages, pass their names as `packages`, as in\n`[\"Mathlib\"]`.\n\n## Before relying on a result\n\n- The index follows recent versions of each package. A project pinned to an\n  older version may lack a declaration or have it under another name, so\n  compile the code, or check with `#check`, when a Lean toolchain is available.\n- Descriptions from `search` and `get_description` are written by AI. The Lean\n  source is what counts.\n- `get_source_link` gives a link to cite.\n",
+      "bodyMd": "# Search Lean with LeanExplore\n\nLook declarations up instead of recalling their names: libraries such as\nMathlib rename and move them often.\n\n## Find a declaration\n\n1. Call `search` with what the declaration says in plain English (\"a continuous\n   function on a compact set attains its maximum\") or with all or part of its\n   name (`IsCompact.exists_isMaxOn`). Each result has an `id`, its `name`, the\n   `module` to import, and usually a one-line description.\n2. Pass the ids of the few promising results, together, to `get_source_code`.\n   Check the hypotheses, type classes, and argument order against the goal.\n3. Import the `module` of the result, and use its full `name` or open its\n   namespace.\n\nIf nothing fits, search again for the same fact in other words, for a more\ngeneral statement, or for a likely name. Mathlib names describe the\nconclusion, as in `add_comm` and `continuous_of_discreteTopology`. A `note`\nin the answer says when no result is a confident match. Do not present such a\nresult as the lemma asked for.\n\n## Explore a package\n\n- `search_packages` finds packages by name or topic, or lists them without a\n  query. When `total` is more than it returned, raise `limit`.\n- `list_files` shows the folders and files directly in a package or folder.\n- `get_file_contents` lists the declarations of one file, in order. Give it the\n  `module` of a search result to see the lemmas around that result.\n\nTo search only some packages, pass their names as `packages`, as in\n`[\"Mathlib\"]`.\n\n## Before relying on a result\n\n- The index follows recent versions of each package. A project pinned to an\n  older version may lack a declaration or have it under another name, so\n  compile the code, or check with `#check`, when a Lean toolchain is available.\n- Descriptions from `search` and `get_description` are written by AI. The Lean\n  source is what counts.\n- `get_source_link` gives a link to cite.\n"
+    }
+  ]
+}
